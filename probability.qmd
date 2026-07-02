@@ -26,7 +26,7 @@ The rules of probability can be used to answer both questions. In some cases, pr
 
 ### Screening for cystic fibrosis {#sec-screening-cf}
 
-Cystic fibrosis (CF) is a life-threatening genetic disorder caused by mutations in the *CFTR* gene located on chromosome 7. Defective copies of *CFTR* can result in a reduced quantity and function of the CFTR protein, leading to the buildup of thick mucus in the lungs and pancreas.^[The CFTR protein is responsible for transporting sodium and chloride ions across cell membranes.] CF is an autosomal recessive disorder; an individual only develops CF if they have inherited two affected copies of *CFTR*. Individuals with one normal (wild-type) copy and one defective (mutated) copy are known as *carriers*; they do not develop CF, but may pass the disease-causing mutation onto their offspring.
+Cystic fibrosis (CF) is a life-threatening genetic disorder caused by mutations in the *CFTR* gene located on chromosome 7. Defective copies of *CFTR* can result in a reduced quantity and function of the CFTR protein, leading to the buildup of thick mucus in the lungs and pancreas.^[The CFTR protein is responsible for transporting sodium and chloride ions across cell membranes.] CF is an autosomal recessive disorder; an individual only develops CF if they have inherited two affected copies of *CFTR*. Individuals with one normal (wild-type) copy and one defective (mutated) copy are known as *carriers*; they do not develop CF, but may pass the disease-causing mutation onto their offspring.^[In most settings in the US, infants are screened for CF regardless of the genetic status of their parent.  @Bradford2026CFScreening provides advice for parents in interpreting the results of these tests.]
 
 Suppose that both members of a couple are CF carriers. What is the probability that a child of this couple will be affected by CF? Assume that a parent has an equal chance of passing either gene copy to a child.
 
@@ -1325,7 +1325,9 @@ Even after using a tree diagram to calculate the PPV, the result may still seem 
 
 Focusing on the vertical segment representing positive test results (i.e., the segment on the right), we see that although a large portion corresponds to individuals who truly have COVID-19, there remains a noticeable portion corresponding to individuals who do not have the disease. This visual contrast highlights what PPV represents: among all individuals who receive a positive test result, the PPV is the fraction who actually have the disease. The mosaic plot makes it clear that when a disease is rare, even a reasonably accurate test can produce many false positives relative to true positives. When false positives make up a substantial fraction of all positive test results, the PPV is low. 
 
-```{r rat-mosaic}
+
+```{r}
+library(marimekko)
 #| label: fig-mosaic
 #| out-width: 80%
 #| fig-cap: | 
@@ -1333,7 +1335,7 @@ Focusing on the vertical segment representing positive test results (i.e., the s
 #| fig-alt: | 
 #|  Mosaic plot showing the relationship between rapid antigen test results and COVID-19 disease status, with the plot split first by test result. The plot consists of two vertical sections labeled “Test Neg.” and “Test Pos.” The width of each section is proportional to the total number of individuals with that test result. Within each section, the area is divided by disease status, showing the proportion of individuals with COVID-19 present versus COVID-19 absent. In the “Test Pos.” section, a substantial portion of the area corresponds to individuals with COVID-19, indicating that a positive test is associated with a higher probability of disease compared to the overall population. In the “Test Neg.” section, nearly all of the area corresponds to individuals without COVID-19, reflecting a high negative predictive value. The area of each region is proportional to the number of individuals in that category.
 
-library(ggmosaic)
+
 
 total <- 10000
 prev <- 0.05
@@ -1350,23 +1352,25 @@ true_neg  <- round(spec * d_c)
 false_pos <- d_c - true_neg
 
 counts <- data.frame(
-  disease = c("COVID Present", "COVID Present",
-              "COVID Absent",  "COVID Absent"),
-  test_result = c("Test Pos.", "Test Neg.",
-                  "Test Pos.", "Test Neg."),
+  disease = c("C+", "C+",
+              "C-",  "C-"),
+  test_result = c("T+", "T-",
+                  "T+", "T-"),
   n = c(true_pos, false_neg, false_pos, true_neg)
 )
 
 ggplot(counts) + 
-  geom_mosaic(
-    aes(x = product(test_result), weight = n,
-      fill = disease)) +
+  geom_marimekko(
+    aes(weight = n,
+      fill = disease),
+    formula = ~ test_result + disease) +
   scale_fill_manual(values = c("#247ba0", "#ff1654")) +
   labs(x = "", y = "", fill = "Disease") +
   theme_light() +
   theme(text = element_text(size = 15),
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank())
+
 ```
 
 A mosaic plot also helps us reason about how the PPV (as well as the NPV) would change if the disease were more or less common in the population. If the disease were more common, a larger portion of the population would have COVID-19, and this would change the composition of both the positive and negative test groups. In @fig-mosaic-prev-high, this appears as a larger share of the “Test Pos.” region corresponding to individuals with COVID-19, increasing the PPV. At the same time, the “Test Neg.” region contains a larger share of individuals with disease, reducing the NPV. The mosaic plot makes these changes visible by showing how the mix of individuals within each test result depends on disease prevalence. When a disease is common, then true positives make up a greater portion of all positive tests, which raises the PPV.
@@ -1379,7 +1383,7 @@ A mosaic plot also helps us reason about how the PPV (as well as the NPV) would 
 #| fig-alt: |
 #|     Mosaic plot showing the relationship between rapid antigen test results and COVID-19 disease status, with the plot split first by test result. In this version of the plot, there is a greater share of the "Test Pos." section that corresponds to individuals with the disease.
 
-library(ggmosaic)
+library(marimekko)
 
 total <- 10000
 prev <- 0.08
@@ -1404,9 +1408,10 @@ counts <- data.frame(
 )
 
 ggplot(counts) + 
-  geom_mosaic(
-    aes(x = product(test_result), weight = n,
-      fill = disease)) +
+  geom_marimekko(
+    aes(weight = n,
+      fill = disease),
+      formula = ~ test_result + disease) +
   scale_fill_manual(values = c("#247ba0", "#ff1654")) +
   labs(x = "", y = "", fill = "Disease") +
   theme_light() +

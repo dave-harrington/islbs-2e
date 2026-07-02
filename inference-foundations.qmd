@@ -4,10 +4,20 @@
 #| include: false
 
 source("_common.R")
+set.seed(080546)
 ```
 
 ::: {.chapterintro data-latex=""}
-Not surprisingly, many studies are now demonstrating the adverse effect of obesity on health outcomes. A 2017 study conducted by the consortium studying the global burden of disease estimates that high body mass index (a measure of body fat that adjusts for height and weight) may account for as many as 4.0 million deaths globally.  In addition to the physiologic effects of being overweight, other studies have shown that perceived weight status (feeling that one is overweight or underweight) may have a significant effect on self-esteem.
+
+This chapter explores how one learns about a population from a random sample taken from the population, focusing on the example of a population proportion.  The chapter introduces the main tools of statistical inference: confidence intervals to display the plausible values of a population proportion; and hypothesis tests that assess the strength of the evidence about whether a potentially important result in a randomized study might be due to chance variation.  Although the tools are discussed for population proportions, the same principles are used for population means and they are discussed in detail in later chapters. 
+
+Perhaps surprisingly, what can be learned about a population from a sample depends not only on the data in the sample, but also on the less visible, probabilistic features of the sample.  If repeated samples would have similar values for a sample proportion, a single sample may be sufficiently informative.  If sample proportions were very different from sample to sample, a study team would be less confident that at single sample proportion was informative.  
+
+This chapter explores methods used to understand the potential variability of a sample proportion when, as is the case for nearly all studies, it is possible to take only one sample from a target population.
+
+
+
+
 :::
 
 
@@ -18,10 +28,435 @@ terms_chp_1 <- c("data")
 ```
 
 
-<!--
 
-\footnote{DOI: 10.1056/NEJMoa1614362}
-\footnote{J Ment Health Policy Econ. 2010 Jun;13(2):53-63}\textsuperscript{,}\footnote{DOI: 10.1186/1471-2458-7-80}
--->
+## Populations versus samples
+
+### Sampling to learn about health care costs
+
+What proportion of families in the US experience difficulties in paying medical bills?   The US Centers for Disease Control (CDC) publishes  National Health Statistics Reports providing annual summaries of surveys on important issues in health care. ^[A list of available reports can be found at [National Health Statistics Reports](https://www.cdc.gov/nchs/products/nhsr.htm)] Data from a survey conducted in 2023 indicated that 35% (proportion 0.35) of respondents answered yes to the question  "In the past 12 months, did you or anyone in the family have problems paying or were unable to pay any medical bills?". [@nchs2023nhsr180] The proportion $p$ of all families in the US having difficulties paying medical bills is a population parameter. The collection of US families is the **target population** in this example.  The estimate $\hat{p}$ = 0.35 from the 2023 survey is sample estimate of $p$, also called a **point estimate** \index{point estimate}.  The parameter $p$ is a feature of the target population; $\hat{p} = 0.35$ is a feature of the sample of families participating in the survey.  In nearly all studies, there is one target population and, because sampling is expensive and time-consuming, only one sample from the target population.
+
+The principles of sampling from a population were outlined in @sec-sampling-from-a-populaton, the reasons for those principles become more evident here.   A sample is useful for learning about a population only when it is representative -- the characteristics of the sample should, on average, match the characteristics of the population.   Random sampling is the best way to achieve that goal.  None of the methods discussed in this section are reliable when the sample is not representative, or at least approximately so.
 
 
+
+```{r simulate-dpay-survey}
+sample_size <- 20
+p_yes = 0.25
+
+set.seed(1234)  
+dpay_survey <- tibble(
+
+  x = rbinom(n = sample_size, size = 1, prob = p_yes)
+)
+
+dpay_survey_2 <- tibble(
+
+  x = rbinom(n = sample_size, size = 1, prob = p_yes)
+)
+
+```
+
+::: {.workedexample data-latex=""}
+Suppose an outpatient clinic wishes to do an initial small survey of `r sample_size` of its patient population about their perception of medical costs, asking the same question posed in the CDC survey. What is the target population, what is the parameter of interest and how might it be estimated from the survey? 
+
+------------------------------------------------------------------------
+
+The population of interest is made up of the families who are members of and seek care at this clinic.  The parameter is $p$, the proportion of the population who have difficulty paying medical bills.  The sample consists of the `r sample_size` participants in the survey and $\hat{p}$ will be the proportion of the sample who report having difficulty with medical expenses.
+:::
+
+How might one design the data collection for the sample?
+
+::: {.workedexample data-latex=""}
+Suggest two designs for the survey.  What are the strengths and weaknesses of each design?
+
+------------------------------------------------------------------------
+
+Design 1:  Use the records of outpatient visits to randomly sample `r sample_size` patients visiting the clinic  during the past year, then use email and regular mail to contact each of these patients with the survey.  Some advantages of this design are that it is a truly random sample from the population treated in the last year.   The anonymity of respondents can be preserved by making sure responses contained no information that might identify the respondent beyond the date treated. It might suffer, however, from a low response rate raising the issue of whether it was representative of its target population.
+
+Design 2:  Randomly pick a day a month in the future and do systematic sampling from visitors to the clinic.  The systematic sampling would randomly choose a start time for the survey, then ask the question of every 50^th^ patient arriving at the clinic until `r sample_size` patients had been presented with and completed the survey.    This design may easier to execute than a random sample and would present a more accurate picture of current attitudes.  It relies on the assumption that patients seen on any given day of the week are representative of the outpatient population.
+
+These are not the only advantages or disadvantages of the two designs and are not the only possible designs.  Other possible designs are discussed in @sec-sample-surveys. 
+:::
+
+For simplicity the example uses the assumption that all `r_sample_size` patients presented with the survey agreed to respond, and all the responses were either Yes or No. This condition is rarely perfectly true in practice and is discussed later in a more realistic example. @tbl-dpay-outcomes shows the data from the `r sample_size` respondents arranged in 4 rows of 5 responses per row, with N indicating No and **Y** Yes.
+
+
+
+|  |  |  |  |  |
+| :---: | :---: | :---: | :---: | :---: |
+| N | N | N | N | N |
+| N | N | **Y** | N | N |
+| N | **Y** | N | N | N |
+| N | N | N | **Y** | N |
+
+: Responses from the 20 respondents in the survey. {#tbl-dpay-outcomes} 
+
+@tbl-dpay-survey summarizes the outcome of the simulated survey.  Of the `r sample_size` respondents, `r sum(dpay_survey$x)` indicated they or a family member did have difficulties with medical expenses.  The estimated proportion $\hat{p}$ from the survey is `r sum(dpay_survey$x)` / `r sample_size` = `r sum(dpay_survey$x) / sample_size`.
+
+
+```{r tbl-dpay-survey}
+#| tbl-cap:  "Distribution of outcomes from the simulated survey about medical expenses.  Participants responding Yes did experience difficulties. "
+#| tbl-pos: H
+dpay_survey %>% 
+  mutate(Difficulty_paying = factor(x, 
+                                    levels = c(0, 1), 
+                                    labels = c("No", "Yes"))) |> 
+  count(Difficulty_paying, name = "Count") %>% 
+  mutate(Proportion = Count / sum(Count)) %>% 
+  kbl(linesep = "",
+      booktabs = TRUE,
+      align = "lrr",
+      col.names = c("Difficulty paying", "Count", "Proportion"),
+    digits = 2) |> 
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    latex_options = c("striped"),
+    full_width = FALSE
+  )
+
+```
+
+
+
+## Sampling variability
+
+If the clinic were to repeat its small survey, a different `r sample_size` participants would respond and their experience paying medical expenses would be different, perhaps indicating that `r sum(dpay_survey_2$x)` responding Yes, with sample proportion  `r sum(dpay_survey_2$x) / sample_size`.  A third survey could yield a different result.  
+
+In general, repeated surveys would yield a collection of different values for $\hat{p}$.  The **sampling distribution** \index{sampling distribution} for $\hat{p}$ is the set of all possible values of the estimate that would arise from repeated sampling. The variability among this collection is called the  **sampling variability** \term{sampling variability} of the estimate, since it is caused by the differences among the random samples. 
+
+How might this variability affect the interpretation of the initial result? When sampling variability is small, the estimates are similar and may provide reasonably precise information about the population parameter. Conversely, large sampling variability suggests that different surveys might yield very different results, making a survey less informative.  Roughly speaking studies with large sampling variability have more uncertainty in parameter estimates than those with small sampling variability.
+
+Repeated sampling from a target population is straight forward to imagine, but in nearly all studies impossible to do. The clinic might be able to repeat its survey once or even twice, but even this small survey cannot be repeated enough times to shed light on the sampling distribution.  Suppose for example this clinic serves only 100 families -- an unrealistically low number and probably not financially sustainable. There would be approximately 5.4 $\times$ 10^20^ possible samples of size 20! This is approximately 1.34 billion times larger than the largest estimate of the number of stars in the Milky Way!  It would be easier to attempt a census of the 100 families.  But what if the number of families is closer to 1,000, or even 5,000.   A census would be impractical and the number of different random samples would be unimaginably large.
+
+Fortunately, there are ways to estimate a sampling distribution that do not involve repeating a survey an essentially infinite number of times.  The two most common are a computational simulation based approach -- bootstrapping, explained in @sec-bootstrapping-sampling-dist -- and a theory based method using the Normal probability model, explained later in this chapter.
+
+## Bootstrap estimates of sampling variability {#sec-bootstrapping-sampling-dist}
+
+Bootstrap estimates of sampling variability are based on an appealing idea: ^[Bootstrapping was proposed by Bradley Efron (@efron1979bootstrap).]
+
+- Use a representative sample to mimic the larger target population by replicating the sample a large number of times.  @tbl-dpay-replication below illustrates this step for the hypothetical clinic survey.
+
+- Repeat the original study repeatedly by sampling from the expanded sample, calculating a sample proportion.  Each new sample is called a \term{bootstrap sample} **bootstrap sample**. In practice, 10,000 bootstrap samples are constructed.
+
+- Calculate the estimate in each bootstrap sample and store it. Each new value of the estimate is called a \term{bootstrap estimate} **bootstrap estimate**. This collection of estimates make up the bootstrap distribution and the variability among the bootstrap estimates mimics the  sampling variability of the estimate.
+
+
+@tbl-dpay-replication shows what the replicated sample from the survey, with the first 12 rows showing the sample repeated 3 times, and the vertical ellipses indicating that the table has a too many rows to show them all. Because it is derived from the original sample, 15% of the entries will be Y and 85% N.
+
+
+|  |  |  |  |  |
+| :---: | :---: | :---: | :---: | :---: |
+| N | N | N | N | N |
+| N | N | **Y** | N | N |
+| N | **Y** | N | N | N |
+| N | N | N | **Y** | N |
+| N | N | N | N | N |
+| N | N | **Y** | N | N |
+| N | **Y** | N | N | N |
+| N | N | N | **Y** | N |
+| N | N | N | N | N |
+| N | N | **Y** | N | N |
+| N | **Y** | N | N | N |
+| N | N | N | **Y** | N |
+| $\vdots$ |  $\vdots$ |  $\vdots$ | $\vdots$ | $\vdots$ |
+
+: The data in @tbl-dpay-outcomes replicated many times. {#tbl-dpay-replication}
+
+###  Bootstrapping the health care costs survey
+
+With modest computational resources, it is possible to construct, store and sample repeatedly from a  large number of replicates of a sample, but there is a simpler and more efficient way to accomplish the same goal.  In simple random sampling from the large dataset in @tbl-dpay-replication, the selection of a particular member will not appreciably change the composition of the table. In other words,  the chance of selecting any element from the table does not depend on any other items selected either before or after that element.  In statistical terms each selection is made randomly and independently of the others.  **Sampling with replacement** \term{sampling with replacement} from the original sample of size 20 in @tbl-dpay-outcomes has the same properties. In sampling with replacement, any member chosen is both included in a new sample and kept in the collection of 20.  The composition the data in @tbl-dpay-outcomes does not change so new items are chosen independently of other sampling choices. 
+
+```{r prepare-bootstrap-flow}
+# Load required libraries
+# code from Gemini
+library(ggplot2)
+library(tibble)
+
+# 1. Define the coordinates for taller flowchart boxes (height expanded to 1.4 units)
+boxes <- tibble(
+  x_min = c(1.5, 1.5, 1.5, 1.5, 1.5), 
+  x_max = c(8.5, 8.5, 8.5, 8.5, 8.5), 
+  y_min = c(8.3, 6.3, 4.3, 2.3, 0.3), # Lowered the bottoms
+  y_max = c(9.7, 7.7, 5.7, 3.7, 1.7), # Raised the tops
+  label = c(
+    "Original Sample\n (Sample size n = 20)",
+    "Step 1: Resample with Replacement\n(Sample size n = 20)",
+    "Step 2: Calculate sample proportion",
+    "Step 3: Repeat B Times\n(typically, B = 10,000)",
+    "Final step:\n Graph the distribution of the bootstrap estimates"
+  )
+)
+
+# 2. Standard downward connecting arrows (adjusted to meet the new box edges)
+down_arrows <- tibble(
+  x     = c(5.0, 5.0, 5.0, 5.0),
+  y     = c(8.3, 6.3, 4.3, 2.3),
+  xend  = c(5.0, 5.0, 5.0, 5.0),
+  yend  = c(7.7, 5.7, 3.7, 1.7)
+)
+
+# 3. Red loop-back lines (adjusted to connect perfectly to the taller boxes)
+loop_lines <- tibble(
+  x     = c(8.5, 9.3),
+  y     = c(3.0, 3.0),
+  xend  = c(9.3, 9.3),
+  yend  = c(3.0, 7.0)
+)
+
+loop_arrow <- tibble(
+  x     = 9.3,
+  y     = 7.0,
+  xend  = 8.5,
+  yend  = 7.0
+)
+
+```
+
+@fig-bootstrap-flow shows schematically the process of bootstrapping the clinic survey. 
+
+
+```{r fig-bootstrap-flow}
+#| fig-cap: "Flow-diagram for bootstrapping a sample"
+#| fig-alt: |
+#|   "Coming"
+#| fig-asp: 0.6
+#| layout-ncol: 1
+# Create the ggplot
+ggplot() +
+  # Draw the boxes
+  geom_rect(data = boxes, aes(xmin = x_min, xmax = x_max, ymin = y_min, ymax = y_max),
+            fill = "skyblue", color = "darkblue", linewidth = 0.8, alpha = 0.7) +
+  
+  # Add text inside the boxes
+  geom_text(data = boxes, aes(x = (x_min + x_max)/2, y = (y_min + y_max)/2, label = label),
+            size = 3.8, fontface = "bold", color = "black", lineheight = 1.2) +
+  
+  # Draw the downward straight arrows
+  geom_segment(data = down_arrows, aes(x = x, y = y, xend = xend, yend = yend),
+               arrow = arrow(length = unit(0.3, "cm")), color = "black", linewidth = 0.8) +
+  
+  # Draw the dashed loop-back lines (without arrows)
+  geom_segment(data = loop_lines, aes(x = x, y = y, xend = xend, yend = yend),
+               color = "darkgreen", linewidth = 0.8, linetype = "dashed") +
+  
+  # Draw the final loop-back segment (with the arrow pointing left)
+  geom_segment(data = loop_arrow, aes(x = x, y = y, xend = xend, yend = yend),
+               arrow = arrow(length = unit(0.3, "cm")), color = "darkgreen", 
+               linewidth = 0.8, linetype = "dashed") +
+  
+  # Add a label to the loop arrow
+  annotate("text", x = 9.7, y = 5.0, label = "Repeat", color = "darkgreen", fontface = "bold", size = 3.5) +
+  
+  # Set limits and presentation themes
+  xlim(0.5, 10.5) +
+  ylim(0, 10) +
+  theme_void() +
+  labs(title = "The Bootstrapping Process Flowchart",
+       subtitle = "Creating an empirical sampling distribution from a single sample") +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 16, margin = margin(b = 5)),
+    plot.subtitle = element_text(hjust = 0.5, face = "italic", size = 11, margin = margin(b = 15)),
+    plot.margin = margin(20, 20, 20, 20)
+)
+```
+
+@fig-dotplot-bootstrap-survey-100 shows a dot plot of the values of the bootstrap estimates of proportion in the clinic study for 100 bootstrap samples. One hundred is too few to provide an accurate estimate of the sampling distribution, but is useful to help understand the process.  Each of the 100 dots in the figure correspond to a bootstrap sample and estimate.  For example, the 2 dots above 0.0 on the horizontal axis indicate that in 2 of the 100 bootstrap samples no responses were Yes (Y) to the question about difficulty paying medical bills.
+
+
+```{r, create-bootstrap-dist-20-100}
+set.seed(1234)
+bootstrap_dist_20_100 <- dpay_survey |> 
+  specify(response = x) |>  
+  generate(reps = 100, type = "bootstrap") |>  
+  calculate(stat = "mean") 
+
+# visualize(bootstrap_dist_20_100)
+
+```
+
+```{r fig-dotplot-bootstrap-survey-100}
+#| fig-cap: "Dot plot of the bootstrap distribution of the clinic survey, 100 bootstrap samples."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(bootstrap_dist_20_100, aes(x = stat)) +
+  geom_dotplot(
+    aes(y = after_stat(count)),
+    binaxis = "x",
+    binwidth = 0.05, 
+    method = "histodot",
+    stackgroups = TRUE,
+    stackdir = "up",
+    dotsize = 0.15,
+    color = "white",
+    fill = "#56B4E9"
+      ) +
+  scale_x_continuous(
+    breaks = seq(0.0, 0.6, by = 0.10),
+    limits = c(-0.05, 0.6)) + 
+  scale_y_continuous(
+    breaks = seq(0, 40, by = 10),    
+    limits = c(0, 35)             
+  ) +
+  labs(
+    x = "Bootstrap estimate of proportion", 
+    y = "Count"
+  ) 
+
+```
+
+::: {.guidedpractice data-latex=""}
+
+How many bootstrap samples yielded at least 30 answers of Yes? [^inference-foundations-401] 
+:::
+
+[^inference-foundations-401]:  Since there are a total of 4 dots above the proportions 0.3 or larger, 4 of the 100 bootstrap estimates had the answer Yes.
+
+::: {.workedexample data-latex=""}
+
+Describe the bootstrap distribution in @fig-dotplot-bootstrap-survey-100. Why are the bootstrap estimates limited to the values that are multiples of 0.05? 
+
+------------------------------------------------------------------------
+
+The distribution is unimodal, with mode 0.15 and is slightly skewed right.  Since the original and bootstrap samples are size $n$ = 20, the proportions of Yes answers must be one of  0/20, 1/20, $\ldots$, 20/20.
+
+:::
+
+
+For a bootstrap distribution to accurately mimic the true sampling distribution, each bootstrap sample and estimate must use the same sampling design and calculation of the estimate as in the original study.  Random sampling without replacement in the bootstrap process in this example relies on the condition that the original sample was a simple random sample from the target population.  More complex sampling designs for the original sample must be used in the bootstrap re-sampling; those are discussed in more advanced texts and not covered here.
+
+@fig-hist-bootstrap-survey-10000 is a histogram of the bootstrap distribution for the estimate from the clinic survey based on the larger (and more standard) 10,000 bootstrap samples.  The height of the bars above each possible estimate show the number of bootstrap samples that yielded that estimate.
+
+
+
+```{r}
+boot_dist_10000 <- dpay_survey |> 
+  specify(response = x) |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "mean")
+
+```
+
+```{r fig-hist-bootstrap-survey-10000}
+#| fig-cap: "Histogram of the bootstrap distribution of the clinic survey, 10000 bootstrap samples."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(boot_dist_10000, aes(x = stat)) +
+  geom_histogram(
+    binwidth = 0.05, 
+    center = 0.0,         # Centers the first bin exactly on 0.0 (and thus 0.05, 0.10, etc.)
+    color = "white", 
+    fill = "#56B4E9"      # A clean blue color resembling infer's theme
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.0, 0.6, by = 0.10),
+    limits = c(-0.05, 0.60) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count"
+  ) 
+
+```
+::: {.workedexample data-latex=""}
+
+Compare Figures  [@fig-hist-bootstrap-survey-100] and [-@fig-hist-bootstrap-survey-10000].  What features are similar in both distributions?  What is apparent in the distribution based on 10,000 replicates that does appear in the distribution based on only 100 replicates?
+
+
+------------------------------------------------------------------------
+
+Figures [@fig-dotplot-bootstrap-survey-100] and  [-@fig-hist-bootstrap-survey-10000] both show right-skewed, unimodal distributions with mode 0.15.  The distribution with the larger number of replicates shows a larger maximum value (0.4) and that the number of replicates with estimated proportion 0.20 and 0.25 are indeed different.
+:::
+
+The bootstrap distributions in Figures [@fig-dotplot-bootstrap-survey-100] and  [-@fig-hist-bootstrap-survey-10000] are discrete because the design of the survey limits the values of estimated proportions to multiples of 0.05.  A more realistic example is provided by data from the Somerville Happiness Survey introduced in @sec-somerville-happiness.
+
+### The Somerville Happiness Survey {#sec-somerville-bootstrap-example}
+
+For the 2023 Happiness Survey, the analytic team randomly sampled 5,000 addresses in Somerville and sent paper surveys to those addresses.  The paper survey included a QR code  with a link to complete the survey online.  The online survey was available in English, Spanish, Portuguese, Haitian Creole, Nepali, Traditional Chinese, and Simplified Chinese. Reminder post cards were sent out a few weeks after the initial mailing.  Since the survey instructions asked for one response per address, it is best viewed as a household survey.
+
+Twenty percent of the households sent a survey responded, raising the possibility of response bias.  The analyses of the survey in this chapter rely on the strong assumption that the 1006 responders can be viewed as a representative sample of the city residents.  Advanced treatments of survey research methods discuss methods for checking this assumption and to correct for response bias.
+
+Do Somerville residents have difficulty paying for basic necessities? The survey included the question "In the past month have you had difficulty paying for any of the following? Check all that apply."  The choices were food, housing, utilities, none or other (specified).  Response were coded 0 (for No) if the respondent chose "none", and 1 (for Yes) if anything else was chosen. 
+
+::: {.guidedpractice data-latex=""}
+
+What is the population parameter of interest in this setting?  What would be the natural estimate? [^inference-foundations-402]
+:::
+
+[^inference-foundations-402]:  The population parameter is the proportion of Somerville households who have difficulty paying for basic necessities
+
+
+
+
+## Bootstrap confidence intervals {#sec-bootstrap-confidence-intervals}
+
+```{r}
+
+dpay_survey_boot_ci <- boot_dist_10000|> 
+  get_confidence_interval(
+                          level = 0.95,
+                          type = "percentile")
+
+```
+
+
+A bootstrap confidence interval provides a margin of error for an estimated proportion.  It supplements a point estimate with a range of values that could plausibly contain the true proportion. @fig-hist-bootstrap-survey-10000 shows that assuming that the true proportion could be any values between 0 and 1 that is a multiple of 0.05 would be uninformative (silly, actually) because bootstrap distribution of the original survey does not contain any estimates larger than 0.40.  The value 0.75, for instance, is completely inconsistent with the data.  The values at the extreme ends of the distribution (0.00 and 0.40) show up so infrequently that they may not be plausible values.
+
+A 95% bootstrap confidence interval trims the lower and upper 2.5% from the bootstrap distribution and uses the middle 95% for the margin of error, or interval estimate.  
+
+In the original survey, the estimated proportion of families experiencing difficulty paying medical bills was $\hat{p}$ = 0.15, but this is only an estimate based on a small survey, not the true proportion of families seen in this clinic who have difficulties with medical expenses.  It is helpful to have a \term{margin of error} **margin of error** for the estimate -- a  plausible range of values that are consistent with the data.  The plausible range would be an interval of values that would include the true (but unknown) proportion a 
+
+but @fig-hist-bootstrap-survey-10000 indicates that repeated surveys could have produced other values for the estimates.  Since the value 0.15 is 
+
+If this small survey was repeated many times what would be plausible values of the estimated parameter that would be consistent with the observed data?
+
+It would be uninformative (useless, actually!) to claim that the plausible values would be any multiple of 0.05.  The bootstrap distribution of the original survey does not contain any estimates larger than 0.40.
+
+
+Instead of guessing what other values might have been observed, data analysts use the bootstrap distributions to construct a margin of error for the estimate.  
+
+A bootstrap confidence interval
+
+
+n plain language, a bootstrap confidence interval is like giving your data a margin of error based on its own internal consistency. Instead of guessing how much your results might change if you could magically rerun your entire study with thousands of new people, you use a computer to simulate that exact process using only the group of people you already have.
+
+```{r}
+#| fig-cap: "Histogram of the bootstrap distribution of the clinic survey, 10000 bootstrap samples."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(boot_dist_10000, aes(x = stat)) +
+  geom_histogram(
+    binwidth = 0.05, 
+    center = 0.0,         # Centers the first bin exactly on 0.0 (and thus 0.05, 0.10, etc.)
+    color = "white", 
+    fill = "#56B4E9"      # A clean blue color resembling infer's theme
+  ) +
+  # Add the vertical lines for your interval boundaries
+  geom_vline(
+    xintercept = c(0.113, 0.158), 
+    color = "firebrick", 
+    linetype = "dashed", 
+    linewidth = 0.8
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.0, 0.6, by = 0.10),
+    limits = c(-0.05, 0.60) 
+  ) +
+  labs(
+    x = "Bootstrap proportions", 
+    y = "Count", 
+    title = "Simulation-Based Bootstrap Distribution"
+  )
+
+```

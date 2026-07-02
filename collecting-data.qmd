@@ -372,7 +372,7 @@ terms_chp_2 <- c(terms_chp_2, c("observational study",
 ```
 ## Sample surveys {#sec-sample-surveys}
 
-### Example: The Somerville Happiness Survey
+### Example: The Somerville Happiness Survey {#sec-somerville-happiness}
 
 How does the opinion about sidewalk conditions in a city differ between citizens with and without disabilities? The mosaic plot in   @fig-somerstat-2023-disability-sidewalks shows the association between disability status and attitudes about sidewalk maintenance in Somerville MA, suburb of Boston. Unsurprisingly,  citizens with a disability are more likely to report being either unsatisfied or very unsatisfied with sidewalk maintenance than those without a disability. Perhaps equally surprising, the proportion of residents who are very satisfied with sidewalk maintenance is about the same in both groups.
 
@@ -408,13 +408,17 @@ somerstat_sidewalks <-  somerstat_2023 |>
 #|      There are many more respondents without than with a disability.
 #|   
 #| fig-asp: 0.4
-    
+
 ggplot(somerstat_sidewalks) +
-  geom_mosaic(aes(x = product(Disability), fill = Sidewalks.Accessibility)) +
-  labs(x = "Disability", y = "Sidewalk satisfaction") +
-  guides(fill = FALSE)
+  geom_marimekko(
+    formula = ~ Disability | Sidewalks.Accessibility,
+    aes(fill = Sidewalks.Accessibility),
+    show.legend = FALSE
+  ) +
+  labs(x = "Disability", y = "Sidewalk satisfaction")
 
 ```
+
 
 How does the Somerville city government learn about this and other views of its residents? [SomerStat](https://www.somervillema.gov/departments/mayors-office/somerstat) is Somerville’s performance management and data analytics program.  Since 2011, the program has conducted the [Somerville Happiness Survey](https://www.somervillema.gov/HappinessSurvey) every two years, asking residents about their happiness and satisfaction with city services. The survey covers a range of topics, from neighborhood street design to educational opportunities. The publicly available data from the 2023 survey were used to construct @fig-somerstat-2023-disability-sidewalks.
 
@@ -424,7 +428,7 @@ A \index{census} **census** collects information on every unit in a \index{popul
 
 In almost all cases, it is either impossible or too expensive to collect information from all members of a  population.  In fact, it is unnecessary to conduct a full census to learn about a population because sampling from a population, when done correctly, provides reliable information about the characteristics of a large population. The US Centers for Disease Control (US CDC) conducts several surveys to obtain information about the US population, including the [Behavior Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS). The BRFSS was established in 1984 to collect data about health-related risk behaviors, and now collects data from more than 400,000 telephone interviews conducted each year. Data from a recent BRFSS survey are used later in @sec-inference-foundations. The CDC conducts similar surveys for diabetes, health care access, and immunization. Likewise, the World Health Organization (WHO) conducts the [World Health Survey](http://www.who.int/healthinfo/survey/en/) in partnership  with approximately 70 countries to learn about the health of adult populations  in those countries.  The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) discussed in @sec-relationships-two-categorical explores values, beliefs, and cultural norms in 100 countries.
 
-The general principle of sampling is straightforward: a sample is useful for learning about a population when it is a \index{representative sample}{sample!representative sample} **representative sample**. In other words, the characteristics of the sample should, on average, match the characteristics of the population.   
+The general principle of sampling is straightforward: a sample is useful for learning about a population only when it is a \index{representative sample}{sample!representative sample} **representative sample**. In other words, the characteristics of the sample should, on average, match the characteristics of the population.   
 
 Many important features of a population are characterized by **statistical parameters** \index{parameters of a distribution}, such as the average amount of carbon sequestered in the trees in Portland parks. In @sec-summarizing-numerical-data the mean carbon sequestered in the random sample of 500 trees was a **statistic**, an estimate of the population average based on that sample.     
 
@@ -626,7 +630,8 @@ somerstat_sidewalks_wna <-  somerstat_2023 |>
 
 
 
-  - **Item non-response bias** \index{item non-response-bias} Even when someone participates in a survey, they may choose not to answer certain questions. For example may sometimes be reluctant reluctant to report whether they have a disability. @tbl-somerstat-2023-disability-sidewalks shows the count data used to create @fig-somerstat-2023-disability-sidewalks, but with more detail. The first 2 rows and 5 columns of the table contain the data in the table.    The label "NA" in the table denotes a non-response to a category.  Ninety-five participants did not answer the question about a the presence of a disability; 10 did not answer the question about sidewalk maintenance, and 2 did not answer either question.  The table also adds the category "Not Sure" which was omitted from  @fig-somerstat-2023-disability-sidewalks because it did not seem  informative about opinions on sidewalk maintenance,
+  - **Item non-response bias** \index{item non-response-bias} Even when someone participates in a survey, they may choose not to answer certain questions. For example may sometimes be reluctant reluctant to report whether they have a disability. @tbl-somerstat-2023-disability-sidewalks shows the count data used to create @fig-somerstat-2023-disability-sidewalks, but with more detail. The first 2 rows and 5 columns of the table contain the data in the table.    The label "NA" in the table denotes a non-response to a category.  Ninety-five participants did not answer the question about a the presence of a disability; 10 did not answer the question about sidewalk maintenance, and 2 did not answer either question.  The table also adds the category "Not Sure" which was omitted from  @fig-somerstat-2023-disability-sidewalks because it did not seem  informative about opinions on sidewalk maintenance.  
+
 
 ```{r}
 #| label: tbl-somerstat-2023-disability-sidewalks
@@ -653,11 +658,12 @@ somerstat_sidewalks_wna |>
   row_spec(4, bold = TRUE) 
 ```
 
-    Methods to adjust for non-response bias and item non-response are discussed in advanced texts about survey design and analysis and are beyond the scope of this  text.  It is important, however, to be aware of these possible sources of bias when reading the results of a survey.
 
   - **Response bias** \index{response bias} Respondents to a survey sometimes do not respond truthfully to a survey question they deem sensitive or even invasive or because of concern for the confidentiality of survey data.  Respondents to an employee survey may be reluctant to disclose health issues if they feel that disclosing mental health issues might lead to discrimination or loss of employment.
 
   - **Sampling bias** \index{sampling bias} Sampling bias occurs when a systematic error in data collection causes an unrepresentative sample. Sampling bias leads to *unintended* disproportionate sampling.   Convenience sampling generally leads to sampling bias as illustrated in @fig-sample-convenience-health-plan. Homeless or marginally housed populations are sometimes missed in health care surveys because of the lack of accurate contact information.
+  
+Methods to adjust for non-response bias and item non-response are discussed in advanced texts about survey design and analysis and are beyond the scope of this  text.  It is important, however, to be aware of these possible sources of bias when reading the results of a survey.
 
 ```{r }
 #| include: false

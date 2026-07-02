@@ -302,21 +302,21 @@ knitr::include_graphics("./exercises/images/ma-forests.png")
 
 **Quality control in patient billing**  The management of a large  clinic wishes to design a system for checking the accuracy of its patient billing procedures.  The accounting staff processes about 200 patient bills each day.  The management team would like to check 50 randomly selected bills each week. 
 
-    a. Propose a sampling strategy for choosing the 50 bills.
+   a. Propose a sampling strategy for choosing the 50 bills.
     
-    b. Suppose for billing purposes, the patient population of the clinic consists of two groups, one with employer provided health insurance, and one with governnment provided  health insurance (medicare or medicaid).  How should the sampling scheme in part a be modified to reflect this?
+   b. Suppose for billing purposes, the patient population of the clinic consists of two groups, one with employer provided health insurance, and one with governnment provided  health insurance (medicare or medicaid).  How should the sampling scheme in part a be modified to reflect this?
     
 **Assessing sexual misconduct in higher education**  The 2024 Higher Education Sexual Misconduct and Awareness (HESMA) survey assessed the prevalence of types of sexual misconduct at 10 participating colleges and universities.  The full report is publicly available at [this website](https://www.westat.com/wp-content/uploads/2024/10/HESMA_FinalAggregateReport_10_21_24.pdf).  The sampling methodology for the report is described in the methodology section listed in the table of contents.  Based on that section answer the following questions:
  
-    a. What was the population of interest for the survey?
+   a. What was the population of interest for the survey?
     
-    b. What was the sampling frame?
+   b. What was the sampling frame?
     
-    c. What type of sampling did the study use?
+   c. What type of sampling did the study use?
     
-    d.  What was the response rate?
+   d.  What was the response rate?
     
-    e.  Describe how both non-response bias and item non-response bias might influence the results of the survey.
+   e.  Describe how both non-response bias and item non-response bias might influence the results of the survey.
 
 *This section contains open-ended discussion questions and prompts for exploring data on the web.  They are most valuable when done in groups or in smaller course section meetings.  No example answers are provided, but questions usually provide hints on how to get started.*
 

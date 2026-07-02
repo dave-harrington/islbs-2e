@@ -74,19 +74,20 @@ portland_size <- nrow(pdxTrees_parks_sample)
 
 \index{data!pdxTrees|(}
 
-During photosynthesis, trees remove carbon dioxide from the air, combine it with water, and convert it to sugars and oxygen.^[The sugars created during photosynthesis are primarily sucrose, glucose and fructose.] The sugars are then distributed throughout the tree's tissues. This process of capturing carbon from the air and storing it is called carbon sequestration. Forests typically store twice as much carbon as they emit and are an important component in mitigating the effect of greenhouse gases on climate change. 
+Trees help mitigate the effect of greenhouse gasses on climate change by removing carbon dioxide from the air during a process called carbon sequestration. During photosynthesis, trees (and other plants) combine the carbon dioxide with water to convert it to sugars that support the growth of the tree and oxygen that is released back into the atmosphere.^[The sugars created during photosynthesis are primarily sucrose, glucose and fructose.] The carbon extracted during photosynthesis is stored in the biomass of the tree and is called the carbon storage.  The carbon sequestration rate and the amount of carbon stored are among the many measures of the importance and health of urban trees and forests.
 
-How much carbon do trees store? How does the amount of carbon stored relate to features such as tree height and type?
+How might carbon sequestration depend of a tree depend on simple features such as its height and vegetation type?
 
-Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involved/treeinventory) can be used to explore such questions. The project has compiled a comprehensive inventory of trees in Portland, Oregon; these data are important for managing Portland's urban forest, a particularly valuable resource.  According to [Portland’s city government](https://www.portland.gov/council/documents/ordinance/passed/191975), trees provide an estimated $40 million annually in environmental benefits to Portland, including air pollution removal, reducing storm water runoff, and carbon sequestration. 
+Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involved/treeinventory) can be used to explore this. The project has compiled a comprehensive inventory of all trees in Portland, Oregon; the data are important for managing Portland's urban forest, a particularly valuable resource.  According to [Portland’s city government](https://www.portland.gov/council/documents/ordinance/passed/191975), trees provide an estimated $40 million annually in environmental benefits to Portland, including air pollution removal, reducing storm water runoff, and carbon sequestration. 
 
-The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as a tree's amount of carbon stored and its financial value (both as a landscape asset and as a tool for mitigating greenhouse gases).
+The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as the rate at which carbon is sequestered and the amount stored. ^[Carbon sequestration and storage cannot be measured directly; it is predicted with equations that use features such as  wood sampled from the tree and the health of its canopy. For simplicity this chapter treats the sequestration and storage as measurable quantities. ]
 
-How can all this information be used to better understand the urban forest? It would be impossible to make sense of the data by trying to read through each of the measurements for each tree. Instead, these data need to be organized in a way that makes it feasible to calculate summaries and identify trends. As defined in [*Data Feminism*](https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/3) [@dignazio2023data], "Data, after all, is information made tractable." The measurements collected in the field must be structured in a way that facilitates operations such as counting, sorting, and visualizing. 
+<!---
+It would be impossible to make sense of the data by trying to read through each of the measurements for each tree. Instead, these data need to be organized in a way that makes it feasible to calculate summaries and identify trends. As defined in [*Data Feminism*](https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/3) [@dignazio2023data], "Data, after all, is information made tractable." The measurements collected in the field must be structured in a way that facilitates operations such as counting, sorting, and visualizing. 
 
-@fig-trees-carbon-height-type shows how the relationship between amount of carbon removed from the atmosphere and tree height differs by functional type. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without much additional familiarity with these data, a viewer can already glean some key ideas from the visualization, such as how most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots) and that the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. 
+--->
 
-This chapter will discuss fundamental principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
+@fig-trees-carbon-height-type shows the relationship between carbon sequestration, tree height differs  functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without much additional familiarity with these data, a viewer can already glean some key ideas from the visualization, such as how most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots) and that the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
 
 ```{r, message = F}
 #| label: fig-trees-carbon-height-type
@@ -121,7 +122,7 @@ This section introduces and explores some of the 34 variables collected. The ful
 | `Structural_Value` | An estimate of the monetary value of replacing the tree and the benefits that it provides, based on methods from the Council of Tree and Landscape Appraisers |
 | `Carbon_Storage_lb` | An estimate of the amount of carbon (in lbs.) that is bound up in both the above-ground and below-ground parts of the tree. It is total amount of carbon that is currently stored in the biomass of a tree. |
 | `Pollution_Removal_value` | An estimate of the monetary value associated with tree effects on atmospheric pollution annually. Expressed in US dollars and reflects the cost savings associated with the tree's role in improving air quality. |
-| `Carbon_Sequestration_lb` | An estimate of the amount of carbon sequestered annually. |
+| `Carbon_Sequestration_lb` | An estimate of the amount of carbon (in lbs) sequestered annually. |
 | `Carbon_Sequestration_value` | Similar to `Pollution_Removal_value`, but an estimate of the financial value the annual carbon removal of the tree in terms of pollution mitigation. Expressed in US dollars. |
 
 : Variable descriptions in the Portland tree data {#tbl-portland-tree-descriptions} {tbl-colwidths="\[25,75\]"}
@@ -354,7 +355,6 @@ For ordered categorical variables, it can also be useful to include a column of 
 #| fig-alt: "Counts, proportions and cumulative proportions of spine condition
 #|    in the `crabs` dataset."
 #| tbl-pos: H
-source("_common.R")
 
 
 crabs |> 
@@ -387,7 +387,7 @@ terms_chp_1 <- c(terms_chp_1, c("frequency table",
 
 ```{r crabs-bar-graph}
 #| label: fig-crabs-counts-proportions
-#| fig-cap: Distribution of crab carapace colors.
+#| fig-cap: Distribution of crab carapace colors
 #| fig-subcap:
 #|   - Counts of color.
 #|   - Proportions of color.
@@ -916,7 +916,7 @@ ggplot(crabs, aes(x = satell)) +
   scale_x_continuous(breaks = seq(0, 15, 1)) 
 ```
 
-**The empirical rule for symmetric distributions**
+**The empirical rule for symmetric distributions** {#sec-empirical-rule-intro}
 
 \index{data!crabs|(}
 
@@ -1201,10 +1201,16 @@ ggplot(wvs_edu_health_cc, aes(x = Education_level, fill = Health_status)) +
 #|      Middle education is the most frequent; High is the least frequent
 #|   
 #| fig-asp: 0.4
+
+library(marimekko)
+
 ggplot(wvs_edu_health_cc) +
-  geom_mosaic(aes(x = product(Education_level), fill = Health_status)) +
+  geom_marimekko(
+    aes(fill = Health_status),
+    formula = ~ Education_level | Health_status
+  ) +
   labs(x = "Education level", y = "Health Status") +
-  guides(fill = FALSE)
+  guides(fill = "none")
 
 ```
 
