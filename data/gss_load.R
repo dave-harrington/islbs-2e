@@ -1,4 +1,9 @@
 
+install.packages("gssr", repos = "https://kjhealy.r-universe.dev")
+install.packages("gssrdoc", repos = "https://kjhealy.r-universe.dev")
+
+
+
 
 # remotes::install_github("kjhealy/gssrdoc")
 # remotes::install_github("kjhealy/gssr")
@@ -11,6 +16,12 @@ library(tidyverse)
 #fetch data
 
 data(gss_all)
+
+# sample code for creating pseudo sample
+# set.seed(1)
+# gss_pseudo <- gss_sub %>%
+#  filter(!is.na(wtssnrps)) %>%
+#  slice_sample(n = 50000, weight_by = wtssnrps, replace = TRUE)
 
 
 gss_df <- gss_all |> 

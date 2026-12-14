@@ -168,10 +168,10 @@ There are 6 possible outcomes for the first die, and for each of those outcomes 
 
 ::: {.guidedpractice data-latex=""}
 
-Describe the event $A$ = {the sum of dice is 4} when rolling two dice.  What is $P(A)$?  [^probability-101]
+Describe the event $A$ = {the sum of dice is 4} when rolling two dice.  What is $P(A)$?  [^probability-3]
 :::
 
-[^probability-101]: $A$ = {$(1,3), (2,2), (3,1)$}; $P(A)$ = 3/36.
+[^probability-3]: $A$ = {$(1,3), (2,2), (3,1)$}; $P(A)$ = 3/36.
 
 ### The properties of probability {#sec-probability-properties}
 
@@ -218,6 +218,7 @@ load("./data/gss_df.Rdata")
 load("./data/gen_ss.Rdata")
 ```
 
+<!--- possibly modify to create psuedo random sample --->
 
 The \index{General Social Survey} General Social Survey is conducted by the National Opinion Research Center (NORC) at the University of Chicago.  The survey collects data on American society by asking demographic, behavioral, and attitudinal questions along with some topics of special interest and has been conducted approximately every two years since 1972. @tbl-gss-age-health shows  `r nrow(gen_ss)` total responses to two selected variables from respondents participating in surveys conducted between 2018 and 2024, classified according to the age of the respondent and self-perception of their general health.^[The data in this and similar tables later in the text do not include missing values from non-response since methods for adjusting for missing values are beyond the scope of this text. Accordingly, the data in the table should not used to estimate population parameters.]  
 
@@ -276,10 +277,10 @@ Suppose that a researcher plans to sample a case randomly from the `r nrow(gen_s
 
 ::: {.guidedpractice data-latex=""}
 
-For the events $A$ and $B$ defined above, describe the events $(A \text{ or } A^c)$ and $(A^c \text{ and } B)$.  How many outcomes are in each? [^probability-3]
+For the events $A$ and $B$ defined above, describe the events $(A \text{ or } A^c)$ and $(A^c \text{ and } B)$.  How many outcomes are in each? [^probability-4]
 :::
 
-[^probability-3]: The event $(A \text{ or } A^c)$ consists of all  `r nrow(gen_ss)` cases in the dataset. $(A^c \text{ and } B)$ consists of the `r  tbl_age_health[1,2]` respondents who are age 18 - 25 and rated their health as good.  
+[^probability-4]: The event $(A \text{ or } A^c)$ consists of all  `r nrow(gen_ss)` cases in the dataset. $(A^c \text{ and } B)$ consists of the `r  tbl_age_health[1,2]` respondents who are age 18 - 25 and rated their health as good.  
 
 
 @tbl-gss-age-health-prop displays the data from @tbl-gss-age-health but with proportions replacing counts; the proportions in each cell give the fraction of the observations in the cell when the counts have been divided by the size of the dataset, `r nrow(gen_ss)`, and can be used to calculate probabilities directly.  For instance, the value 0.019 in the upper left cell is the proportion of individuals age 18 to 25 and reporting excellent health, or `r tbl_age_health[1,1]` / `r tbl_age_health[5,5]`; this can also be interpreted as the probability of randomly sampling an individual who reports their health as excellent and is in the 18 to 25 age group. 
@@ -549,11 +550,11 @@ t <- round(t, 3)
 ::: {.guidedpractice data-latex=""}
 
 The prevalence of a disease is the probability that a member of a population has the disease.  Parkinson's disease (PD) is a neurodegenerative disorder with a prevalence that varies with age.  Studies have shown that in low- to upper-middle-income countries the age-related prevalence of PD is estimated to be 7 per 100,000 for individuals age 40 - 49, 158 per 100,000 in age 50 - 59, 603 per 100,000 in age 60 - 79, 1251 in age 70 - 79,and 2181 per 100,000 in age over 80. [@pereira2024systematic]  Assuming that the disease is so rare in individuals who are younger than 40 that the prevalence in that age group can be considered 0, what is the overall prevalence of PD?
-[^probability-4]
+[^probability-5]
 
 :::
 
-[^probability-4]: Using the general form of the law of total probability, the prevalence of PD is 
+[^probability-5]: Using the general form of the law of total probability, the prevalence of PD is 
 $$
 \frac{1}{100000}(7 + 158 + 603 + 1251 + 2181) = `r 7 + 158 + 603 + 1251 + 2181`/100,000 = 0.042. 
 $$
@@ -561,10 +562,10 @@ $$
 ::: {.guidedpractice data-latex=""}
 
 @tbl-gss-deg-work-prop from the General Social Survey shows the probabilities of work status and highest degree attained in school. What is the probability that (a) a respondent is working full or part time; (b) a respondent has a bachelor's or graduate degree; (c) has a bachelor's degree or higher and is unemployed or retired?
-[^probability-5]
+[^probability-6]
 :::
 
-[^probability-5]: (a) The probability is the sum of the elements in the first two columns, `r t[6,1] + t[6,2]`; (b) the sum of the last two rows, `r t[4,9] + t[5,9]`; (c) the sum of the values in the intersection of the last two rows and the columns for unemployed and retired, `r t[4,4] + t[4,5] + t[5,4] + t[5,5]`.
+[^probability-6]: (a) The probability is the sum of the elements in the first two columns, `r t[6,1] + t[6,2]`; (b) the sum of the last two rows, `r t[4,9] + t[5,9]`; (c) the sum of the values in the intersection of the last two rows and the columns for unemployed and retired, `r t[4,4] + t[4,5] + t[5,4] + t[5,5]`.
 
 
 ```{r tbl-gss-deg-work-prop}
@@ -690,10 +691,10 @@ add_sample_space(p)
 
 ::: {.guidedpractice data-latex=""}
 
-(a) Use @fig-gss-age-health-venn to calculate $P${age 26 to 45} and $P${health rating good}. (b) Confirm that the Venn diagram does indeed include all outcomes in the sample space  [^probability-6]
+(a) Use @fig-gss-age-health-venn to calculate $P${age 26 to 45} and $P${health rating good}. (b) Confirm that the Venn diagram does indeed include all outcomes in the sample space  [^probability-7]
 :::
 
-[^probability-6]: (a) $P(\text{age 26 to 45}) = 0.162 + 0.186 = `r 0.162 + 0.186`$. $P(\text{health rating good}) = 0.186 + 0.347 = `r 0.186 + 0.347`$.
+[^probability-7]: (a) $P(\text{age 26 to 45}) = 0.162 + 0.186 = `r 0.162 + 0.186`$. $P(\text{health rating good}) = 0.186 + 0.347 = `r 0.186 + 0.347`$.
 (b) The total outcomes shown in the figure is 1896 + 2180 + 4066 + 3592 = `r 1896 + 2180 + 4066 + 3592`, which is the size of the dataset.
 
 
@@ -1042,11 +1043,11 @@ P(A \mid R) &= \frac{P(A \text{ and } R)}{P(R)} \\
 ::: {.guidedpractice data-latex=""}
 
 In the above example what population is represented by the white space outside the ovals in @fig-rent-35younger-venn?  What is the probability of selecting someone 
-from that population?[^probability-330]
+from that population?[^probability-9]
 
 :::
 
-[^probability-330]: The population represented by the white space are neither renting their home nor ages 35 or younger.  They are residents who are older than 35 who own their home.  The probability in that region is 1 minus the total area in the ovals, 1 - (0.294 + 0.195 + 0.105) = 0.406.  Approximately 40.6% of the US population are older than 35 years and own their home.
+[^probability-9]: The population represented by the white space are neither renting their home nor ages 35 or younger.  They are residents who are older than 35 who own their home.  The probability in that region is 1 minus the total area in the ovals, 1 - (0.294 + 0.195 + 0.105) = 0.406.  Approximately 40.6% of the US population are older than 35 years and own their home.
 
 
 ```{r}
@@ -1096,19 +1097,19 @@ Alternatively, check whether $P(A \text{ and } B)$ equals $P(A)P(B)$. $P(A)P(B) 
 ::: {.guidedpractice data-latex=""}
 
 **Independent versus disjoint events.**  Suppose you pick a day at random from the annual calendar of 365 days, and let $A$ = {the day chosen is in October} and $B$ = {the day chosen is in summer}.  Are $A$ and $B$ independent?  Are they disjoint? 
-[^probability-301]
+[^probability-10]
 
 :::
 
-[^probability-301]: $A$ and $B$ are not independent since $P(B)$ = 1/12 (approximately) but $P(B|A) = 0$, since a day in October cannot be a day in summer. The two events are disjoint, however, since both $A$ and $B$ cannot happen simultaneously. Another way to approach this question is to apply the reasoning that since $A$ and $B$ are disjoint, they are necessarily dependent; if $A$ happens, then $B$ does not happen. 
+[^probability-10]: $A$ and $B$ are not independent since $P(B)$ = 1/12 (approximately) but $P(B|A) = 0$, since a day in October cannot be a day in summer. The two events are disjoint, however, since both $A$ and $B$ cannot happen simultaneously. Another way to approach this question is to apply the reasoning that since $A$ and $B$ are disjoint, they are necessarily dependent; if $A$ happens, then $B$ does not happen. 
 
 ::: {.guidedpractice data-latex=""}
 
-Is the event of drawing a heart from a deck of cards independent of drawing an ace? [^probability-302]
+Is the event of drawing a heart from a deck of cards independent of drawing an ace? [^probability-11]
 
 :::
 
-[^probability-302]:The probability the card is a heart is 13/52 = 1/4  and the probability that it is an ace is 4/52=1/13. The probability that the card is the ace of hearts $\text{A}{\heartsuit}$) is 1/52. Check whether @eq-two-independent-events is satisfied: $$P(\text{A})P({\heartsuit}) =\left( \frac{1}{13} \right)\left(\frac{1}{4} \right) = \frac{1}{52} 
+[^probability-11]:The probability the card is a heart is 13/52 = 1/4  and the probability that it is an ace is 4/52=1/13. The probability that the card is the ace of hearts $\text{A}{\heartsuit}$) is 1/52. Check whether @eq-two-independent-events is satisfied: $$P(\text{A})P({\heartsuit}) =\left( \frac{1}{13} \right)\left(\frac{1}{4} \right) = \frac{1}{52} 
 = P({\text{A}\color{redcards}\heartsuit}).$$  Since the equation holds, the event that the card is a heart and the event that the card is an ace are independent events.
 
 
@@ -1141,11 +1142,11 @@ a) Suppose that once we know an employee’s true drug-use status, knowing the r
 
 b) In reality, the two tests might not be completely unrelated, even for employees who don't use drugs. Posit an explanation as to why it might not be realistic to assume that the outcome of the two tests are unrelated for an employee who does not use drugs.
 
-c) Now consider the situation in which the drug use behavior of the employee is unknown. How does this differ from part (a), which conditioned on the person not using drugs? Would you expect the two test results to be independent? Explain your reasoning.[^probability-303]
+c) Now consider the situation in which the drug use behavior of the employee is unknown. How does this differ from part (a), which conditioned on the person not using drugs? Would you expect the two test results to be independent? Explain your reasoning.[^probability-12]
 
 :::
 
-[^probability-303]: (a) Under the assumption that once we know a person's true drug use status, the two tests are independent; thus, $P (A\text{ and } B) = P(A) P(B)$, where events $A$ and $B$ are the results of the two tests. The probability of a false positive with the first test is 0.012 and 0.008 with the second. Thus, the probability of an employee who is not using illegal drugs testing positive on both tests is $(0.012) (0.008) = (9.6) 10^{-5}.$ (b) A person who falsely tests positive on the first test may be more likely to test positive on a second test due to factors such as certain medications or dietary factors. In that case, the outcomes of the two tests would not be independent. (c) In a situation where the employee's drug use status is unknown (i.e., drug use status is no longer being conditioned on), then it would be reasonable to think that the two test results are dependent. Seeing a positive result on the first test makes it more likely that the person actually uses drugs, which increases the chance of a positive result on the second test. *Note*: This scenario illustrates the idea of **conditional independence**. The two tests may be independent within each group (drug users and non-users) but not independent in the overall population. In other words, the tests are independent given the employee's true drug status, but dependent when that status is unknown.
+[^probability-12]: (a) Under the assumption that once we know a person's true drug use status, the two tests are independent; thus, $P (A\text{ and } B) = P(A) P(B)$, where events $A$ and $B$ are the results of the two tests. The probability of a false positive with the first test is 0.012 and 0.008 with the second. Thus, the probability of an employee who is not using illegal drugs testing positive on both tests is $(0.012) (0.008) = (9.6) 10^{-5}.$ (b) A person who falsely tests positive on the first test may be more likely to test positive on a second test due to factors such as certain medications or dietary factors. In that case, the outcomes of the two tests would not be independent. (c) In a situation where the employee's drug use status is unknown (i.e., drug use status is no longer being conditioned on), then it would be reasonable to think that the two test results are dependent. Seeing a positive result on the first test makes it more likely that the person actually uses drugs, which increases the chance of a positive result on the second test. *Note*: This scenario illustrates the idea of **conditional independence**. The two tests may be independent within each group (drug users and non-users) but not independent in the overall population. In other words, the tests are independent given the employee's true drug status, but dependent when that status is unknown.
 
 
 ::: {.workedexample data-latex=""}
@@ -1452,9 +1453,9 @@ These considerations help explain why screening recommendations for entire popul
 Bayes' Rule provides a formula for calculating conditional probabilities when the event of interest and conditioning event are reversed, as in sensitivity and PPV. 
 
 ::: {.important data-latex=""}
-**Bayes' Rule, short version**[^probability-341]
+**Bayes' Rule, short version**[^probability-13]
 
-[^probability-341]: @eq-bayes-rule is a direct application of the definition of conditional probability and the multiplication rule.
+[^probability-13]: @eq-bayes-rule is a direct application of the definition of conditional probability and the multiplication rule.
 $$
  P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)} = \frac{P(A \mid B)P(B)}{P(A)}.
 $$
@@ -1501,10 +1502,10 @@ $${#eq-bayes-npv-mnemonic}
 
 ::: {.guidedpractice data-latex=""}
 
-Some congenital disorders are caused by errors that occur during cell division, resulting in the presence of additional chromosome copies. Trisomy 21 (Down syndrome) occurs in approximately 1 out of 800 live births in the United States. Cell-free fetal DNA (cfDNA) testing is one commonly used way to screen fetuses for trisomy 21. The test sensitivity is 0.98 and the specificity is 0.995. Calculate the PPV and NPV of the test for this population. [^probability-440]
+Some congenital disorders are caused by errors that occur during cell division, resulting in the presence of additional chromosome copies. Trisomy 21 (Down syndrome) occurs in approximately 1 out of 800 live births in the United States. Cell-free fetal DNA (cfDNA) testing is one commonly used way to screen fetuses for trisomy 21. The test sensitivity is 0.98 and the specificity is 0.995. Calculate the PPV and NPV of the test for this population. [^probability-14]
 :::
 
-[^probability-440]:
+[^probability-14]:
 \begin{align*}
 \text{PPV} &= \frac{\text{sensitivity } \times \text{ prevalence}}{[\text{sensitivity } \times \text{prevalence}] + [\text{(1 - specificity) } \times \text{ (1 - prevalence)}]} \\
 &= \frac{(0.98)(1/800)}{(0.98)(1/800) + (1 - 0.995)(799/800)} \\
@@ -1520,10 +1521,10 @@ The test has low positive predictive value but high negative predictive value.
 ::: {.guidedpractice data-latex=""}
 
 If your were counseling parents whose fetus will be tested for Trisomy 21 using cfDNA, what would you tell them in advance about interpreting the outcome of the test, without using any of the jargon from probability?
-[^probability-441]
+[^probability-15]
 :::
 
-[^probability-441]: Here is one possible script: Since you have no special risk factors for Down syndrome in an infant,  your overall chance of having an affected infant is about 1/800, approximately one tenth of 1%. The test we use to screen for the congenital mutation is the best we have, but it is not perfect. If the test is negative (suggesting the mutation is not present) there is a 99.5% chance that your infant will not be affected. If it is positive, then there is about a 20% chance the mutation is present. In other words, a positive result does not indicate with 100% certainty that your infant will be affected. But rather, it would indicate that there is about a 1 in 5 chance of Down syndrome. Do you have any questions?
+[^probability-15]: Here is one possible script: Since you have no special risk factors for Down syndrome in an infant,  your overall chance of having an affected infant is about 1/800, approximately one tenth of 1%. The test we use to screen for the congenital mutation is the best we have, but it is not perfect. If the test is negative (suggesting the mutation is not present) there is a 99.5% chance that your infant will not be affected. If it is positive, then there is about a 20% chance the mutation is present. In other words, a positive result does not indicate with 100% certainty that your infant will be affected. But rather, it would indicate that there is about a 1 in 5 chance of Down syndrome. Do you have any questions?
 
 @eq-bayes-testing-expanded is a specific example of more general versions of Bayes' rule:
 
@@ -1830,10 +1831,10 @@ Although $P(L|D, B_0)$, $P(L|D, B_1)$, and $P(L|D, B_2)$ are given in the proble
 
 ::: {.guidedpractice data-latex=""}
 
-Calculate $P(B_0|D)$ and $P(B_1|D)$. [^probability-445]
+Calculate $P(B_0|D)$ and $P(B_1|D)$. [^probability-16]
 :::
 
-[^probability-445]: 
+[^probability-16]: 
 $$
 P(B_0|D) = \frac{P(D \text{ and } B_0)}{P(D)} = \frac{P(D|B_0)P(B_0)}{P(D)} = \frac{(0.19)(0.60)}{0.307} = 0.371.
 $$
@@ -1955,10 +1956,10 @@ The probability that a white cat has two blue eyes, given that it is blind, is 0
 
 ::: {.guidedpractice data-latex=""}
 
-Expand @eq-pB2GivenL according to the tree shown in @fig-cat-genetics-trees(b), and solve for $P(B_2|L)$.  [^probability-446]
+Expand @eq-pB2GivenL according to the tree shown in @fig-cat-genetics-trees(b), and solve for $P(B_2|L)$.  [^probability-17]
 :::
 
-[^probability-446]: 
+[^probability-17]: 
 \begin{align*}
 P(B_2|L) &= \frac{P(L|B_2, D)P(D|B_2)P(B_2) + P(L|B_2, D^C)P(D^C|B_2)P(B_2)}{P(L)} \\             &=\frac{(0.20)(0.73)(0.10) + (0.10)(1-0.73)(0.10)}{0.155} \\
          &= 0.112.

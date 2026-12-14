@@ -211,7 +211,7 @@ ggplot(df, aes(x, y, fill = fill)) +
 :::
 
 ::: {.guidedpractice data-latex=""}
-@fig-gardeners-latin-sq shows one way the fertilizer and control treatments could be randomly assigned to the garden plots, with white and gray denoting the fertilized and unfertilized plots in a checkerboard pattern.  This particular arrangement is called a Latin square - the randomized assignment is balanced in both the rows and columns. Describe how randomization might be used to produce this arrangement.[^collecting-data-10]
+@fig-gardeners-latin-sq shows one way the fertilizer and control treatments could be randomly assigned to the garden plots, with white and gray denoting the fertilized and unfertilized plots in a checkerboard pattern.  This particular arrangement is called a Latin square - the randomized assignment is balanced in both the rows and columns. Describe how randomization might be used to produce this arrangement.[^collecting-data-1]
 
 ```{r}
 #| label: fig-gardeners-latin-sq
@@ -234,7 +234,7 @@ ggplot(df, aes(x, y, fill = fill)) +
 ```
 :::
 
-[^collecting-data-10]: Once a decision is made to use a Latin square, the alternating pattern of fertilizer and control is determined by random assignment of treatment versus control to the plot in the upper left corner. A simple coin toss can be used to make that assignment.
+[^collecting-data-1]: Once a decision is made to use a Latin square, the alternating pattern of fertilizer and control is determined by random assignment of treatment versus control to the plot in the upper left corner. A simple coin toss can be used to make that assignment.
 
 
 ::: {.workedexample data-latex=""}
@@ -342,18 +342,18 @@ Measurement bias:  If medication adherence is measured with patient self-report,
 :::
 
 ::: {.guidedpractice data-latex=""}
-List one potentially important confounder and one source of measurement bias that are not included in the answer above.[^collecting-data-1]
+List one potentially important confounder and one source of measurement bias that are not included in the answer above.[^collecting-data-2]
 :::
 
-[^collecting-data-1]: Patients often have more difficulty with a newly prescribed medication, so another potential confounder is the length of time the patient has been using the medication.   Medical records are sometimes incomplete and a patient's report of possible difficulties with the medication may not have been recorded,
+[^collecting-data-2]: Patients often have more difficulty with a newly prescribed medication, so another potential confounder is the length of time the patient has been using the medication.   Medical records are sometimes incomplete and a patient's report of possible difficulties with the medication may not have been recorded,
 
 Even when a well-done observational study may provide an accurate estimate of the relationship between exposure and outcome,  the relationship should not be misinterpreted as causal.   This misinterpretation is sometimes obvious, such as the claim that eating ice cream causes drowning -- ice cream consumption and swimming both increase in warm weather, so there are more drownings when people consume more ice cream.  Other instances of incorrectly believing a correlation is a causal effect can be more subtle and require substantial studies to correct.
 
-Observational studies in the 1980s [@peto1981can; @van1995epidemiologic] led to the conjecture that beta carotene and vitamin E or vitamin A prevents lung cancer.[^collecting-data-2] Two large randomized trials in 1990's [@atbc1994alpha; @blumberg1994alpha] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in some populations. 
+Observational studies in the 1980s [@peto1981can; @van1995epidemiologic] led to the conjecture that beta carotene and vitamin E or vitamin A prevents lung cancer.[^collecting-data-3] Two large randomized trials in 1990's [@atbc1994alpha; @blumberg1994alpha] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in some populations. 
 
 It is important to remember the mantra repeated in nearly all statistics texts: "Correlation is not causation".
 
-[^collecting-data-2]: Aware of the possible misinterpretation of correlation in the 1981 study, the editors of *Nature* added an editorial caution for readers: "Unwary readers (if such there are) should not take the accompanying article as a sign that the consumption of large quantities of carrots (or other major dietary sources of (3-carotene) is necessarily protective against cancer, and the correlation between blood retinol and cancer avoidance is, for the time being, *sub judice*.-Editor, Nature."
+[^collecting-data-3]: Aware of the possible misinterpretation of correlation in the 1981 study, the editors of *Nature* added an editorial caution for readers: "Unwary readers (if such there are) should not take the accompanying article as a sign that the consumption of large quantities of carrots (or other major dietary sources of (3-carotene) is necessarily protective against cancer, and the correlation between blood retinol and cancer avoidance is, for the time being, *sub judice*.-Editor, Nature."
 
 ```{r }
 #| include: false
@@ -603,10 +603,10 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 knitr::include_graphics("images/sample-nonresponse-health-plan.png")
 ```
 ::: {.guidedpractice data-latex=""}
-It is increasingly common for health care facilities to follow-up a patient visit with an email providing a link to a website where patients can rate their experience.  Typically, less than 50% of patients visit the website. If half of those who respond indicate a negative experience, do you think that this implies that at least 25% of patient visits are unsatisfactory?[^collecting-data-3]
+It is increasingly common for health care facilities to follow-up a patient visit with an email providing a link to a website where patients can rate their experience.  Typically, less than 50% of patients visit the website. If half of those who respond indicate a negative experience, do you think that this implies that at least 25% of patient visits are unsatisfactory?[^collecting-data-4]
 :::
 
-[^collecting-data-3]: It is unlikely that the patients who respond constitute a representative sample from the larger population of patients. This is not a random sample, because individuals are selecting themselves into a group, and it is unclear that each person has an equal chance of answering the survey. If our experience is any guide, dissatisfied people are more likely to respond to these informal surveys than satisfied patients.
+[^collecting-data-4]: It is unlikely that the patients who respond constitute a representative sample from the larger population of patients. This is not a random sample, because individuals are selecting themselves into a group, and it is unclear that each person has an equal chance of answering the survey. If our experience is any guide, dissatisfied people are more likely to respond to these informal surveys than satisfied patients.
 
 ```{r somerstat-2023-disability-sidewalks-tbl}
 load("./data/somerstat_2023.Rdata")

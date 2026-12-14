@@ -245,10 +245,10 @@ The variable `Common_Name` takes on labels as values since these are (the non-sc
 :::
 
 ::: {.guidedpractice data-latex=""}
-Answers to guided practice problems are provided in the footnotes. Suppose that on a given day, a research assistant collected data on the first 20 individuals visiting a walk-in clinic: `age` (measured as less than 21, 21 - 65, and greater than 65 years of age), `gender`, `height`, `weight`, and `reason for the visit`. Classify each of the variables.[^intro-to-data-2]
+Answers to guided practice problems are provided in the footnotes. Suppose that on a given day, a research assistant collected data on the first 20 individuals visiting a walk-in clinic: `age` (measured as less than 21, 21 - 65, and greater than 65 years of age), `gender`, `height`, `weight`, and `reason for the visit`. Classify each of the variables.[^intro-to-data-1]
 :::
 
-[^intro-to-data-2]: The variables `height` and `weight` are continuous numerical variables. `Age` as measured by the research assistant is ordinal categorical. `Sex` and the reason for the visit are nominal categorical variables.
+[^intro-to-data-1]: The variables `height` and `weight` are continuous numerical variables. `Age` as measured by the research assistant is ordinal categorical. `Sex` and the reason for the visit are nominal categorical variables.
 
 \index{data!pdxTrees|)}
 
@@ -442,7 +442,7 @@ middle_high <- sorted[251]
 \overline{x} =& \frac{`r x1` + `r x2` + `r x3` \cdots + `r xl`}{`r l`} = `r m`\,\textrm{lbs}.
 \end{align*}
 
-The quantity $\overline{x}$ is referred to as a \index{sample mean} **sample mean**, the mean of values in a sample. The \index{population mean} **population mean**, the mean of values in the population from which the sample was selected, is denoted by the Greek letter $\mu$. In the tree data, $\mu$ represents the average amount of carbon stored in all 25,534  trees in the Portland parks. [^intro-to-data-4]
+The quantity $\overline{x}$ is referred to as a \index{sample mean} **sample mean**, the mean of values in a sample. The \index{population mean} **population mean**, the mean of values in the population from which the sample was selected, is denoted by the Greek letter $\mu$. In the tree data, $\mu$ represents the average amount of carbon stored in all 25,534  trees in the Portland parks. [^intro-to-data-2]
 
 ```{r }
 #| include: false
@@ -452,7 +452,7 @@ terms_chp_1 <- c(terms_chp_1, c("mean",
 )
 ```
 
-[^intro-to-data-4]: Population means are almost never known because data on complete populations are rare. However, the tree inventory is a complete census all trees in Portland parks and so the mean $\mu$ of `Carbon_Storage_lb` can be calculated; it is  `r mu` lbs.
+[^intro-to-data-2]: Population means are almost never known because data on complete populations are rare. However, the tree inventory is a complete census all trees in Portland parks and so the mean $\mu$ of `Carbon_Storage_lb` can be calculated; it is  `r mu` lbs.
 
 ::: {.important data-latex=""}
 **Mean.**
@@ -544,9 +544,9 @@ s=\sqrt{`r q2`} = `r q` \,\textrm{lbs}.
 $$
 
 
-The \index{population standard deviation} **population standard deviation** is denoted by the Greek letter $\sigma$. In this case $\sigma$ is the standard deviation of the distribution of carbon storage values for all 25,534 trees in the Portland parks. [^intro-to-data-5]
+The \index{population standard deviation} **population standard deviation** is denoted by the Greek letter $\sigma$. In this case $\sigma$ is the standard deviation of the distribution of carbon storage values for all 25,534 trees in the Portland parks. [^intro-to-data-3]
 
-[^intro-to-data-5]: Calculated as `r sigma` lbs  from the complete inventory.
+[^intro-to-data-3]: Calculated as `r sigma` lbs  from the complete inventory.
 
 ::: {.important data-latex=""}
 **Sample standard deviation.**
@@ -560,7 +560,7 @@ s = \sqrt{\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n-1}}
 $$
 :::
 
-The \index{interquartile range} **interquartile range**, or \index{IQR} **IQR**, is the distance between the third quartile ($Q_3$) and the first quartile ($Q_1$), expressed as $\text{IQR} = Q_3 - Q_1$. The first quartile ($Q_1$), also known as the 25^th^ percentile, is the value below which 25%  of the data fall.[^intro-to-data-6]
+The \index{interquartile range} **interquartile range**, or \index{IQR} **IQR**, is the distance between the third quartile ($Q_3$) and the first quartile ($Q_1$), expressed as $\text{IQR} = Q_3 - Q_1$. The first quartile ($Q_1$), also known as the 25^th^ percentile, is the value below which 25%  of the data fall.[^intro-to-data-4]
  Similarly, the third quartile ($Q_3$), or the 75^th^ percentile, is the value below which  75%  of the data fall. 
 
 The median can be referred to as $Q_2$, since it is the second quartile (the 50^th^ percentile). Together, $Q_1$, $Q_2$, and $Q_3$ divide the data into four equal chunks, each containing approximately 25%  of the observations.
@@ -570,7 +570,7 @@ q_9 <-  quantile(pdxTrees_parks_sample$Carbon_Storage_lb, probs = 0.90)
 
 ```
 
-[^intro-to-data-6]: An $\alpha$^th^ **percentile** \index{percentile} is a number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Storage_lb` (`r q_9`) is larger than  90%  of the carbon values and smaller than 10%.
+[^intro-to-data-4]: An $\alpha$^th^ **percentile** \index{percentile} is a number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Storage_lb` (`r q_9`) is larger than  90%  of the carbon values and smaller than 10%.
 
 ::: {.important data-latex=""}
 **Interquartile range (IQR).**
@@ -755,9 +755,9 @@ ggplot(plot_df,
 ```
 
 
-A \index{histogram} **histogram** provides a balance between the detail of a beeswarm plot and the compact summary of a box plot. In a histogram, observations are grouped into bins and the height of a bar above each bin is the number of observations in the bin. @fig-trees-carbon-histogram is a histogram showing the distribution of `Carbon_Storage_lb`. The width of each bin is 2,000 lbs, and the bins correspond to the intervals (0, 2000], (2,000, 4,000], $\ldots$, (16,000, 18,000]. The intervals are open on the left and closed on the right; so, for example, a tree storing 2,000 lbs. would be counted in the first bin.[^intro-to-data-7] The number of observations in each bin is shown at the top of the bars.
+A \index{histogram} **histogram** provides a balance between the detail of a beeswarm plot and the compact summary of a box plot. In a histogram, observations are grouped into bins and the height of a bar above each bin is the number of observations in the bin. @fig-trees-carbon-histogram is a histogram showing the distribution of `Carbon_Storage_lb`. The width of each bin is 2,000 lbs, and the bins correspond to the intervals (0, 2000], (2,000, 4,000], $\ldots$, (16,000, 18,000]. The intervals are open on the left and closed on the right; so, for example, a tree storing 2,000 lbs. would be counted in the first bin.[^intro-to-data-5] The number of observations in each bin is shown at the top of the bars.
 
-[^intro-to-data-7]: The default interval for the histogram in R is open on the left, closed on the right. This can be adjusted if desired.
+[^intro-to-data-5]: The default interval for the histogram in R is open on the left, closed on the right. This can be adjusted if desired.
 
 ```{r }
 #| include: false
@@ -894,10 +894,10 @@ p_uni + p_bi + p_multi
 \index{data!pdxTrees|)}
 
 ::: {.guidedpractice data-latex=""}
-@fig-crabs-satell-histogram shows a histogram for the discrete numerical variable `satell` (number of male satellites) of the 173 female crabs in the `crabs` data. Based on the histogram, describe the distribution and identify whether the median and IQR will be preferable summary statistics for conveying center and spread.[^intro-to-data-8]
+@fig-crabs-satell-histogram shows a histogram for the discrete numerical variable `satell` (number of male satellites) of the 173 female crabs in the `crabs` data. Based on the histogram, describe the distribution and identify whether the median and IQR will be preferable summary statistics for conveying center and spread.[^intro-to-data-6]
 :::
 
-[^intro-to-data-8]: The distribution of `satell` has a mode at 0; about 40\% (62) of the 173 females did not have any male satellites. The distribution is severely skewed right, indicating that while a large number of satellites is possible (as many as 15), attracting more than  7 is possible but rare. The shape of the histogram suggests that the median and IQR will be better measures of center and spread than the mean and standard deviation.
+[^intro-to-data-6]: The distribution of `satell` has a mode at 0; about 40\% (62) of the 173 females did not have any male satellites. The distribution is severely skewed right, indicating that while a large number of satellites is possible (as many as 15), attracting more than  7 is possible but rare. The shape of the histogram suggests that the median and IQR will be better measures of center and spread than the mean and standard deviation.
 
 ```{r crabs-satell-histogram}
 #| label: fig-crabs-satell-histogram
@@ -916,7 +916,7 @@ ggplot(crabs, aes(x = satell)) +
   scale_x_continuous(breaks = seq(0, 15, 1)) 
 ```
 
-**The empirical rule for symmetric distributions** {#sec-empirical-rule-intro}
+### The empirical rule for symmetric distributions {#sec-empirical-rule-intro}
 
 \index{data!crabs|(}
 
@@ -1045,9 +1045,9 @@ t_cprop <- round(proportions(t, 2), 3)
 
 ```
 
-@tbl-wvs-edu-health is a **contingency table** \index{contingency table} showing the number of responses to the questions about highest education level attained and perceived health status. A contingency table summarizes data for two categorical variables.[^intro-to-data-9] The rows of @tbl-wvs-edu-health correspond to education levels and the columns to health status. The cells of the table contain the counts for each row and column combination. For instance,  `r t_tot["Middle", "Fair"]`  respondents reported a `Middle` level of education (at most a secondary school or specific job training) and `Fair` health status.
+@tbl-wvs-edu-health is a **contingency table** \index{contingency table} showing the number of responses to the questions about highest education level attained and perceived health status. A contingency table summarizes data for two categorical variables.[^intro-to-data-7] The rows of @tbl-wvs-edu-health correspond to education levels and the columns to health status. The cells of the table contain the counts for each row and column combination. For instance,  `r t_tot["Middle", "Fair"]`  respondents reported a `Middle` level of education (at most a secondary school or specific job training) and `Fair` health status.
 
-[^intro-to-data-9]: A contingency table is also called a \index{two-way table} **two-way table**, and the data in the table are often called \index{cross-classified data} **cross-classified data**.
+[^intro-to-data-7]: A contingency table is also called a \index{two-way table} **two-way table**, and the data in the table are often called \index{cross-classified data} **cross-classified data**.
 
 Contingency tables are characterized by the number of rows and columns corresponding to the levels of the two variables. @tbl-wvs-edu-health shows 3 $\times$ 5 table (3 rows corresponding to education level, 5 rows corresponding to health status) that also include the \index{row totals} **row totals** and \index{column totals} **column totals** for convenience. Collectively, the row and column totals are referred to as the \index{marginal totals} **marginal totals**. The entry in the lower right corner is called the \index{grand total} **grand total**. Examining the totals shows that, for example, among the  `r n_cases`  respondents,  `r t_tot["Middle","Sum"]`  reported `Middle` education.
 
@@ -1128,10 +1128,10 @@ wvs_edu_health_cc |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Among the respondents with a bachelor's degree or higher, what proportion reported `Poor` health status? What proportion reported `Poor` or lower health status?[^intro-to-data-11]
+Among the respondents with a bachelor's degree or higher, what proportion reported `Poor` health status? What proportion reported `Poor` or lower health status?[^intro-to-data-8]
 :::
 
-[^intro-to-data-11]: The relevant proportion reporting `Poor` health in @tbl-wvs-edu-health-row-prop in the row `High` and the column `Poor`, is  `r t_rprop["High", "Poor"]` . The proportion reporting `Poor` or lower health status is  `r t_rprop["High", "Poor"]` + `r t_rprop["High", "Very Poor"]` = `r t_rprop["High", "Poor"] + t_rprop["High", "Very Poor"]` .
+[^intro-to-data-8]: The relevant proportion reporting `Poor` health in @tbl-wvs-edu-health-row-prop in the row `High` and the column `Poor`, is  `r t_rprop["High", "Poor"]` . The proportion reporting `Poor` or lower health status is  `r t_rprop["High", "Poor"]` + `r t_rprop["High", "Very Poor"]` = `r t_rprop["High", "Poor"] + t_rprop["High", "Very Poor"]` .
 
 The row proportions in @tbl-wvs-edu-health-row-prop show small differences across the rows but are reasonably consistent. For example, across the three education levels, the least frequent health status was `Very Poor`, while the most frequent was `Good`. At each level of education, the proportion reporting `Poor` health status is less than  10% ; the proportion reporting `Fair` health status falls within the range  20 - 30% . `Educational_level` does not appear to be a useful explanatory variable for `Health_status` since its distribution does not change much across the levels of `Health_status`.
 
@@ -1243,16 +1243,16 @@ wvs_edu_health_cc |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-What does the number  `r t_cprop["Lower", "Poor"]`  represent in the table?[^intro-to-data-12]
+What does the number  `r t_cprop["Lower", "Poor"]`  represent in the table?[^intro-to-data-9]
 :::
 
-[^intro-to-data-12]: Among the participants with 'Poor' health status  `r t_cprop["Lower", "Poor"] * 100` % have less than a secondary school education.
+[^intro-to-data-9]: Among the participants with 'Poor' health status  `r t_cprop["Lower", "Poor"] * 100` % have less than a secondary school education.
 
 ::: {.guidedpractice data-latex=""}
-Among the participants reporting `Fair` health status, what proportion have a secondary or higher education? [^intro-to-data-13]
+Among the participants reporting `Fair` health status, what proportion have a secondary or higher education? [^intro-to-data-10]
 :::
 
-[^intro-to-data-13]:  `r t_cprop["Middle", "Fair"]`  +  `r t_cprop["High", "Fair"]`  =  `r t_cprop["Middle", "Fair"] + t_cprop["High", "Fair"]` , or almost  70% .
+[^intro-to-data-10]:  `r t_cprop["Middle", "Fair"]`  +  `r t_cprop["High", "Fair"]`  =  `r t_cprop["Middle", "Fair"] + t_cprop["High", "Fair"]` , or almost  70% .
 
 \index{data!World Values Survey|)}
 
@@ -1789,10 +1789,10 @@ knitr::include_graphics("images/jama_spending_a.png")
 @fig-jama-healthcare-spending shows a number of relationships between health care spending, sex, age, and payer. Health care spending generally increases with age group, with the most spending occurring between ages 65 - 75 years regardless of sex and decreasing with subsequent age groups. Starting at age 65 years, Medicare accounts for the majority of health care spending. For the most part, spending patterns are similar for males and females, as seen by the approximate symmetry of the two bar graphs; there are some small differences, such as the approximately \$20 billion higher spending for females between the ages of 30 and 45 relative to males in the same age group, which is likely due to health care costs associated with childbirth. 
 
 ::: {.guidedpractice data-latex=""}
-Identify the geometric object(s) and the variable mappings in @fig-trees-carbon-height-type. What type of color palette is being used?[^intro-to-data-14]
+Identify the geometric object(s) and the variable mappings in @fig-trees-carbon-height-type. What type of color palette is being used?[^intro-to-data-11]
 :::
 
-[^intro-to-data-14]: The data are being represented by points. Tree height is mapped to $x$-position, amount of carbon sequestered is mapped to $y$-position, and functional type is mapped to color. A qualitative color palette is being used.
+[^intro-to-data-11]: The data are being represented by points. Tree height is mapped to $x$-position, amount of carbon sequestered is mapped to $y$-position, and functional type is mapped to color. A qualitative color palette is being used.
 
 Opportunity Insights is a research initiative based at Harvard University and led by Raj Chetty, John Friedman, and Nathaniel Hendren, with the goal of improving upward mobility in the United States by studying barriers to economic opportunity and translating findings into policy change.\footnote{https://opportunityinsights.org/} As part of a 2017 study to understand the effect of the higher education system on upward mobility, Chetty et al. constructed an anonymized dataset covering all college students in the United States from 1999 - 2013 (30 million students) that includes parental income distributions and student earnings outcomes by college. Monetary values are measured in 2015 dollars; i.e. adjusted for inflation to 2015 dollars. These data are in the `openintro` data package as the `opp_insights_college` dataset.
 

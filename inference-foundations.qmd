@@ -8,91 +8,118 @@ set.seed(080546)
 ```
 
 ::: {.chapterintro data-latex=""}
+This chapter explores confidence intervals and hypothesis tests, two of the tools used to learn about a population from data. What can be learned about a population from data collected depends not only on the data, but also on the probabilistic features of the sample and the data collection mechanism.  Is the sample representative of the population?  How might the potential variation among repeated samples affect the uncertainty in what can be learned?  When do data provide sufficient evidence to change the way a disease is treated?
 
-This chapter explores how one learns about a population from a random sample taken from the population, focusing on the example of a population proportion.  The chapter introduces the main tools of statistical inference: confidence intervals to display the plausible values of a population proportion; and hypothesis tests that assess the strength of the evidence about whether a potentially important result in a randomized study might be due to chance variation.  Although the tools are discussed for population proportions, the same principles are used for population means and they are discussed in detail in later chapters. 
-
-Perhaps surprisingly, what can be learned about a population from a sample depends not only on the data in the sample, but also on the less visible, probabilistic features of the sample.  If repeated samples would have similar values for a sample proportion, a single sample may be sufficiently informative.  If sample proportions were very different from sample to sample, a study team would be less confident that at single sample proportion was informative.  
-
-This chapter explores methods used to understand the potential variability of a sample proportion when, as is the case for nearly all studies, it is possible to take only one sample from a target population.
-
-
-
+The chapter focuses on intervals and tests for a population proportion, using that setting to examine the principles behind two approaches to statistical learning -- bootstrap and theory-based methods to characterize sampling variability.  The interpretation of these methods are as important as specific formulas.
 
 :::
-
-
 
 ```{r}
 #| include: false
 terms_chp_1 <- c("data")
 ```
 
+## Populations versus samples {#sec-populations-versus-samples}
 
+### Sampling to learn about health care costs {#sec-sampling-health-care}
 
-## Populations versus samples
+Approximately 35% of families in the US experience difficulties in paying medical bills. What is the source of that statistic? The US Centers for Disease Control (CDC) publishes national health statistics reports with annual summaries of important issues in health care. [^inference-foundations-1] Data from a survey conducted in 2023 indicated that 35% (proportion 0.35) of respondents answered yes to the question "In the past 12 months, did you or anyone in the family have problems paying or were unable to pay any medical bills?". [@nchs2023nhsr180] The proportion $p$ of all US families having difficulties paying medical bills is a characteristic of the population of US families. In statistical terms it is a **population parameter** \term{population parameter}. The collection of US families is the **target population** in this example. The estimate $\hat{p}$ = 0.35 from the 2023 survey is an estimate of $p$, and is called called a **point estimate** \index{point estimate}. The parameter $p$ is a feature of the target population; $\hat{p} = 0.35$ is a feature of the sample of families participating in the survey. In nearly all studies, there is one target population and, because sampling is expensive and time-consuming, only one sample from the target population.
 
-### Sampling to learn about health care costs
+[^inference-foundations-1]: A list of available reports can be found at [National Health Statistics Reports](https://www.cdc.gov/nchs/products/nhsr.htm)
 
-What proportion of families in the US experience difficulties in paying medical bills?   The US Centers for Disease Control (CDC) publishes  National Health Statistics Reports providing annual summaries of surveys on important issues in health care. ^[A list of available reports can be found at [National Health Statistics Reports](https://www.cdc.gov/nchs/products/nhsr.htm)] Data from a survey conducted in 2023 indicated that 35% (proportion 0.35) of respondents answered yes to the question  "In the past 12 months, did you or anyone in the family have problems paying or were unable to pay any medical bills?". [@nchs2023nhsr180] The proportion $p$ of all families in the US having difficulties paying medical bills is a population parameter. The collection of US families is the **target population** in this example.  The estimate $\hat{p}$ = 0.35 from the 2023 survey is sample estimate of $p$, also called a **point estimate** \index{point estimate}.  The parameter $p$ is a feature of the target population; $\hat{p} = 0.35$ is a feature of the sample of families participating in the survey.  In nearly all studies, there is one target population and, because sampling is expensive and time-consuming, only one sample from the target population.
+The principles of sampling from a population were outlined in @sec-sampling-from-a-populaton, and the reasons for those principles are reinforced here. A sample is useful for learning about a population only when it is representative -- when the characteristics of the sample match, on average, the characteristics of the population. 
 
-The principles of sampling from a population were outlined in @sec-sampling-from-a-populaton, the reasons for those principles become more evident here.   A sample is useful for learning about a population only when it is representative -- the characteristics of the sample should, on average, match the characteristics of the population.   Random sampling is the best way to achieve that goal.  None of the methods discussed in this section are reliable when the sample is not representative, or at least approximately so.
+::: {.important data-latex=""}
+**Random sampling.**
 
+In simple random sampling from a population, each member of the population has the same probability of being selected for the sample.  Simple random samples are guaranteed to be representative of the target population.
 
+:::
+
+Simple random sampling is the best way to insure a representative sample, but it not always feasible, and non-response can lead to bias in the data collected in survey using simple random sampling.  In some instances a sample can be adjusted to make it representative and one such method is used in @sec-diabetes-prevalence to estimate the proportion of US adults with diabetes.  
+
+The next example of is hypothetical but it is a useful because of its simplicity.
 
 ```{r simulate-dpay-survey}
-sample_size <- 20
-p_yes = 0.25
+dpay_sample_size <- 50
+dpay_p_yes = 0.40
 
-set.seed(1234)  
+set.seed(1357)  
 dpay_survey <- tibble(
 
-  x = rbinom(n = sample_size, size = 1, prob = p_yes)
+  x = rbinom(n = dpay_sample_size, size = 1, prob = dpay_p_yes)
 )
+
+stat_dpay <- dpay_survey |> 
+  summarize(
+    count = sum(x, na.rm = TRUE),
+    prop = round(count/n(),2)
+  )
 
 dpay_survey_2 <- tibble(
 
-  x = rbinom(n = sample_size, size = 1, prob = p_yes)
+  x = rbinom(n = dpay_sample_size, size = 1, prob = dpay_p_yes)
 )
+
+stat_dpay_2 <- dpay_survey_2 |> 
+  summarize(
+    count = sum(x, na.rm = TRUE),
+    prop = round(count/n(), 2)
+  )
 
 ```
 
+
 ::: {.workedexample data-latex=""}
-Suppose an outpatient clinic wishes to do an initial small survey of `r sample_size` of its patient population about their perception of medical costs, asking the same question posed in the CDC survey. What is the target population, what is the parameter of interest and how might it be estimated from the survey? 
+Suppose an outpatient clinic wishes to conduct a small survey of `r dpay_sample_size` members of its patient population, asking the same question posed in the CDC survey. What is the target population, what is the parameter of interest and how might it be estimated from a survey?
 
 ------------------------------------------------------------------------
 
-The population of interest is made up of the families who are members of and seek care at this clinic.  The parameter is $p$, the proportion of the population who have difficulty paying medical bills.  The sample consists of the `r sample_size` participants in the survey and $\hat{p}$ will be the proportion of the sample who report having difficulty with medical expenses.
+The population of interest is made up of the families who seek care at this clinic. The population parameter $p$ is the proportion of this population who have difficulty paying medical bills. The sample consists of the `r dpay_sample_size` participants in the survey, and $\hat{p}$ will be the proportion of the sample who report having difficulty with medical expenses.
 :::
 
-How might one design the data collection for the sample?
+How might this study be designed?
 
 ::: {.workedexample data-latex=""}
-Suggest two designs for the survey.  What are the strengths and weaknesses of each design?
+Suggest two designs for the survey. What are the strengths and weaknesses of each design?
 
 ------------------------------------------------------------------------
 
-Design 1:  Use the records of outpatient visits to randomly sample `r sample_size` patients visiting the clinic  during the past year, then use email and regular mail to contact each of these patients with the survey.  Some advantages of this design are that it is a truly random sample from the population treated in the last year.   The anonymity of respondents can be preserved by making sure responses contained no information that might identify the respondent beyond the date treated. It might suffer, however, from a low response rate raising the issue of whether it was representative of its target population.
+Design 1: Use the records of outpatient visits to randomly sample `r dpay_sample_size` patients visiting the clinic during the past year, then use email and regular mail to contact each of these patients with the survey. Some advantages of this design are that it is a truly random sample from the population treated in the last year. The anonymity of respondents can be preserved by making sure that respondent data are are stored on a secure server. It might however, have a low response, rate raising the issue of whether it was representative of its target population.
 
-Design 2:  Randomly pick a day a month in the future and do systematic sampling from visitors to the clinic.  The systematic sampling would randomly choose a start time for the survey, then ask the question of every 50^th^ patient arriving at the clinic until `r sample_size` patients had been presented with and completed the survey.    This design may easier to execute than a random sample and would present a more accurate picture of current attitudes.  It relies on the assumption that patients seen on any given day of the week are representative of the outpatient population.
+Design 2: Randomly pick a day and a month in the future and do systematic sampling from visitors to the clinic. The systematic sampling would randomly choose a start time for the survey, then ask the question during the intake visit of every 10^th^ patient arriving at the clinic until `r dpay_sample_size` patients had completed the survey. This design may easier to execute than a random sample of the entire population and direct contact with with the respondents might minimize non-response. The design, however, relies on the assumption that patients seen on any given day of the week are representative of the outpatient population.
 
-These are not the only advantages or disadvantages of the two designs and are not the only possible designs.  Other possible designs are discussed in @sec-sample-surveys. 
+These are not the only advantages or disadvantages of the two designs and are not the only possible designs. Other possible designs for similar surveys are discussed in @sec-sample-surveys.
 :::
 
-For simplicity the example uses the assumption that all `r_sample_size` patients presented with the survey agreed to respond, and all the responses were either Yes or No. This condition is rarely perfectly true in practice and is discussed later in a more realistic example. @tbl-dpay-outcomes shows the data from the `r sample_size` respondents arranged in 4 rows of 5 responses per row, with N indicating No and **Y** Yes.
+
+For simplicity this example assumes that all `r dpay_sample_size` patients presented with the survey responded, and all the responses were either Yes or No. This condition is rarely true in practice, but it is helpful to keep this example simple. 
+
+Suppose `r sum(dpay_survey$x)` of the `r dpay_sample_size` responses were Yes.  @tbl-dpay-outcomes shows how the study data might appear, when arranged in 5 rows of 10 responses per row, with N indicating No and Y Yes.  In this table the 22 Y values have been placed randomly in the 50 cells.
+
+
+```{r tbl-dpay-outcomes}
+#| tbl-cap:  "Possible data from the  50 respondents to the survey. "
+#| tbl-pos: H
+set.seed(42)
+cells <- rep("N", 50)
+cells[sample(50, 22)] <- "Y"
+m <- matrix(cells, nrow = 5, ncol = 10, byrow = TRUE)
+
+m |> kbl(align = "c", 
+         col.names = rep("", 10),
+         linesep = "",
+         booktabs = TRUE,
+         format = "pipe")   
+
+
+             
+
+```
 
 
 
-|  |  |  |  |  |
-| :---: | :---: | :---: | :---: | :---: |
-| N | N | N | N | N |
-| N | N | **Y** | N | N |
-| N | **Y** | N | N | N |
-| N | N | N | **Y** | N |
-
-: Responses from the 20 respondents in the survey. {#tbl-dpay-outcomes} 
-
-@tbl-dpay-survey summarizes the outcome of the simulated survey.  Of the `r sample_size` respondents, `r sum(dpay_survey$x)` indicated they or a family member did have difficulties with medical expenses.  The estimated proportion $\hat{p}$ from the survey is `r sum(dpay_survey$x)` / `r sample_size` = `r sum(dpay_survey$x) / sample_size`.
-
+@tbl-dpay-survey summarizes survey data.   The estimated proportion $\hat{p}$ from the survey is `r sum(dpay_survey$x)` / `r dpay_sample_size` = `r sum(dpay_survey$x) / dpay_sample_size`.
 
 ```{r tbl-dpay-survey}
 #| tbl-cap:  "Distribution of outcomes from the simulated survey about medical expenses.  Participants responding Yes did experience difficulties. "
@@ -116,55 +143,71 @@ dpay_survey %>%
 
 ```
 
+The estimate 44% is larger than the 35% from the CDC study.  Does it seem to contradict the CDC report, or is this study too small to support that conclusion?   
 
+### Sampling variability
 
-## Sampling variability
+If the clinic were to repeat its small survey, a different `r dpay_sample_size` participants would respond and their experience paying medical expenses would be different, perhaps indicating that `r sum(dpay_survey_2$x)` responding Yes, with sample proportion `r sum(dpay_survey_2$x) / dpay_sample_size`. A third survey could yield yet a different result.
 
-If the clinic were to repeat its small survey, a different `r sample_size` participants would respond and their experience paying medical expenses would be different, perhaps indicating that `r sum(dpay_survey_2$x)` responding Yes, with sample proportion  `r sum(dpay_survey_2$x) / sample_size`.  A third survey could yield a different result.  
+There is a subtle but important difference in the terminology used to describe estimation in any study. The specific value of a sample proportion (say 0.44 or 44%) is the value of an estimate. A sample proportion (number of successes divided by the number of trials) thought of as formula or rule on how to calculate an estimate is an **estimator**. A point estimate is one observed value of an estimator.  The variability in sample proportions when surveys are repeated is a behavior of the estimator.
 
-In general, repeated surveys would yield a collection of different values for $\hat{p}$.  The **sampling distribution** \index{sampling distribution} for $\hat{p}$ is the set of all possible values of the estimate that would arise from repeated sampling. The variability among this collection is called the  **sampling variability** \term{sampling variability} of the estimate, since it is caused by the differences among the random samples. 
+The estimate 0.44 is the single number that describes the outcome of this survey. To reflect realistic settings, the example assumes that the study is not repeated.  It will be the only estimate of the proportion of families experiencing difficulties with medical expenses. Assessing potential variability of the sample proportion as an estimator, however, is essential to understanding how informative a particular estimate is: an estimator that would cluster tightly around a given value is more informative than one that might change substantially from sample to sample. Statisticians characterize the potential variability of an estimator through its **sampling distribution** \index{sampling distribution}. If they were available, repeated surveys would yield a collection of values for $\hat{p}$. The sampling distribution  for $\hat{p}$ is the set of all possible values of the estimate arising from repeated sampling. The variability among this collection is called the **sampling variability** \term{sampling variability} of the estimator, since it is caused by the differences among the random samples.
 
-How might this variability affect the interpretation of the initial result? When sampling variability is small, the estimates are similar and may provide reasonably precise information about the population parameter. Conversely, large sampling variability suggests that different surveys might yield very different results, making a survey less informative.  Roughly speaking studies with large sampling variability have more uncertainty in parameter estimates than those with small sampling variability.
+How might this variability affect the interpretation of the initial result? As mentioned earlier, when sampling variability is small, individual estimates would be similar and one might provide reasonably precise information about the population parameter. There is little need to repeat the study or change its design. Conversely, large sampling variability suggests that different surveys of the same population might yield very different results, making any one survey less informative. Roughly speaking, studies with large sampling variability have more uncertainty in parameter estimates than those with small sampling variability.
 
-Repeated sampling from a target population is straight forward to imagine, but in nearly all studies impossible to do. The clinic might be able to repeat its survey once or even twice, but even this small survey cannot be repeated enough times to shed light on the sampling distribution.  Suppose for example this clinic serves only 100 families -- an unrealistically low number and probably not financially sustainable. There would be approximately 5.4 $\times$ 10^20^ possible samples of size 20! This is approximately 1.34 billion times larger than the largest estimate of the number of stars in the Milky Way!  It would be easier to attempt a census of the 100 families.  But what if the number of families is closer to 1,000, or even 5,000.   A census would be impractical and the number of different random samples would be unimaginably large.
+Repeated sampling from a target population is easy to do in a simulated study. But repeating studies like the surveys conducted by the US CDC would be logistically difficult and prohibitively expensive. In this example, a clinic might be able to repeat its survey once or even twice, but even a small survey cannot be repeated enough times to shed light on the sampling distribution.
 
-Fortunately, there are ways to estimate a sampling distribution that do not involve repeating a survey an essentially infinite number of times.  The two most common are a computational simulation based approach -- bootstrapping, explained in @sec-bootstrapping-sampling-dist -- and a theory based method using the Normal probability model, explained later in this chapter.
+Since sampling distributions cannot be observed directly, statisticians use a variety of methods to estimate them. The two most common are a computation-based approach using only the observed data -- one example is bootstrapping, explained in @sec-bootstrapping-sampling-dist -- and a theory-based method examined later in @sec-theory-based-sampling-dist.
+
 
 ## Bootstrap estimates of sampling variability {#sec-bootstrapping-sampling-dist}
 
-Bootstrap estimates of sampling variability are based on an appealing idea: ^[Bootstrapping was proposed by Bradley Efron (@efron1979bootstrap).]
+Bootstrap estimates of sampling variability reuse the sample data to mimic repeated sampling. [^inference-foundations-2] The idea behind bootstrap resampling is summarized here.
 
-- Use a representative sample to mimic the larger target population by replicating the sample a large number of times.  @tbl-dpay-replication below illustrates this step for the hypothetical clinic survey.
+[^inference-foundations-2]: Bootstrapping was proposed by Bradley Efron (@efron1979bootstrap).
 
-- Repeat the original study repeatedly by sampling from the expanded sample, calculating a sample proportion.  Each new sample is called a \term{bootstrap sample} **bootstrap sample**. In practice, 10,000 bootstrap samples are constructed.
+::: {.important data-latex=""}
+**Bootstrap resampling to estimate a sampling distribution.**
 
-- Calculate the estimate in each bootstrap sample and store it. Each new value of the estimate is called a \term{bootstrap estimate} **bootstrap estimate**. This collection of estimates make up the bootstrap distribution and the variability among the bootstrap estimates mimics the  sampling variability of the estimate.
+- Use a representative sample to mimic the larger target population by replicating the sample a large number of times. 
+
+- Simulate replicating the original study by repeatedly sampling from the expanded sample. Each new sample is called a \term{bootstrap sample} **bootstrap sample**. In practice, 10,000 bootstrap samples are constructed, essentially simulating 10,000 replications of the original study, although a smaller number of replications are sometimes  used. 
+
+- Calculate the parameter estimate (a sample proportion in the clinic example) in each bootstrap sample and save it. Each new value of the estimate is called a \term{bootstrap estimate} **bootstrap estimate**. This collection of estimates make up the \term{bootstrap distribution} **bootstrap distribution**, and the variability among the bootstrap estimates mimics the sampling variability of the estimator.
+
+:::
+
+Bootstrap is an appropriate name for this procedure. Originally a bootstrap was a loop or strap sewed to the back of a boot to help pull the boot on.   It then took on a more general meaning as a setting in which something could be learned or improved without outside assistance. Bootstrap estimates of sampling variability use only the data at hand, without additional information.
+
+@tbl-dpay-replicates shows what the replicated sample from the survey might look like, with the first 10 rows showing the sample repeated twice, the vertical ellipses indicating that the table has a too many rows to show them all, and the last row showing the last row of the original sample. Because it replicates the original sample, 44% of the entries will be Y and 56% N.
+
+```{r tbl-dpay-replicates}
+#| tbl-cap:  "The data in @tbl-dpay-outcomes replicated many times. "
+#| tbl-pos: H
+set.seed(42)
+cells <- rep("N", 50)
+cells[sample(50, 22)] <- "Y"
+m5 <- matrix(cells, nrow = 5, ncol = 10, byrow = TRUE)
+
+dots <- matrix("$\\vdots$", nrow = 1, ncol = 10)
+
+m12 <- rbind(
+  m5,                    # rows 1-5
+  m5,                    # rows 6-10
+  dots,                  # row 11
+  m5[5, , drop = FALSE]  # row 12
+)
+
+m12 |> kbl(align = "c", 
+         col.names = rep("", 10),
+         format = "pipe")
+  
+```
 
 
-@tbl-dpay-replication shows what the replicated sample from the survey, with the first 12 rows showing the sample repeated 3 times, and the vertical ellipses indicating that the table has a too many rows to show them all. Because it is derived from the original sample, 15% of the entries will be Y and 85% N.
+### Bootstrapping the health care costs survey
 
-
-|  |  |  |  |  |
-| :---: | :---: | :---: | :---: | :---: |
-| N | N | N | N | N |
-| N | N | **Y** | N | N |
-| N | **Y** | N | N | N |
-| N | N | N | **Y** | N |
-| N | N | N | N | N |
-| N | N | **Y** | N | N |
-| N | **Y** | N | N | N |
-| N | N | N | **Y** | N |
-| N | N | N | N | N |
-| N | N | **Y** | N | N |
-| N | **Y** | N | N | N |
-| N | N | N | **Y** | N |
-| $\vdots$ |  $\vdots$ |  $\vdots$ | $\vdots$ | $\vdots$ |
-
-: The data in @tbl-dpay-outcomes replicated many times. {#tbl-dpay-replication}
-
-###  Bootstrapping the health care costs survey
-
-With modest computational resources, it is possible to construct, store and sample repeatedly from a  large number of replicates of a sample, but there is a simpler and more efficient way to accomplish the same goal.  In simple random sampling from the large dataset in @tbl-dpay-replication, the selection of a particular member will not appreciably change the composition of the table. In other words,  the chance of selecting any element from the table does not depend on any other items selected either before or after that element.  In statistical terms each selection is made randomly and independently of the others.  **Sampling with replacement** \term{sampling with replacement} from the original sample of size 20 in @tbl-dpay-outcomes has the same properties. In sampling with replacement, any member chosen is both included in a new sample and kept in the collection of 20.  The composition the data in @tbl-dpay-outcomes does not change so new items are chosen independently of other sampling choices. 
+With modest computational resources, it is possible to construct large number of copies of a sample from which to draw observations,  but there is a simpler, more efficient way to accomplish the same goal. In simple random sampling from the large dataset in @tbl-dpay-replicates, the selection of a particular member will not appreciably change the composition of the table. In other words, the chance of selecting any element from @tbl-dpay-replicates does not depend on any other items selected either before or after that element. In statistical terms each selection is made randomly and independently of the others. **Sampling with replacement** \term{sampling with replacement} from the original sample of `r dpay_sample_size` in @tbl-dpay-outcomes has the same property. In sampling with replacement, any member chosen is both included in a new sample and kept in the collection of `r dpay_sample_size`. The composition the data in @tbl-dpay-outcomes does not change so new items are chosen independently of other sampling choices.
 
 ```{r prepare-bootstrap-flow}
 # Load required libraries
@@ -179,11 +222,11 @@ boxes <- tibble(
   y_min = c(8.3, 6.3, 4.3, 2.3, 0.3), # Lowered the bottoms
   y_max = c(9.7, 7.7, 5.7, 3.7, 1.7), # Raised the tops
   label = c(
-    "Original Sample\n (Sample size n = 20)",
-    "Step 1: Resample with Replacement\n(Sample size n = 20)",
+    "Original Sample of size n = 50",
+    "Step 1: Resample 50 items with replacement",
     "Step 2: Calculate sample proportion",
-    "Step 3: Repeat B Times\n(typically, B = 10,000)",
-    "Final step:\n Graph the distribution of the bootstrap estimates"
+    "Step 3: Repeat 100 times",
+    "Step 4: Graph the distribution of the bootstrap estimates"
   )
 )
 
@@ -212,8 +255,7 @@ loop_arrow <- tibble(
 
 ```
 
-@fig-bootstrap-flow shows schematically the process of bootstrapping the clinic survey. 
-
+@fig-bootstrap-flow shows schematically the process of bootstrapping the clinic survey.  The bootstrap process is limited to 100 replicates in this example is fewer than would be used in practice but makes it easier to explore the properties of the bootstrap distribution.
 
 ```{r fig-bootstrap-flow}
 #| fig-cap: "Flow-diagram for bootstrapping a sample"
@@ -260,21 +302,19 @@ ggplot() +
 )
 ```
 
-@fig-dotplot-bootstrap-survey-100 shows a dot plot of the values of the bootstrap estimates of proportion in the clinic study for 100 bootstrap samples. One hundred is too few to provide an accurate estimate of the sampling distribution, but is useful to help understand the process.  Each of the 100 dots in the figure correspond to a bootstrap sample and estimate.  For example, the 2 dots above 0.0 on the horizontal axis indicate that in 2 of the 100 bootstrap samples no responses were Yes (Y) to the question about difficulty paying medical bills.
+Bootstrap distributions are normally graphed with a histogram, but in this case a dot plot works well. @fig-dotplot-boot-100-dpay is a dot plot of the values of the bootstrap estimates of proportion in the clinic study for the  100 bootstrap samples. One hundred is too few to provide an accurate estimate of the sampling distribution, but is useful to help understand the bootstrap process. Each dot in the plot represents an estimated proportion from a bootstrap sample. For example, 4 bootstrap samples produced an estimate at least as large as 0.30 ($\hat{p} \ge 0.30$) while 2 produced an estimate of 0.0.
 
-
-```{r, create-bootstrap-dist-20-100}
+```{r create-boot-100-dpay}
 set.seed(1234)
-bootstrap_dist_20_100 <- dpay_survey |> 
+boot_100_dpay <- dpay_survey |> 
   specify(response = x) |>  
   generate(reps = 100, type = "bootstrap") |>  
   calculate(stat = "mean") 
 
-# visualize(bootstrap_dist_20_100)
-
 ```
 
-```{r fig-dotplot-bootstrap-survey-100}
+
+```{r fig-dotplot-boot-100-dpay}
 #| fig-cap: "Dot plot of the bootstrap distribution of the clinic survey, 100 bootstrap samples."
 #| fig-alt: |
 #|   "coming "
@@ -282,181 +322,799 @@ bootstrap_dist_20_100 <- dpay_survey |>
 #| fig-width: 7
 #| fig-height: 4
 
-ggplot(bootstrap_dist_20_100, aes(x = stat)) +
+ggplot(boot_100_dpay, aes(x = stat)) +
   geom_dotplot(
     aes(y = after_stat(count)),
     binaxis = "x",
-    binwidth = 0.05, 
+    binwidth = 0.02, 
     method = "histodot",
     stackgroups = TRUE,
     stackdir = "up",
-    dotsize = 0.15,
+    dotsize = 0.40, 
     color = "white",
     fill = "#56B4E9"
       ) +
   scale_x_continuous(
-    breaks = seq(0.0, 0.6, by = 0.10),
-    limits = c(-0.05, 0.6)) + 
+    breaks = seq(0.2, 0.7, by = 0.04),
+    limits = c(0.2, 0.7)) + 
   scale_y_continuous(
-    breaks = seq(0, 40, by = 10),    
-    limits = c(0, 35)             
+    breaks = seq(0, 20, by = 8),    
+    limits = c(0, 20)             
   ) +
   labs(
     x = "Bootstrap estimate of proportion", 
-    y = "Count"
+    y = ""
+  ) +
+ theme(
+    axis.text.y = element_blank(),    # removes the tick number labels
+    axis.ticks.y = element_blank()    # optional: also removes the tick marks 
+)
+```
+
+
+::: {.workedexample data-latex=""}
+Describe the bootstrap distribution in @fig-dotplot-boot-100-dpay.  Guess the median and mean of the distribution.   Why are the bootstrap estimates limited to  multiples of 0.02?
+
+------------------------------------------------------------------------
+
+The distribution is symmetric, with the majority of observations between 0.36 and 0.54. The minimum and maximum values are 0.28 and 0.62, so the range (width) of the distribution is 0.34. Since the distribution is symmetric, the mean and median will be approximately equal and be at the center of the distribution, 0.44.  Since the original and bootstrap samples are size $n$ = 50, the proportions of Yes answers must be one of 0/50 = 0.00, 1/50 = 0.02, $\ldots$, 50/50 = 1.00.
+:::
+
+
+The estimates that make up the bootstrap distribution are calculated from data re-sampled from the original study data, where the sample proportion was 0.44. It is not surprising then that the  center of the distribution is 0.44.   The  point estimates from the bootstrap process provide no new information about the value of the population parameter. They simply confirm the original point estimate. But the bootstrap distribution does provide information about the variability one might expect in the estimates from this (simulated) study of 50 responses if the study were to be repeated.
+
+A surprising result about the bootstrap is that the variability of the bootstrap estimates about the estimated proportion 0.44 is an accurate estimate of the variability of the sample proportion about the population parameter $p$, the proportion of families who seek treatment in this clinic who have difficulties paying medical expenses. This is illustrated in @sec-boot-versus-sampling.
+
+What can be learned about the variability in the sampling distribution from @fig-dotplot-boot-100-dpay?
+
+- Ten of the 100 replicates of the study produced  an estimate of 0.44, the observed proportion in the original sample. But 90 produced different estimates, so 90% of the estimates are different from 0.44, the actual proportion of Yes answers in the observed data. It is more likely than not that the estimated proportion is different from the actual proportion in the constructed sample.
+
+- There is a good chance, however, that the bootstrap estimate will be "close" to 0.44. Ninety dots in the plot are above the values 0.36 to 0.54, so the interval \[0.36, 0.54\] has an 90% chance of containing 0.44. ^[To find the number of dots above values in this interval it is easier to count the dots outside the interval.] There is a tendency to cluster about the actual proportion in the constructed population. 
+
+- Seven of the bootstrap estimates are 0.34 or smaller and 3 are 0.58 or larger. There is a 10% chance that the estimate will be substantially different from 0.44.
+
+The variability in the bootstrap distribution indicates why the original sample estimate of 0.44 should be interpreted with caution when drawing conclusions about the population parameter in the families seeking care in this clinic. If the variability in the bootstrap distribution is similar to that in the theoretical sampling distribution (it turns out that it is), repeated sampling from the full population would bounce around the unknown population parameter in the same way the bootstrap distribution bounces around the the value 0.44.
+
+The dot plot in @fig-dotplot-boot-100-dpay was useful for identifying the result of individual bootstrap samples.  Bootstrap distributions are usually displayed in histograms, however, as in @fig-hist-boot-100-dpay.  The two figures are simply alternative displays for the same distribution.
+
+```{r fig-hist-boot-100-dpay}
+#| fig-cap: "Histogram of the bootstrap distribution of the clinic survey, 100 bootstrap samples."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(boot_100_dpay, aes(x = stat)) +
+  geom_histogram(
+    binwidth = 0.02, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.20, 0.70, by = 0.04),
+    limits = c(0.20, 0.70) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
   ) 
 
 ```
 
-::: {.guidedpractice data-latex=""}
 
-How many bootstrap samples yielded at least 30 answers of Yes? [^inference-foundations-401] 
-:::
+### Bootstrap estimates of sampling distributions versus the real thing {#sec-boot-versus-sampling}
 
-[^inference-foundations-401]:  Since there are a total of 4 dots above the proportions 0.3 or larger, 4 of the 100 bootstrap estimates had the answer Yes.
+How well does the bootstrap distribution reflect the theoretical (and usually uobservable) sampling distribiution?  The simulated clinic survey provides an opportunity to compare a theoretical sampling distribution with its bootstrap estimate.  The data in @sec-sampling-health-care was a simulated random sample of size 50 from a hypothetically large population where the population proportion of families with difficulties paying medical expenses was $p = 0.40$, a value that was not disclosed earlier since it was not needed.
 
-::: {.workedexample data-latex=""}
-
-Describe the bootstrap distribution in @fig-dotplot-bootstrap-survey-100. Why are the bootstrap estimates limited to the values that are multiples of 0.05? 
-
-------------------------------------------------------------------------
-
-The distribution is unimodal, with mode 0.15 and is slightly skewed right.  Since the original and bootstrap samples are size $n$ = 20, the proportions of Yes answers must be one of  0/20, 1/20, $\ldots$, 20/20.
-
-:::
-
-
-For a bootstrap distribution to accurately mimic the true sampling distribution, each bootstrap sample and estimate must use the same sampling design and calculation of the estimate as in the original study.  Random sampling without replacement in the bootstrap process in this example relies on the condition that the original sample was a simple random sample from the target population.  More complex sampling designs for the original sample must be used in the bootstrap re-sampling; those are discussed in more advanced texts and not covered here.
-
-@fig-hist-bootstrap-survey-10000 is a histogram of the bootstrap distribution for the estimate from the clinic survey based on the larger (and more standard) 10,000 bootstrap samples.  The height of the bars above each possible estimate show the number of bootstrap samples that yielded that estimate.
-
+Taking a large number of samples of size 50 (say, 10,000 samples) and calculating sample proportions requires only slightly more computing power than taking 1,  unlike the case of sampling from the US population or a real clinic population.  A histogram of these sample proportions will show the theoretical sampling distribution of the estimator.
 
 
 ```{r}
-boot_dist_10000 <- dpay_survey |> 
+boot_dist_10000_dpay <- dpay_survey |> 
   specify(response = x) |>  
   generate(reps = 10000, type = "bootstrap") |>  
   calculate(stat = "mean")
 
 ```
 
-```{r fig-hist-bootstrap-survey-10000}
-#| fig-cap: "Histogram of the bootstrap distribution of the clinic survey, 10000 bootstrap samples."
+
+
+```{r}
+# Create a population where the true proportion of "success" is 0.25
+
+N <- 100000
+population <- data.frame(
+  response = factor(rep(c("success", "failure"), c(0.40 * N, 0.60 * N)))
+)
+
+# Repeatedly sample from the population and calculate the sample proportion
+set.seed(4578) 
+sampling_dist_50_10000_dpay <- population %>%
+  rep_sample_n(size = 50, reps = 10000, replace = FALSE) %>%
+  group_by(replicate) %>%
+  summarize(stat = mean(response == "success"))
+
+```
+
+
+@fig-hist-10000-dpay compares the bootstrap and theoretical sampling distributions from the clinic survey. Panel (a) shows the bootstrap distribution for $\hat{p}$ using 10,000 bootstrap samples from the original sample of 22 Yes and 28 No responses. Using 10,000 bootstrap replicates provides a more accurate picture of the bootstrap distribution than the 100 used earlier when exploring the idea behind bootstrapping   Panel (b) shows the theoretical sampling distribution of a sample proportion from 10,000 independent samples drawn from the population with population proportion $p = 0.40$ of a Yes response. 
+
+
+
+```{r fig-hist-10000-dpay}
+#| fig-cap: "Sampling distributions for the estimated proportion in the clinic survey"
+#| fig-subcap: 
+#|   - "Bootstap estimate of the sampling distribution based on 10,000 bootstrap samples"
+#|   - "Actual sampling distribution estimated from 10,000 random samples"
 #| fig-alt: |
 #|   "coming "
 #| layout-ncol: 1
 #| fig-width: 7
 #| fig-height: 4
 
-ggplot(boot_dist_10000, aes(x = stat)) +
+ggplot(boot_dist_10000_dpay, aes(x = stat)) +
   geom_histogram(
-    binwidth = 0.05, 
-    center = 0.0,         # Centers the first bin exactly on 0.0 (and thus 0.05, 0.10, etc.)
-    color = "white", 
-    fill = "#56B4E9"      # A clean blue color resembling infer's theme
+    binwidth = 0.02, 
   ) +
   scale_x_continuous(
-    breaks = seq(0.0, 0.6, by = 0.10),
-    limits = c(-0.05, 0.60) 
+    breaks = seq(0.2, 0.8, by = 0.04),
+    limits = c(0.2, 0.80) 
   ) +
   labs(
     x = "Bootstrap estimated proportion", 
-    y = "Count"
+    y = "Count",
+    title = NULL
   ) 
 
+ggplot(sampling_dist_50_10000_dpay, aes(x = stat)) +
+  geom_histogram(
+    binwidth = 0.02, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.2, 0.8, by = 0.04),
+    limits = c(0.2, 0.80) 
+  ) +
+  labs(
+    x = "Estimated proportion from 10,000 random samples", 
+    y = "Count",
+    title = NULL
+  ) 
 ```
-::: {.workedexample data-latex=""}
+```{r}
+stat_boot_10000_dpay <- boot_dist_10000_dpay |> 
+  summarize(
+    avg = mean(stat, na.rm = TRUE),
+    s_dev = sd(stat, na.rm = TRUE),
+    q1 = quantile(stat, 0.25, na.rm = TRUE),
+    q2 = median(stat, na.rm = TRUE),
+    q3 = quantile(stat, 0.75, na.rm = TRUE),
+    iq_r = q3 - q1
+  )
 
-Compare Figures  [@fig-hist-bootstrap-survey-100] and [-@fig-hist-bootstrap-survey-10000].  What features are similar in both distributions?  What is apparent in the distribution based on 10,000 replicates that does appear in the distribution based on only 100 replicates?
-
-
-------------------------------------------------------------------------
-
-Figures [@fig-dotplot-bootstrap-survey-100] and  [-@fig-hist-bootstrap-survey-10000] both show right-skewed, unimodal distributions with mode 0.15.  The distribution with the larger number of replicates shows a larger maximum value (0.4) and that the number of replicates with estimated proportion 0.20 and 0.25 are indeed different.
-:::
-
-The bootstrap distributions in Figures [@fig-dotplot-bootstrap-survey-100] and  [-@fig-hist-bootstrap-survey-10000] are discrete because the design of the survey limits the values of estimated proportions to multiples of 0.05.  A more realistic example is provided by data from the Somerville Happiness Survey introduced in @sec-somerville-happiness.
-
-### The Somerville Happiness Survey {#sec-somerville-bootstrap-example}
-
-For the 2023 Happiness Survey, the analytic team randomly sampled 5,000 addresses in Somerville and sent paper surveys to those addresses.  The paper survey included a QR code  with a link to complete the survey online.  The online survey was available in English, Spanish, Portuguese, Haitian Creole, Nepali, Traditional Chinese, and Simplified Chinese. Reminder post cards were sent out a few weeks after the initial mailing.  Since the survey instructions asked for one response per address, it is best viewed as a household survey.
-
-Twenty percent of the households sent a survey responded, raising the possibility of response bias.  The analyses of the survey in this chapter rely on the strong assumption that the 1006 responders can be viewed as a representative sample of the city residents.  Advanced treatments of survey research methods discuss methods for checking this assumption and to correct for response bias.
-
-Do Somerville residents have difficulty paying for basic necessities? The survey included the question "In the past month have you had difficulty paying for any of the following? Check all that apply."  The choices were food, housing, utilities, none or other (specified).  Response were coded 0 (for No) if the respondent chose "none", and 1 (for Yes) if anything else was chosen. 
-
-::: {.guidedpractice data-latex=""}
-
-What is the population parameter of interest in this setting?  What would be the natural estimate? [^inference-foundations-402]
-:::
-
-[^inference-foundations-402]:  The population parameter is the proportion of Somerville households who have difficulty paying for basic necessities
+stat_sampling_10000_dpay <- sampling_dist_50_10000_dpay |> 
+  summarize(
+    avg = mean(stat, na.rm = TRUE),
+    s_dev = sd(stat, na.rm = TRUE),
+    q1 = quantile(stat, 0.25, na.rm = TRUE),
+    q2 = median(stat, na.rm = TRUE),
+    q3 = quantile(stat, 0.75, na.rm = TRUE),
+    iq_r = q3 - q1
+  )
 
 
+```
+There are important differences and similarities between the histograms in @fig-hist-10000-dpay:
 
+- Both distributions are symmetric and unimodal but with different centers.  The bootstrap estimate of the sampling distribution has mode 0.44 while the theoretical sampling distribution has mode 0.40.  The bootstrap distribution is always centered at the original estimate, so even with 10,000 replicates, the bootstrap distribution provides no additional information about the population proportion. On the other hand, the sampling distribution is centered at the "unknown" population proportion. Later the theory based methods for inference will rely on the fact that the theoretical sampling distribution is always centered at the population parameter.
+
+- The two distributions have the same variability about their respective centers.  Both have standard deviation `r round(stat_sampling_10000_dpay$s_dev, 2)` and IQR `r stat_sampling_10000_dpay$iq_r`.  Even though the bootstrap distribution has a center that is different from the sampling distribution, it accurately estimates the variability in the sampling distribution.
+
+- Both distributions are unimodal and symmetric, so the empirical rule discussed in @sec-empirical-rule-intro applies to both.  For the bootstrap distribution, 95% of the estimates fall into the interval from 2 standard deviations below the mean to 2 standard deviations above the mean, or (`r round(stat_boot_10000_dpay$avg - 2 * stat_boot_10000_dpay$s_dev, 2)`, `r  round(stat_boot_10000_dpay$avg + 2 * stat_boot_10000_dpay$s_dev, 2)`).  In each case, these are the middle 95% of the respective distributions.
+
+<!--- edits to  here, 11/7.  Still looking for labs --->
 
 ## Bootstrap confidence intervals {#sec-bootstrap-confidence-intervals}
 
+Repeated sampling from a population will produce different values of a sample proportion, and the interpretation of an estimate should acknowledge that uncertainty -- an estimated proportion might be 0.44, for instance, but it is one of many values that could have been been observed. Bootstrap confidence intervals \term{bootstrap confidence intervals} **bootstrap confidence intervals** are a way to convey the uncertainty associated with a point estimate.
+
+
+@fig-hist-10000-dpay shows that the collection of possible estimates follow the same pattern as in the small clinic survey.   The bootstrap estimates tend to group around the original sample estimate and become less likely for values farther from the center of the distribution; in the theoretical sampling distribution the grouping is around the unknown population proportion. The middle of the sampling distribution is the place to look for plausible estimates, and bootstrap confidence intervals exploit this.
+
+The 95% \index{bootstrap percentile confidence interval} **bootstrap percentile confidence interval**  for the proportion of patients who have difficulty paying medical expenses consists of the middle 95% of the bootstrap distribution, shown as the shaded region in @fig-hist-boot-dpay-shaded. To the resolution of the histogram the lower bound is 0.30 and the upper bound is 0.58, so the confidence interval is (0.30, 0.58). Based on the data from this simulated survey, with 95% confidence the percentage of families with difficulty paying medical expenses is between 30% and 58%.
+
+
+
 ```{r}
 
-dpay_survey_boot_ci <- boot_dist_10000|> 
+boot_dpay_95ci <- boot_dist_10000_dpay|> 
   get_confidence_interval(
                           level = 0.95,
                           type = "percentile")
+boot_dpay_95ci$lower_ci <- round(boot_dpay_95ci$lower_ci, 2)
+boot_dpay_95ci$upper_ci <- round(boot_dpay_95ci$upper_ci, 2)
 
 ```
 
 
-A bootstrap confidence interval provides a margin of error for an estimated proportion.  It supplements a point estimate with a range of values that could plausibly contain the true proportion. @fig-hist-bootstrap-survey-10000 shows that assuming that the true proportion could be any values between 0 and 1 that is a multiple of 0.05 would be uninformative (silly, actually) because bootstrap distribution of the original survey does not contain any estimates larger than 0.40.  The value 0.75, for instance, is completely inconsistent with the data.  The values at the extreme ends of the distribution (0.00 and 0.40) show up so infrequently that they may not be plausible values.
 
-A 95% bootstrap confidence interval trims the lower and upper 2.5% from the bootstrap distribution and uses the middle 95% for the margin of error, or interval estimate.  
-
-In the original survey, the estimated proportion of families experiencing difficulty paying medical bills was $\hat{p}$ = 0.15, but this is only an estimate based on a small survey, not the true proportion of families seen in this clinic who have difficulties with medical expenses.  It is helpful to have a \term{margin of error} **margin of error** for the estimate -- a  plausible range of values that are consistent with the data.  The plausible range would be an interval of values that would include the true (but unknown) proportion a 
-
-but @fig-hist-bootstrap-survey-10000 indicates that repeated surveys could have produced other values for the estimates.  Since the value 0.15 is 
-
-If this small survey was repeated many times what would be plausible values of the estimated parameter that would be consistent with the observed data?
-
-It would be uninformative (useless, actually!) to claim that the plausible values would be any multiple of 0.05.  The bootstrap distribution of the original survey does not contain any estimates larger than 0.40.
-
-
-Instead of guessing what other values might have been observed, data analysts use the bootstrap distributions to construct a margin of error for the estimate.  
-
-A bootstrap confidence interval
-
-
-n plain language, a bootstrap confidence interval is like giving your data a margin of error based on its own internal consistency. Instead of guessing how much your results might change if you could magically rerun your entire study with thousands of new people, you use a computer to simulate that exact process using only the group of people you already have.
-
-```{r}
-#| fig-cap: "Histogram of the bootstrap distribution of the clinic survey, 10000 bootstrap samples."
+```{r fig-hist-boot-dpay-shaded}
+#| fig-cap: "Bootstrap distribution for proportion of families with difficulty paying medical expenses, with middle 95% shaded."
 #| fig-alt: |
 #|   "coming "
 #| layout-ncol: 1
 #| fig-width: 7
 #| fig-height: 4
 
-ggplot(boot_dist_10000, aes(x = stat)) +
+ggplot(boot_dist_10000_dpay, aes(x = stat)) +
   geom_histogram(
-    binwidth = 0.05, 
-    center = 0.0,         # Centers the first bin exactly on 0.0 (and thus 0.05, 0.10, etc.)
-    color = "white", 
-    fill = "#56B4E9"      # A clean blue color resembling infer's theme
-  ) +
-  # Add the vertical lines for your interval boundaries
-  geom_vline(
-    xintercept = c(0.113, 0.158), 
-    color = "firebrick", 
-    linetype = "dashed", 
-    linewidth = 0.8
+    binwidth = 0.02, 
   ) +
   scale_x_continuous(
-    breaks = seq(0.0, 0.6, by = 0.10),
-    limits = c(-0.05, 0.60) 
+    breaks = seq(0.2, 0.8, by = 0.04),
+    limits = c(0.2, 0.80) 
   ) +
   labs(
-    x = "Bootstrap proportions", 
-    y = "Count", 
-    title = "Simulation-Based Bootstrap Distribution"
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
+  ) +
+  shade_confidence_interval(endpoints = boot_dpay_95ci)
+
+```
+
+
+
+::: {.guidedpractice data-latex=""}
+
+Is the original CDC estimate of 35% inside the confidence interval? [^inference-foundations-number-410]
+:::
+
+[^inference-foundations-number-410]: Yes, it is larger than 30% and smaller than 58%. 
+
+
+
+::: {.workedexample data-latex=""}
+
+Accountants for the clinic want to warn management about the financial risks of serving patient who have difficulty covering medical expenses, claiming that the 44% of patients who have difficulty paying bills is much higher than the US average of 35%.  What advice might the analytics team give them?
+
+------------------------------------------------------------------------
+
+The estimated proportion of 44% is larger that the national average of 35%, but 35% is within the confidence interval estimate based on this small study, so a value  of 35% does not appear inconsistent with the clinic's data.
+
+:::
+
+Why is this called a confidence interval?  Suppose an Olympic athlete is preparing to compete in an event like the long jump.  She will practice the jump many times during training to refine her technique.  She will have repeated the jump often enough that when she competes, she will be confident that she can execute the jump to the best of her ability, and length of her jump should be predictable, though it may vary by a small amount due to wind and track conditions.  Of course, her standing in the competition will be based on that day's outcome, not her practice jumps.
+
+The analogy is surprisingly apt for confidence intervals.  Statistical theory tells us that if a study is done repeatedly (theoretically, of course), including random sampling and calculating an estimate, the resulting estimates will cluster around the population parameter (a proportion in this chapter).  The study team can be 95% confident that population proportion lies in the the middle 95% of the sampling distribution. Panel (b) of @fig-hist-10000-dpay illustrates that.  That idea is exploited in @sec-theory-based-sampling-dist
+
+That theory extends to the bootstrap confidence intervals.  If a study is repeated many times, even though the estimated proportion may vary from sample to sample, one can be 95% confident that the bootstrap  interval from the actual study will contain the population proportion.  In statistical terminology, a 95% is the \term{confidence coefficient} **confidence coefficient** for a 95% interval. 
+
+A confidence interval need not have confidence coefficient 95%. When the middle 90% of a bootstrap distribution is used instead of 95%, the resulting interval will be a 90% confidence interval.  There can be many other variation, but in practice, 95% is the most common confidence coefficient and the text focuses on these for now.
+
+
+## The prevalence of diabetes in the United States {#sec-diabetes-prevalence}
+
+```{r load-nhanes}
+load("./data/nhanes_diabetes.Rdata")
+
+set.seed(1234)
+
+stat_diabetes <- nhanes_diabetes |> 
+  summarize(
+    size = n(),
+    sum = sum(diabetes == "Yes"),
+    prop = round(sum(diabetes == "Yes") /n(), 3),
+  )
+
+nhanes_diabetes_500 <- nhanes_diabetes |> 
+  filter(RIDAGEYR >= 18) |> 
+  slice_sample(n = 500, replace = TRUE)
+
+stat_diabetes_500 <- nhanes_diabetes_500 |> 
+  summarize(
+    size = n(),
+    sum = sum(diabetes == "Yes"),
+    prop = round(sum(diabetes == "Yes") /n(), 3),
+  )
+
+nhanes_diabetes_1000 <- nhanes_diabetes |> 
+  filter(RIDAGEYR >= 18) |> 
+  slice_sample(n = 1000, replace = TRUE)
+
+stat_diabetes_1000 <- nhanes_diabetes_1000 |> 
+  summarize(
+    size = n(),
+    sum = sum(diabetes == "Yes"),
+    prop = round(sum(diabetes== "Yes") /n(), 3),
+  )
+
+nhanes_diabetes_2000 <- nhanes_diabetes |> 
+  filter(RIDAGEYR >= 18) |> 
+  slice_sample(n = 2000, replace = TRUE)
+
+stat_diabetes_2000 <- nhanes_diabetes_2000 |> 
+  summarize(
+    size = n(),
+    sum = sum(diabetes == "Yes"),
+    prop = round(sum(diabetes == "Yes") /n(), 3),
   )
 
 ```
+
+The The National Health and Nutrition Examination Survey (NHANES) was discussed in @sec-complex-survey-designs as an example of a complex survey design. The design includes  4 stage sampling with disproportionate sampling of some subpopulations. It is not a simple random sample to which bootstrap methods can easily be applied.[^inference-foundations-501] But the NHANES dataset includes sampling weights for each respondent that can be used create a dataset that behaves like a simple random sample. Briefly, the original data are resampled from the NHANES data using the sampling weights.   The resulting dataset is sometimes called a pseudo random sample.  This example uses that technique but does not show the details of the resampling.
+
+[^inference-foundations-501]: Bootstrap methods can be extended to more complicated sampling designs but those are not covered here.
+
+The proportion of a population with a disease is called the **prevalence** \term{prevalence} of the disease. This section explores the prevalence of diabetes in adult United States population using the dataset `nhanes_data` constructed from the NHANES data. The dataset was resampled from the NHANES 2021 - 2013 surveys to behave like a simple random sample for the analyses done here and contains data from `r stat_diabetes$size` participants. In addition to the resampling that mimics a random sample, the data was restricted to respondents age 18 years or older and who responded either "Yes" or "No" to the question "Have you been told you have diabetes?"  The NHANES survey does not distinguish between Type 1 and Type 2 diabetes so the prevalence includes individuals with either form of the disease.
+
+The initial analysis uses a random sample of size 500 participants from `nhanes_diabetes`.
+
+::: {.guidedpractice data-latex=""}
+What is the population parameter in this setting, and what is its natural estimator in the sample of size 500? [^inference-foundations-503]
+:::
+
+[^inference-foundations-503]: The population parameter is the proportion of the US population that has been diagnosed with diabetes, $p_{\text{diabetes}}$, and its natural estimate is the sample proportion in the dataset of 500 respondents, $\hat{p}_{\text{diabetes}}$.
+
+
+Of the `r stat_diabetes_500$size` respondents, `r stat_diabetes_500$sum` responded Yes to the question about diabetes, a proportion of `r stat_diabetes_500$prop`. The point estimate for the prevalence of diabetes in the US population is `r stat_diabetes_500$prop *100`%, or approximately 11%.
+
+@fig-hist-boot-diabetes-500 is a histogram of the bootstrap distribution for the sample proportion $\hat{p}_{\text{diabetes}}$ based on 10,000 bootstrap samples. It has mode  approximately 0.11, the estimated prevalence of diabetes in the sample of 500.  The shaded area indicates the middle 95% of the distribution. 
+
+
+This chunk reproduces the plot of the bootstrap distribution in the text by increasing the number of replicates to  10,000 and formatting the histogram.
+
+```{r fig-hist-boot-diabetes-500}
+#| fig-cap: "Histogram of the distribution of 10,000 bootstrap samples of proportion US population with diabetes, sample size N = 500.  The middle 95% of distribution is shaded."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+
+boot_diabetes_10000 <- nhanes_diabetes_500 |> 
+  specify(response = diabetes, success = "Yes") |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "prop")
+
+boot_diabetes_10000 |> 
+  visualize(binwidth = 0.004) +
+  scale_x_continuous(
+    breaks = seq(0.04, 0.18, by = 0.02),
+    limits = c(0.04, 0.18) ) +
+  labs(x = "Bootstrap estimate", y = "Count")
+
+```
+
+```{r}
+set.seed(1234)
+boot_diabetes_500 <- nhanes_diabetes_500|> 
+  specify(
+    response = diabetes,
+    success = "Yes") |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "prop")
+```
+
+```{r}
+
+boot_diabetes_500_95ci <- boot_diabetes_500|> 
+  get_confidence_interval(
+                          level = 0.95,
+                          type = "percentile")
+boot_diabetes_500_95ci$lower_ci <- round(boot_diabetes_500_95ci$lower_ci, 3)
+boot_diabetes_500_95ci$upper_ci <- round(boot_diabetes_500_95ci$upper_ci, 3)
+
+```
+
+
+
+```{r fig-hist-boot-diabetes-10000}
+#| fig-cap: "Histogram of the distribution of 10,000 bootstrap samples of proportion US population with diabetes, sample size N = 500.  The middle 95% of distribution is shaded."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+ggplot(boot_diabetes_500, aes(x = stat)) +
+geom_histogram(
+    binwidth = 0.004, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.04, 0.18, by = 0.02),
+    limits = c(0.04, 0.18) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
+  ) +
+  shade_ci(endpoints = boot_diabetes_500_95ci)
+```
+
+
+In these data, the 95% bootstrap percentile confidence interval is approximately (0.08, 0.14), so the data suggest that with 95% confidence, the proportion of the US population diagnosed with diabetes is between 8% and 14%.  It is possible to make the estimate more precise by a closer reading of the histogram, but two accuracy to two decimal places is sufficient.  Using software for more precise calculations, the confidence interval is (`r boot_diabetes_500_95ci$lower_ci`, `r boot_diabetes_500_95ci$upper_ci`).
+
+Is this estimate in a small pseudo-random sample consistent with current estimates by the US CDC based on larger amount of data?  The CDC uses several data sources including but not limited to NHANES to publish The National Diabetes Statistics Report. [@cdc_ndsr] 
+
+::: {.guidedpractice data-latex=""}
+
+The National Diabetes Statistics Report found that the proportion of the US adult population with diagnosed diabetes was 9.8%, with 95% confidence interval (8.5%, 11.3%).  Is the estimate in the small study of 500 participants consistent with the larger CDC study? [^chap-number]
+:::
+
+[^chap-number]:  Yes.  The estimate of 11% in the smaller dataset is within the confidence interval reported by the CDC.
+
+What is the effect of sample size on a confidence interval.  Intuitively a larger sample size should reduce the uncertainty in an estimate -- a 95% confidence interval should be narrower with more data.  The width of the confidence interval in the dataset with 500 participants is 6% (14% - 8%) while the CDC reported interval has width 2.8%.  The studies are not directly comparable,  since the CDC combines several national data sources, but the larger CDC dataset has led to a smaller interval.  What would happen if the original dataset 500 was substantially larger?
+
+
+@fig-hist-boot-diabetes-1000 shows two bootstrap distributions for estimates of the prevalence of diabetes with shaded 95% confidence intervals.  The upper histogram corresponds to a sample size of 1000 and the lower to a sample size of 2000.
+
+```{r}
+set.seed(1234)
+boot_diabetes_1000 <- nhanes_diabetes_1000 |> 
+  specify(
+    response = diabetes,
+    success = "Yes") |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "prop")
+
+boot_diabetes_1000_95ci <- boot_diabetes_1000|> 
+  get_confidence_interval(
+                          level = 0.95,
+                          type = "percentile")
+boot_diabetes_1000_95ci$lower_ci <- round(boot_diabetes_1000_95ci$lower_ci, 3)
+boot_diabetes_1000_95ci$upper_ci <- round(boot_diabetes_1000_95ci$upper_ci, 3)
+
+set.seed(1234)
+boot_diabetes_2000 <- nhanes_diabetes_2000 |> 
+  specify(
+    response = diabetes,
+    success = "Yes") |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "prop")
+
+boot_diabetes_2000_95ci <- boot_diabetes_2000|> 
+  get_confidence_interval(
+                          level = 0.95,
+                          type = "percentile")
+boot_diabetes_2000_95ci$lower_ci <- round(boot_diabetes_2000_95ci$lower_ci, 3)
+boot_diabetes_2000_95ci$upper_ci <- round(boot_diabetes_2000_95ci$upper_ci, 3)
+
+```
+
+
+```{r fig-hist-boot-diabetes-1000}
+#| fig-cap: "Histograms of the bootstrap distributions of proportion US adult population with diabetes, with the middle 95% of distribution shaded.   Both distributions based on 10,000 bootstrap samples."
+#| fig-subcap: 
+#|    - Bootstrap distribution for the sample of 1000 adults
+#|    - Bootstrap distribution for the sample of 2000 aduts
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(boot_diabetes_1000, aes(x = stat)) +
+geom_histogram(
+    binwidth = 0.005, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.04, 0.18, by = 0.02),
+    limits = c(0.04, 0.18) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
+  ) +
+shade_confidence_interval(endpoints = boot_diabetes_1000_95ci)
+
+ggplot(boot_diabetes_2000, aes(x = stat)) +
+geom_histogram(
+    binwidth = 0.005, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(0.04, 0.18, by = 0.02),
+    limits = c(0.04, 0.18) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
+  ) +
+  shade_confidence_interval(endpoints = boot_diabetes_2000_95ci)
+```
+
+
+::: {.workedexample data-latex=""}
+
+How do the confidence intervals based on the three sample sizes 500, 1000 and 2000 compare? What are their widths and centers?
+
+------------------------------------------------------------------------
+
+Using the shaded histograms in Figures [-@fig-hist-boot-diabetes-500] and  [-@fig-hist-boot-diabetes-1000], the three confidence intervals are, respectively (0.08, 0.14), (0.09, 0.13) and (0.11, 0.14), so the respective widths are 0.06, 0.04 and 0.03.
+:::
+
+::: {.guidedpractice data-latex=""}
+
+Using the histograms, what appear to the estimated prevalence of adult diabetes in the samples of 1,000 and 2,000?[^inference-foundations-510]
+:::
+
+[^inference-foundations-510]:  The centers of this bootstrap distributions are, respectively, 0.11 and 0.12, so the estimates of prevalence are 11% in the smaller sample and 12% in the larger sample.
+
+::: {.guidedpractice data-latex=""}
+
+Is it surprising that the two estimates are different? [^inference-foundations-511]
+:::
+
+[^inference-foundations-511]:  No, sampling variation generally leads to different estimates in successive samples, even when the samples have different sizes.
+
+
+
+```{r diabetes-by-sex}
+
+nhanes_diabetes_500_male <- nhanes_diabetes_500 |> 
+  filter(sex == "Male")
+
+nhanes_diabetes_500_female <- nhanes_diabetes_500 |> 
+  filter(sex == "Female")
+
+stat_diabetes_males <- nhanes_diabetes_500_male |> 
+  summarize(
+    count = sum(diabetes == "Yes", na.rm = TRUE),
+    prop = round(count/n(),2),
+    s_size = n()
+  )
+
+stat_diabetes_females <- nhanes_diabetes_500_female |> 
+  summarize(
+    count = sum(diabetes == "Yes", na.rm = TRUE),
+    prop = round(count/n(),2),
+    s_size = n()
+    
+  )
+```
+
+How does the prevalence of diabetes differ between men and women?  Among the 500 participants in the original dataset, `r stat_diabetes_males$s_size` are female and `r stat_diabetes_females$s_size` are male.  The number of males with diabetes is `r stat_diabetes_males$count`, while for females it is `r stat_diabetes_females$count`.
+
+::: {.guidedpractice data-latex=""}
+
+What are the estimated proportions of males and females with diabetes? [^inference-foundations-521]
+:::
+
+[^inference-foundations-521]:  The estimated proportions for males and females are, respectively, `r stat_diabetes_males$count` / `r stat_diabetes_males$s_size` =  `r round(stat_diabetes_males$count / stat_diabetes_males$s_size, 2)` and `r stat_diabetes_females$count` / `r stat_diabetes_females$s_size` =  `r round(stat_diabetes_females$count / stat_diabetes_females$s_size, 2)`.
+
+The prevalence of diabetes among males and females is similar;  males have a slightly higher prevalence (0.12, or 12%) than females (0.10, or 10%). In the larger population might males and females have the same prevalence?  In other words,  is a difference of 0% in the plausible range of values based on these data?
+
+The bootstrap percentile confidence  interval for a difference of two proportions uses the same steps as for a single proportion, but adapted to the setting of two groups:
+
+1. Draw a bootstrap sample from one of the two groups, say males in this case, and calculate the sample proportion.  In the diabetes data the bootstrap sample from the males will have size `r stat_diabetes_males$s_size`.
+
+2. Draw a bootstrap sample from the second group, or females, of size `r stat_diabetes_females$s_size` and calculate the sample proportion.
+
+3. Calculate the difference of the two estimated proportions.
+
+4. Repeat steps 1 - 3 10,000 times to form the bootstrap distribution for the difference of two proportions.
+
+5. Use the middle 95% of the bootstrap distribution for the percentile confidence interval.
+
+```{r}
+boot_diabetes_diff_500 <- nhanes_diabetes_500 |> 
+  specify(
+    response = diabetes,
+    explanatory = sex,
+    success = "Yes") |>  
+  generate(reps = 10000, type = "bootstrap") |>  
+  calculate(stat = "diff in props", order = c("Male", "Female"))
+
+ci_diabetes_diff_500 <- boot_diabetes_diff_500 |> 
+  get_confidence_interval(level = 0.95, type = "percentile")
+
+```
+
+
+@fig-hist-boot-diabetes-diff shows bootstrap distribution for the difference in proportions, with 95% confidence interval shaded.  The interval contains 0, so no difference in prevalence is among the plausible values.  Of course, the interval extends from approximately -0.03 to 0.08 ^[The actual lower and upper bounds are `r ci_diabetes_diff_500$lower_ci` and `r ci_diabetes_diff_500$upper_ci`], so 0 is only one of many plausible values.  The  more accurate statement is that with 95% confidence, the difference in the prevalence of diabetes between males and females is between -3% and 8%. These data to not show that the prevalance of diabetes among males and females is the same.  ^[The CDC report mentioned earlier estimated that the prevalence of diabetes in males is about 1.5% higher than in females.]
+
+
+```{r fig-hist-boot-diabetes-diff}
+#| fig-cap: "Histograms of the bootstrap distribution of the difference in proportions for the prevalence of diabetes (males - females), with the middle 95% of distribution shaded."
+#| fig-alt: |
+#|   "coming "
+#| layout-ncol: 1
+#| fig-width: 7
+#| fig-height: 4
+
+
+ggplot(boot_diabetes_diff_500, aes(x = stat)) +
+geom_histogram(
+    binwidth = 0.005, 
+  ) +
+  scale_x_continuous(
+    breaks = seq(-0.08, 0.12, by = 0.02),
+    limits = c(-0.08, 0.12) 
+  ) +
+  labs(
+    x = "Bootstrap estimated proportion", 
+    y = "Count",
+    title = NULL
+  ) +
+shade_confidence_interval(endpoints = ci_diabetes_diff_500)
+
+#boot_diabetes_diff_500 |> 
+#  visualize() +
+#  shade_confidence_interval(endpoints = ci_diabetes_diff_500)
+
+# ci_diabetes_diff_500
+
+```
+
+
+
+## Standard error confidence intervals {#sec-standard-confidence-intervals}
+
+### The  main idea
+
+The standard deviation in a sampling distributions is called its standard error since it is a measure of how estimates deviate from the mean of the distribution. Suppose $\bar{x}$ and $\text{se}$ are the mean and standard error of a symmetric, unimodal sampling distribution.  The middle 95% of the distribution will lie in the interval ($\bar{x} - 2\text{se}, \bar{x} + 2\text{se}$), or $\bar{x} \pm 2\text{se}$. The interval is called a standard error based interval and in most instances will be the same (at least approximately) as the 95% percentile confidence intervals introduced in @sec-bootstrap-confidence-intervals.  
+
+
+### Bootstrap-based standard errors 
+
+
+```{r}
+stat_boot_diabetes_500 <- boot_diabetes_500 |> 
+  summarize(
+    mean = round(mean(stat, na.rm = TRUE), 2),
+    se = round(sd(stat),3)
+  )
+
+```
+
+
+The mean and standard deviation for the bootstrap distribution in @fig-hist-boot-diabetes-500 are, respectively, `r stat_boot_diabetes_500$mean` and `r stat_boot_diabetes_500$se`, so the standard error based confidence interval is `r stat_boot_diabetes_500$mean`  $\pm$ (2) (`r stat_boot_diabetes_500$se`), or (`r stat_boot_diabetes_500$mean - 2 * stat_boot_diabetes_500$se`,  `r stat_boot_diabetes_500$mean + 2 * stat_boot_diabetes_500$se`), very close to the percentile based interval (`r boot_diabetes_500_95ci$lower_ci`, `r boot_diabetes_500_95ci$upper_ci`) calculated from software and shown earlier.
+
+### Theory-based standard errors
+
+In the example of diabetes prevalence, an observation of the diabetes status (Yes or No) of each participant is a binomial random variable.  In one bootstrap replicate, the estimate of prevalence is a sample proportion.  It is possible to show that the standard error of a sample proportion $\hat{p}$ is given by the formula
+
+$$ 
+\text{se}_{\hat{p}} = 
+\sqrt{\frac{(\hat{p}) (1 - \hat{p})}{n}},
+$$ {#eq-se-prop}
+where $n$ is the number of observations used to calculate the sample proportion $\hat{p}$.
+
+Theory can also be used to show that as long as both $n\hat{p}$ and $n(1 - \hat{p})$ are at least 10, the theoretical sampling distribution of $\hat{p}$ will be symmetric and unimodal.  That is evident in panel b in @fig-hist-10000-dpay, the histogram of the actual sampling distribution in the clinic example of the difficulty paying medical expenses.  
+
+For symmetric, unimodal distribution, the middle 95% of the distribution will fall between the interval
+
+$$
+\hat{p} \pm 2 \text{se}_{\hat{p}},
+$$
+or
+$$ 
+(\hat{p} - 2 \text{se}_{\hat{p}}, \hat{p} + 2 \text{se}_{\hat{p}}).
+$$
+
+
+::: {.guidedpractice data-latex=""}
+
+In the sample of 500 participants from NHANES to estimate diabetes prevalence,  does it seem reasonable to assume that the theoretical sampling distribution for the sample proportion will be symmetric and unimodal? [^inference-foundations-520]
+:::
+
+[^inference-foundations-520]: Yes.  In these data, $n = 500$ and $\hat{p} = 0.11$, so $np = (500)(0.11) = 55$ and $n(1 - \hat{p}) = (500)(0.89) = 455$.  Both are larger than 10.
+
+
+::: {.workedexample data-latex=""}
+Find a 95% confidence interval for the prevalence of diabetes among US adults using the standard error of a sample proportion. 
+
+------------------------------------------------------------------------
+
+The standard error $\text{se}_{\hat{p}}$ for the estimated prevalence $\hat{p}$ (0.11) is
+$$
+\begin{aligned}
+\sqrt{\frac{(\hat{p}) (1 - \hat{p})}{n}} &= \sqrt{\frac{(0.11) (0.89)}{500}} \\ 
+&= 0.014.
+\end{aligned}
+$$
+The 95% confidence interval is 
+$$
+\begin{aligned}
+(\hat{p} - 2 \text{se}_{\hat{p}}, \hat{p} + 2 \text{se}_{\hat{p}}) 
+    &= (0.11 - (2)(0.014), 0.11 + (2)(0.014)) \\
+    &= (0.082, 0.138),
+\end{aligned}
+$$ identical to the interval using the standard error of the bootstrap distribution.
+:::
+
+The standard errors of the bootstrap distribution and the theoretical sampling distributions have the same value, so, naturally, the 95% confidence intervals from the two methods will be the same. They are both essentially the same as the bootstrap percentile interval.
+
+What about using standard errors for confidence intervals for the difference of two proportions?
+
+```{r}
+stat_boot_diabetes_diff_500 <- boot_diabetes_diff_500 |> 
+  summarize(
+    mean = round(mean(stat, na.rm = TRUE), 2),
+    se = round(sd(stat),3)
+  )
+```
+
+Very little changes when using the bootstrap estimate of the sampling distribution, as illustrated by the estimate of the difference in prevalence of diabetes, males versus females.  The estimated difference  in prevalence expressed as a proportion was 0.12 - 0.10 = 0.02 or 2%, for male minus female prevalence.   The bootstrap distribution for the difference in prevalance of diabetes in males versus females is shown in @fig-hist-boot-diabetes-diff. It is centered at 0.02, as expected, and has standard error 0.028.  The 95%  interval for the difference has lower bound 0.02 - (2)(0.028) = -0.036 and upper bound 0.076.  As shown earlier, with 95% confidence, the prevalence of diabetes in US adult males is between (approximately) 4% lower to 8% higher than females.
+
+The formula for the standard error for the sampling distribution for the difference of two estimated proportions is more complex than @eq-se-prop.
+
+::: {.important data-latex=""}
+**Theoretical standard error for the difference of two proportions.**
+
+Suppose $\hat{p}_1$ and $\hat{p}_2$ are two estimated proportions from two samples of size $n_1$ and $n_2$ from a population and that the following conditions are all hold, at least approximately
+
+1. Both samples are independent random samples from the population.
+
+2. All of $n_1 \hat{p}_1$, $n_1(1 - \hat{p_1})$, $n_2 \hat{p}_2$, $n_2(1 - \hat{p_2})$ are at least 10.
+
+The standard error for the difference $\hat{p}_1 - \hat{p}_2$ is given by
+
+$$
+\text{se}_{\hat{p}_1 - \hat{p}_2} = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}.
+$$ {#eq-se-diff-props}
+
+:::
+
+Both conditions are important.  The second condition insures that the theoretical sampling distribution for the estimated difference is approximately symmetric and unimodal, and it is the easier one to check, since simple arithmetic is all that is needed.  The first can be more elusive, since it cannot be checked using only the data but is instead a feature of the study design.
+
+@eq-se-diff-props looks complicated but it is easy to apply.  The 95% confidence interval for the difference $\hat{p}_2 - \hat{p}_1$ is centered at the difference and extends 2 standard errors to the left and right of the center.
+
+::: {.workedexample data-latex=""}
+
+Find the standard error based confidence interval for the difference in prevalenace of diabetes in males versus females.
+
+------------------------------------------------------------------------
+
+Suppose $p_1$ and $p_2$ are the population prevalences for males and females, respectively.  The data contain 249 female and 251 male participants, respectively. So
+
+$$
+\begin{aligned}
+n_1 &= 251 \\
+n_2 &= 249 \\
+\hat{p}_1 &= 30/251 = 0.12 \\
+\hat{p}_1 &= 24 / 249 =  0.10 \\
+\end{aligned}
+$$
+Of the two conditions listed for the validity of the standard error, the second is the easier to check.  All 4 terms in condition 2 are 10 or larger, with the details left to the reader.
+
+*srs assumption*
+
+The standard error is calculated using @eq-se-diff-props:
+
+$$
+\begin{aligned}
+\text{se}_{\hat{p}_1 - \hat{p}_2} &= \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}} \\
+  &= \sqrt{\frac{(0.12)(0.88)}{251} + \frac{(0.10)(0.90)}{249}} \\
+  &= 0.028.
+\end{aligned}
+$$
+The lower and upper bounds for the 95% confidence interval  are, respectively,
+$$
+\begin{aligned}
+  (\hat{p}_1 - \hat{p}_2) - 2 \text{se}_{\hat{p}_1 - \hat{p}_2} &= 0.02 - (2)(0.028)
+  &= -0.036,
+\end{aligned}
+$$
+and 
+$$
+\begin{aligned}
+  (\hat{p}_1 - \hat{p}_2) + 2 \text{se}_{\hat{p}_1 - \hat{p}_2} &= 0.02 + (2)(0.028)
+  &= 0.076,
+\end{aligned}
+$$
+:::
+
+
+
+
+
+
+
+
+Why are there so many ways to calculate a confidence interval if they all give the same answer?  Part of the answer is  historical.  Before computational methods became available, one of the main topics of research into statistical methods was the characterization of theoretical sampling distributions for statistics such as a sample proportion.  Formulas like @eq-se-prop were derived that worked well under some conditions, were relatively easy to remember, and could be programmed on even the simplest devices.  These formulas became the method of choice for constructing a confidence interval.
+
+Over time, statistical models became more complex, reflecting the increasing complexity of data in complicated experiments and surveys.  It was not always possible to derive formulas like @eq-se-prop that provided methods to estimate standard errors.  It was not even clear that the sampling distributions would be symmetric and unimodal.  Computational methods to construct confidence intervals began replacing the traditional formulas.  The bootstrap procedures illustrated in this chapter are among the most widely used computational procedures.
+
