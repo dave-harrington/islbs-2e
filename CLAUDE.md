@@ -32,3 +32,21 @@ CI (`.github/workflows/build_book.yaml`) runs `quarto render` and deploys `_book
 ## Style conventions (from README.md)
 
 The book enforces specific terminology consistently: "dataset" (one word), "data frame" (two words), "Type I error", "box plot" (two words), "bar plot" (two words), "scatterplot" (one word).
+
+## Authoring conventions (learned from proofing Chapter 2)
+
+- **Index entries**: place `\index{...}` immediately *before* the bolded term it indexes (e.g., `\index{cluster sample}**cluster sample**`), not after — trailing `\index{}` leaves a stray space before punctuation. For a term plus a sub-entry, use two separate commands: `\index{x}\index{sample!x}`, never `\index{x}{sample!x}`.
+- **Footnotes**: put the pandoc footnote after the sentence's period, with no space: `...participants.^[Note text.]`. Footnotes use `^[...]`, not LaTeX `\footnote{}`; links inside them use Markdown `[text](url)`, not `\href`.
+- **Chapter terms lists**: each chapter builds its key-terms vector across several chunks. Only the first chunk starts fresh (`terms_chp_N <- c(...)`); later chunks must append (`terms_chp_N <- c(terms_chp_N, ...)`). Entries should match the terms bolded in the text, with no duplicates.
+- **Example headings**: `### Example: <Title> {#sec-...}` — no closing `###`. Don't rename existing section IDs without searching other chapters for `@sec-` references to them (some misspelled IDs, e.g. `sec-sampling-from-a-populaton`, are referenced elsewhere).
+- **Bibliography**: corporate/group authors in `book.bib` take double braces (`author = {{Study Group Name}}`) so they aren't parsed as personal names. Every `@key` cited in a chapter must exist in `book.bib`.
+- **Figures**: for multi-panel figures, use a single `fig-cap` string plus `layout-ncol`; a YAML-list `fig-cap` caused an obscure `readLines`/`partition_yaml_front_matter` render failure. Chunk options are bare values (`fig-pos: H`, no trailing punctuation). Text refers to panels as "left panel"/"right panel" to match the layout.
+- **R code in chapters**: use the native pipe `|>`, not `%>%`. Don't shadow base functions with object names (e.g., use `samples_df`, not `sample`). Load each `.Rdata` file once per chapter.
+- **Quotes**: use straight double quotes `"..."` in prose, never backticks as quotation marks.
+- **Numbers in text**: when prose reports figures derived from a table (percentages, differences, ratios), state the counts and the arithmetic (e.g., "7.7% (41 of 530)", "14.3/8.8 = 1.62") and make sure they match the table.
+
+## Proofing workflow
+
+- Make fixes on a branch off the working branch; commit only the files intentionally edited (the working tree often has unrelated uncommitted changes — leave them alone).
+- Leave judgment calls (wording, factual claims needing a source check) for the author as flagged notes rather than silently changing them.
+- After edits, render the chapter (`quarto render <chapter>.qmd --to html`) and confirm it succeeds; also check the PDF build (`--to pdf`) before release, since LaTeX-specific issues (`\index`, `data-latex`, `fig-pos`) won't show in HTML.
