@@ -50,3 +50,12 @@ The book enforces specific terminology consistently: "dataset" (one word), "data
 - Make fixes on a branch off the working branch; commit only the files intentionally edited (the working tree often has unrelated uncommitted changes — leave them alone).
 - Leave judgment calls (wording, factual claims needing a source check) for the author as flagged notes rather than silently changing them.
 - After edits, render the chapter (`quarto render <chapter>.qmd --to html`) and confirm it succeeds; also check the PDF build (`--to pdf`) before release, since LaTeX-specific issues (`\index`, `data-latex`, `fig-pos`) won't show in HTML.
+
+## R code style
+
+The author formats code with styler (tidyverse style) via Cmd-Shift-A in RStudio. When proofing a chapter:
+
+- Run `Rscript -e 'styler::style_file(c("<chapter>.qmd", "exercises/_NN-ex-<chapter>.qmd"))'` — it restyles only R chunks, not prose.
+- Run `Rscript -e 'lintr::lint("<chapter>.qmd")'` (if lintr is installed) and report remaining issues (object names, line length, unused variables) in the proofing notes rather than fixing them all silently.
+- Commit styler changes in a **separate commit** from content/editorial fixes, so the author can review each on its own.
+- Re-render the chapter after styling to confirm nothing broke.
