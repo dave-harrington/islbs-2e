@@ -117,7 +117,7 @@ terms_chp_2 <- c(
 
 ### Principles of experimental design {#sec-priniciples-of-experimental-design}
 
-Statistics is often used in medical research to explore the effectiveness of interventions, where eliminating bias and minimizing uncertainty are particularly important. \index{bias} **Bias** is a systematic error that causes observed results to deviate from the true phenomenon being studied.  \index{uncertainty} **Uncertainty** is the natural by-product of chance variation where variability in summary statistics might obscure an estimated relationship.  In statistical terms, experiments should estimate a causal association between an intervention and a response without bias and with sufficient precision to make the observed association useful.^[Numerical measures of uncertainty are discussed in @sec-inference-foundations.] Randomized experiments are the most reliable way to meet these goals.
+Statistics is often used in medical research to explore the effectiveness of interventions, where eliminating bias and minimizing uncertainty are particularly important. \index{bias} **Bias** is a systematic error that causes observed results to deviate from the true phenomenon being studied.  \index{uncertainty} **Uncertainty** arises from chance variation: a summary computed from a different group of participants would differ somewhat, and that variability can obscure a real relationship.  In statistical terms, experiments should estimate a causal association between an intervention and a response without bias and with sufficient precision to make the observed association useful.^[Numerical measures of uncertainty are discussed in @sec-inference-foundations.] Randomized experiments are the most reliable way to meet these goals.
 
 LEAP, a designed experiment, evaluated the effectiveness of peanut consumption in reducing the likelihood of a child developing a peanut allergy. It was based on a specific research question: does peanut consumption reduce the likelihood of a peanut allergy compared to peanut avoidance? The study specified a response variable, the outcome to an oral food challenge at age 5, and an explanatory variable, a treatment with two levels, peanut consumption and avoidance.  LEAP adhered to four main principles of experimental design to reduce bias and minimize uncertainty: control, randomization, replication, and blocking. 
 
@@ -146,7 +146,7 @@ There are important additional features in the design of experiments with human 
   
     When members of the research team might be influenced by knowing the assigned treatment, they are also blinded to the treatment.  For instance, a psychiatrist might assess a participant's depression differently if the clinician is aware the participant is being given an experimental treatment.  Studies in which both the participant and members of the research team are not told the assigned treatment are called \index{double blind} **double blind**.  
 
-    Blinding is not always possible.  The parents of the infants participating in LEAP knew whether or not the child was consuming peanut based material and could not be blinded.  Because the response to the experiment was measured by the outcome to an oral food challenge, blinding of the study team was not necessary.
+    Blinding is not always possible.  The parents of the infants participating in LEAP knew whether or not the child was consuming peanut based material and could not be blinded.  Blinding the study team was less important because the outcome of an oral food challenge, an allergic reaction or none, is objective and difficult to influence.
 
 ```{r }
 #| include: false
@@ -168,13 +168,13 @@ terms_chp_2 <- c(
 
 ::: {.workedexample data-latex=""}
 
-A gardener wants to test two fertilizers for rose bushes on her 12 $\times$ 12 meter plot. She plans to organize the garden in a checkerboard pattern of 16 3 $\times$ 3 meter squares, with 4 square plots in each row.   She has noted in the past that some of the rows get less sun because of a nearby shade tree.
+A gardener wants to test whether a fertilizer improves the rose bushes on her 12 $\times$ 12 meter plot. She plans to organize the garden in a checkerboard pattern of 16 3 $\times$ 3 meter squares, with 4 square plots in each row.   She has noted in the past that some of the rows get less sun because of a nearby shade tree.
 
 Design an experiment to evaluate the fertilizers. State a specific question to investigate and potential response and explanatory variables.
 
 ----------------------------
 
-There are many possible answers.  The specific research question would be which fertilizer produces the healthier rose bushes.  The response variable and explanatory variables are the number of blossoms on each bush and the fertilizer used in each square.
+There are many possible answers.  One research question is whether bushes given the fertilizer produce more blossoms than bushes given no fertilizer.  The response variable is the number of blossoms on each bush; the explanatory variable is the treatment for each square plot (fertilizer or none).
 
 @fig-gardeners-plot shows the layout of the garden with the 16 square plots.
 
@@ -248,7 +248,7 @@ Describe how the principles of experimental design might be used to compare resu
 
 ------------------------------------------
 
-The question of interest might be how do the error rates assessing signs and symptoms compare for PAs who underwent training versus those using  the new checklist. The response variable might be an accuracy score on the clinical exam, such as the proportion of measurements made correctly, with missing items scored incorrect.  Accuracy could be assessed by a repeat assessment of signs and symptoms made by an experienced clinician.  The explanatory variable would be the randomized assignment of the PA.
+The question of interest is whether PAs using the checklist make more or fewer errors in recording signs and symptoms than PAs who attended the training session. The response variable is an accuracy score for each PA: the proportion of measurements recorded correctly during patient visits, with missing items scored as incorrect.  An experienced clinician determines accuracy by repeating the assessment of signs and symptoms.  The explanatory variable is the method assigned to the PA (checklist or training).
 
 **Control.**  The study should be limited to the 80 new PAs hired each June, since their level of knowledge should be about the same.  The signs and symptoms should be assessed in a private exam room so that PAs in the same practice are not aware of the method used by their colleagues.  The patients assessed might be limited to those having a routine visit instead of urgent care.
 
@@ -322,9 +322,9 @@ An observational study can be a complex enterprise and details about its design 
 
   - **Confounding.**  The lack of a randomized assignment to levels of an explanatory variable makes confounding likely. In the 2008 Du Toit study, exposure to a peanut consumption diet was determined by geography -- whether a child lived in the UK versus Israel.   Possible confounders could include other dietary differences or environmental exposures that might cause  increases in peanut allergies in the UK.  Since the possibility of confounding cannot be eliminated by randomization, well-done observational studies collect as much data on confounders as is feasible to allow for statistical adjustment.    
 
-  - **Selection bias.** \index{selection bias} Selection bias arises when the method of selecting participants leads to systematic differences between those included in the study and those who are not — distorting the relationship between variables.  Studies of sleep disorders often recruit volunteers who are young and able to participate in overnight sessions, leading to \index{self-selection bias} **self-selection bias**.  Self-selection bias is a particular problem in observational studies that recruit volunteers.
+  - **Selection bias.** \index{selection bias} Selection bias arises when the method of selecting participants leads to systematic differences between those included in the study and those who are not — distorting the relationship between variables.  When participants decide for themselves whether to enroll, the result can be \index{self-selection bias} **self-selection bias**.  Studies of sleep disorders that rely on volunteers for overnight sessions, for example, tend to enroll people who are younger and have more flexible schedules than the population of interest.  Self-selection bias is a particular problem in observational studies that recruit volunteers.
   
-  - **Exclusion bias.** \index{exclusion bias} Exclusion bias occurs when certain subgroups are unintentionally left out of a study.  Clinical exams often assess food insecurity in patients.   A hospital using its medical records to study the association between food insecurity and health outcomes will unintentionally exclude low income patients if the hospital does not have an indigent population, as might happen in a suburban hospital.  
+  - **Exclusion bias.** \index{exclusion bias} Exclusion bias occurs when certain subgroups are unintentionally left out of a study.  Suppose a hospital uses its medical records, which include a screening question about food insecurity, to study the association between food insecurity and health outcomes.  If the hospital serves few low-income patients, as might be true of a suburban hospital, the patients most likely to experience food insecurity are effectively excluded.  
   
   - **Measurement bias.** \index{measurement bias} Measurement bias occurs when the data collected on exposure, outcome, or confounders is inaccurate, inconsistent, or systematically misclassified. Until recently, gender and race/ethnicity have been coded in broad categories (Male/Female, Black/White/other) that misclassified or omitted certain groups.
   
@@ -435,7 +435,7 @@ In almost all cases, it is either impossible or too expensive to collect informa
 
 The general principle of sampling is straightforward: a sample is useful for learning about a population only when it is a \index{representative sample}\index{sample!representative sample} **representative sample**. In other words, the characteristics of the sample should, on average, match the characteristics of the population.   
 
-Many important features of a population are characterized by **statistical parameters**, \index{parameters of a distribution} such as the average amount of carbon sequestered in the trees in Portland parks. In @sec-summarizing-numerical-data the mean carbon sequestered in the random sample of 500 trees was a **statistic**, an estimate of the population average based on that sample.     
+A \index{parameter} **parameter** is a numerical summary of a population, such as the average amount of carbon sequestered by all trees in Portland parks. A \index{statistic} **statistic** is the corresponding summary of a sample; in @sec-summarizing-numerical-data, the mean carbon sequestered by the random sample of 500 trees was a statistic that estimates the population average.     
 
 Just as random treatment allocation is used to prevent bias in experiments, random sampling is used to prevent bias in surveys. This section discusses four methods of random sampling, also called probability sampling: simple random, systematic, multistage cluster and stratified sampling.
 
@@ -522,7 +522,7 @@ Systematic sampling might be used to study the reasons for patient visits to a h
 
 **Cluster and multistage sampling**
 
-Cluster sampling is used when a population can be partitioned into groups, called clusters, each of which is representative of the population.  In a \index{cluster sample}\index{sample!cluster sample} **cluster sample**, a specified number of clusters is sampled and all observations from each of those clusters are included in the sample, as in the upper panel of @fig-cluster-multistage. A \index{multistage sample}\index{sample!multistage sample} **multistage sample** is similar to a cluster sample, but rather than keeping all observations in each cluster, a random sample is collected within each selected cluster, as illustrated in the lower panel of @fig-cluster-multistage. Cluster sampling is a useful alternative to simple random sampling when a population is geographically dispersed.  For example, if neighborhoods in a city represent clusters, cluster and multistage sampling work best when the population within each neighborhood is very diverse, but neighborhoods are relatively similar.
+Cluster sampling is used when a population can be partitioned into groups, called clusters, each of which is representative of the population.  In a \index{cluster sample}\index{sample!cluster sample} **cluster sample**, a specified number of clusters is sampled and all observations from each of those clusters are included in the sample, as in the upper panel of @fig-cluster-multistage. A \index{multistage sample}\index{sample!multistage sample} **multistage sample** is similar to a cluster sample, but rather than keeping all observations in each cluster, a random sample is collected within each selected cluster, as illustrated in the lower panel of @fig-cluster-multistage. Cluster sampling is a useful alternative to simple random sampling when a population is geographically dispersed.  Cluster and multistage sampling work best when each cluster is diverse but the clusters resemble one another; for example, when each neighborhood in a city contains a mix of residents similar to the city as a whole.
 
 
 ```{r cluster-multistage-schema}
@@ -599,9 +599,9 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 
 ### Sources of bias in sample surveys {#sec-bias-sample-surveys}
 
-  - **Non-response bias.** \index{non-response bias} Even a simple random sample is not guaranteed to be representative of the population.  The proportion of individuals who do not respond to a survey is the \index{non-response rate}\index{sample!non-response} **non-response rate**. If the non-responders are disproportionately members of a particular segment of a population, that segment will be under-represented in the survey.  In that case, the survey responses will be a \index{biased sample}\index{sample!biased} **biased sample**, a sample that does not match, on average, the characteristics of the population. Of the 5,000 randomly selected households who received the Happiness Survey, `r nrow(somerstat_2023)` responded, a non-response rate of `r round(1 - nrow(somerstat_2023)/5000, 2)`, or `r round(1 - nrow(somerstat_2023)/5000, 2) * 100`%, or a response rate of `r 100 - round(1 - nrow(somerstat_2023)/5000, 2) * 100`%.  The response rate to the Somerville survey is characteristic of many mailed surveys.  
+  - **Non-response bias.** \index{non-response bias} Even a simple random sample is not guaranteed to be representative of the population.  The proportion of individuals who do not respond to a survey is the \index{non-response rate}\index{sample!non-response} **non-response rate**. If the non-responders are disproportionately members of a particular segment of a population, that segment will be under-represented in the survey.  In that case, the survey responses will be a \index{biased sample}\index{sample!biased} **biased sample**, a sample that does not match, on average, the characteristics of the population. Of the 5,000 randomly selected households who received the Happiness Survey, `r nrow(somerstat_2023)` responded, a response rate of `r 100 - round(1 - nrow(somerstat_2023)/5000, 2) * 100`% (non-response rate `r round(1 - nrow(somerstat_2023)/5000, 2) * 100`%).  The response rate to the Somerville survey is characteristic of many mailed surveys.  
 
-    The design of a survey usually includes strategies to reduce non-response bias. In 2023 the Somerville analytics team offered paper surveys in English, Spanish, Portuguese, Haitian Creole, and online options for Nepali, Traditional Chinese, and Simplified Chinese to reduce non-response bias. Other reasons for non-response include difficulty for elderly residents with cognitive impairment or time constraints for residents with two or more low-paying jobs.
+    The design of a survey usually includes strategies to reduce non-response bias. In 2023 the Somerville analytics team offered paper surveys in English, Spanish, Portuguese, Haitian Creole, and online options for Nepali, Traditional Chinese, and Simplified Chinese to reduce non-response bias. Language is one barrier to responding; others include cognitive impairment among elderly residents and lack of time among residents working two or more jobs.
  
 
     @fig-sample-nonresponse-health-plan shows how non-response bias might arise in the health plan example when a survey is administered to a random sample of plan members but is available only in English.  Generalizing from an unrepresentative sample may lead to incorrect conclusions about a population. 
@@ -682,7 +682,7 @@ somerstat_sidewalks_wna |>
 
   - **Response bias** \index{response bias} Respondents to a survey sometimes do not respond truthfully to a survey question they deem sensitive or even invasive or because of concern for the confidentiality of survey data.  Respondents to an employee survey may be reluctant to disclose mental health issues if they feel that disclosing them might lead to discrimination or loss of employment.
 
-  - **Sampling bias** \index{sampling bias} Sampling bias occurs when a systematic error in data collection causes an unrepresentative sample. Sampling bias leads to *unintended* disproportionate sampling.   Convenience sampling generally leads to sampling bias as illustrated in @fig-sample-convenience-health-plan. Homeless or marginally housed populations are sometimes missed in health care surveys because of the lack of accurate contact information.
+  - **Sampling bias** \index{sampling bias} Sampling bias occurs when the sampling method systematically over- or under-represents some groups in the population. Unlike oversampling (discussed below), the imbalance is *unintended*.   Convenience sampling generally leads to sampling bias as illustrated in @fig-sample-convenience-health-plan. Homeless or marginally housed populations are sometimes missed in health care surveys because of the lack of accurate contact information.
   
 Methods to adjust for non-response bias and item non-response are discussed in advanced texts about survey design and analysis and are beyond the scope of this  text.  It is important, however, to be aware of these possible sources of bias when reading the results of a survey.
 
