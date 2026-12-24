@@ -1,0 +1,42 @@
+
+*Samples versus populations*
+
+<!--- from JVu pset 4 --->
+
+A [study](https://www.science.org/doi/10.1126/science.1210789) was conducted in 2011 to investigate empathy and pro-social behavior in rats. In one set of experiments, a free rat was placed in an arena with a cagemate trapped in a restrainer. Of the 30 rats tested, 23 of the rats opened the restrainer by pushing in a door. The rats did not exhibit the same level of opening behavior when the restrainer was empty or only contained a toy rat. Examination of vocalizations indicated that the trapped rats emitted alarm calls, suggesting that they were stressed.
+
+The researchers also assessed whether the rats would exhibit the same empathetic behavior when placed an arena that contained two restrainers, one with a cagemate and one with chocolate. While the free rats in these experiments could potentially eat all the chocolate while leaving their cagemate trapped, in 61% of the tests, the free rat would instead choose to release their cagemate and share the chocolate.  
+
+Assume that the tested rats are representative of a broader population of rats. 
+
+  a. What is the target population in this study?  
+  
+  b. In this experiment, what condition is necessary to justify using the data from the experiment to learn about this population.  Do you think it holds in this study?
+  
+  c. What is the population parameter of interest, and what is its point estimate?
+  
+<!--- new --->
+
+The website [Rotten Tomatoes](https://www.rottentomatoes.com/about) aggregates film reviews from a selection of movie critics and summarizes the ratings of individual film goers.  According to the Rotten Tomato website "The Popcornmeter, which captures audience sentiment, is represented by a popcorn bucket and indicates the percentage of fans who have rated a movie or TV show positively. When we can verify users have bought a ticket to a film, the default score shown is composed of *Verified Ratings*." As of November 8, 2026, the film *Godzilla minus Zero* had a Popcornmeter rating of 96%.
+
+  a.  What kind of sample is this?  Is there a clearly defined population?
+  
+  b.  Is it reasonable to claim that 96% all film goers will enjoy this film if they were to view it?
+  
+  c.  When initial audience reviews begin to accumulate on the Rotten Tomatoes web site are reviews posted by viewers likely to be independent of other reviews?
+  
+  d.  Does the site provide useful information despite not meeting all the criteria for random sampling?
+
+
+*Bootstrap sampling*
+
+Suppose the responses to a survey question can be either Yes or No, denoted by Y and N.  A small, hypothetical survey of 3  participants produced the data (N, Y, N).  Answers to parts 
+
+  a.  What is the point estimate for the probability of a Yes response?
+  
+  b.  Draw 10 bootstrap samples from the data and tabulate the observed proportion of Yes responses.
+  
+  c.  Draw a dot plot of the bootstrap distribution
+  
+  d.  What is the mode of the bootstrap distribution?
+  

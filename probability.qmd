@@ -1322,19 +1322,20 @@ $$
 The numerator is the value at the end of the lowest branch, 0.931.  The denominator is sum of the values on the two branches that lead to a negative test, 0.01 + 0.931 = 0.941.  The NPV is 0.931/0.941 = 0.989.  Under the assumptions used here, the chance that the infection is absent when a test is negative is 99%. 
 :::
 
-Even after using a tree diagram to calculate the PPV, the result may still seem counterintuitive. The test has high sensitivity and specificity, so why is the PPV is only about 68%? A mosaic plot helps clarify this by showing how the population is distributed across test result and disease status. In @fig-mosaic, each region represents a group of individuals, with area proportional to the number of people in that group. Most of the plot is taken up by individuals who do not have COVID-19 and correctly test negative, reflecting both the low prevalence of the disease and the accuracy of the test.
+Even after using a tree diagram to calculate the PPV, the result may still seem counter-intuitive. The test has high sensitivity and specificity, so why is the PPV only about 68%? A mosaic plot helps clarify this by showing how the population is distributed across test result and disease status. In @fig-mosaic-ppv, each region represents a group of individuals, with area proportional to the number of people in that group. Most of the plot is taken up by individuals who do not have COVID-19 and correctly test negative, reflecting both the low prevalence of the disease and the accuracy of the test.
 
 Focusing on the vertical segment representing positive test results (i.e., the segment on the right), we see that although a large portion corresponds to individuals who truly have COVID-19, there remains a noticeable portion corresponding to individuals who do not have the disease. This visual contrast highlights what PPV represents: among all individuals who receive a positive test result, the PPV is the fraction who actually have the disease. The mosaic plot makes it clear that when a disease is rare, even a reasonably accurate test can produce many false positives relative to true positives. When false positives make up a substantial fraction of all positive test results, the PPV is low. 
 
 
 ```{r}
-library(marimekko)
-#| label: fig-mosaic
+#| label: fig-mosaic-ppv
 #| out-width: 80%
 #| fig-cap: | 
 #|     Mosaic diagram for the behavior of COVID-19 self-tests (RATs) when prevalence is 0.05. The area of each region is proportional to the number of individuals in that category.
 #| fig-alt: | 
 #|  Mosaic plot showing the relationship between rapid antigen test results and COVID-19 disease status, with the plot split first by test result. The plot consists of two vertical sections labeled “Test Neg.” and “Test Pos.” The width of each section is proportional to the total number of individuals with that test result. Within each section, the area is divided by disease status, showing the proportion of individuals with COVID-19 present versus COVID-19 absent. In the “Test Pos.” section, a substantial portion of the area corresponds to individuals with COVID-19, indicating that a positive test is associated with a higher probability of disease compared to the overall population. In the “Test Neg.” section, nearly all of the area corresponds to individuals without COVID-19, reflecting a high negative predictive value. The area of each region is proportional to the number of individuals in that category.
+
+library(marimekko)
 
 
 

@@ -76,18 +76,14 @@ portland_size <- nrow(pdxTrees_parks_sample)
 
 Trees help mitigate the effect of greenhouse gasses on climate change by removing carbon dioxide from the air during a process called carbon sequestration. During photosynthesis, trees (and other plants) combine the carbon dioxide with water to convert it to sugars that support the growth of the tree and oxygen that is released back into the atmosphere.^[The sugars created during photosynthesis are primarily sucrose, glucose and fructose.] The carbon extracted during photosynthesis is stored in the biomass of the tree and is called the carbon storage.  The carbon sequestration rate and the amount of carbon stored are among the many measures of the importance and health of urban trees and forests.
 
-How might carbon sequestration depend of a tree depend on simple features such as its height and vegetation type?
+How might carbon sequestration depend on simple features of a tree such as its height and vegetation type?
 
 Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involved/treeinventory) can be used to explore this. The project has compiled a comprehensive inventory of all trees in Portland, Oregon; the data are important for managing Portland's urban forest, a particularly valuable resource.  According to [Portland’s city government](https://www.portland.gov/council/documents/ordinance/passed/191975), trees provide an estimated $40 million annually in environmental benefits to Portland, including air pollution removal, reducing storm water runoff, and carbon sequestration. 
 
 The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as the rate at which carbon is sequestered and the amount stored. ^[Carbon sequestration and storage cannot be measured directly; it is predicted with equations that use features such as  wood sampled from the tree and the health of its canopy. For simplicity this chapter treats the sequestration and storage as measurable quantities. ]
 
-<!---
-It would be impossible to make sense of the data by trying to read through each of the measurements for each tree. Instead, these data need to be organized in a way that makes it feasible to calculate summaries and identify trends. As defined in [*Data Feminism*](https://data-feminism.mitpress.mit.edu/pub/h1w0nbqp/release/3) [@dignazio2023data], "Data, after all, is information made tractable." The measurements collected in the field must be structured in a way that facilitates operations such as counting, sorting, and visualizing. 
 
---->
-
-@fig-trees-carbon-height-type shows the relationship between carbon sequestration, tree height differs  functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without much additional familiarity with these data, a viewer can already glean some key ideas from the visualization, such as how most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots) and that the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
+@fig-trees-carbon-height-type shows how the relationship between carbon sequestration and tree height differs by functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without much additional familiarity with these data, a viewer can already glean some key ideas from the visualization.  Most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots). Sequestration tends to increase with tree height but the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
 
 ```{r, message = F}
 #| label: fig-trees-carbon-height-type
@@ -132,7 +128,7 @@ ds  <- pdxTrees_parks_sample
 carb_sum  <- round(sum(ds$Carbon_Storage_lb),0)
 ```
 
-When beginning to work with a dataset, it is important to  ascertain the definitions of variables and gain a basic understanding of how the data were collected. 
+An understanding of the definitions of variables in a dataset and how the data were collected is essential when working with data. 
 
 Checking measurement units is a good starting point. A reliable data source should always clearly provide units and information about how variables are defined. Portland Parks & Recreation not only reported measurements units but also provides access to a [manual](https://www.portland.gov/sites/default/files/2020/training-book-2019-web-version.pdf) with the data protocol explaining how measurements were collected. For example, the manual notes that tree height should be recorded in feet and the final recorded measurement is an average of two measurements taken by two different team members.
 
@@ -170,11 +166,11 @@ terms_chp_1 <- c(terms_chp_1, c("data matrix",
 
 ### Types of variables {#sec-data-variable-types}
 
-A variable like `Tree_Height` is considered a \index{numerical variable} **numerical variable** since it takes on numeric values for which it makes sense to perform arithmetic operations. For example, the values of `Tree_Height` can be averaged. 
+A variable like `Tree_Height` is a \index{numerical variable} **numerical variable** since it takes on numeric values for which it makes sense to perform arithmetic operations. For example, the values of `Tree_Height` can be averaged. Numerical variables are also called \index{quantitative variable}**quantitative variables**.
 
 Not all variables that have numeric values have this property. Consider a dataset with information about students with a variable that records mobile phone numbers or a variable containing student identification numbers. While quantities such as a phone number or identification number consist of numeric values, taking the average of these values does not produce a quantity that has meaning in the context of the data. Variables that uniquely identify cases in a dataset can be referred to as \index{identification variables} **identification (ID) variables**.^[Note that identification variables do not have to take on numeric values and could instead be unique labels such as names.] 
 
-Numerical variables can be either continuous numerical variables or discrete numerical variables. Variables like `Tree_Height` or `Carbon_Sequestration_lb` are \index{numerical variable!continuous} **continuous numerical variables** because they can take on any value within a specified range. A variable that, for example, counts the number of trunks on a tree, is a \index{numerical variable!discrete} **discrete numerical variable**, a variable that can take on a limited set of values; in this case, the number of trunks can only be an positive integer value since a tree cannot have, say, 2.5 trunks.
+Numerical variables can be either continuous or discrete. Variables like `Tree_Height` or `Carbon_Sequestration_lb` are \index{numerical variable!continuous} **continuous numerical variables** because they can take on any value within a specified range. A variable that, for example, counts the number of trunks on a tree, is a \index{numerical variable!discrete} **discrete numerical variable**, a variable that can take on a limited set of values; in this case, the number of trunks can only be an positive integer value since a tree cannot have, say, 2.5 trunks.
 
 Variables like `Functional_Type` and `Condition` are \index{categorical variables} **categorical variables** (also called \index{qualitative variables} **qualitative variables**) because they take on values that are names or labels. When the labels of a categorical variable have no natural ordering, it is a \index{nominal categorical variable}  **nominal categorical variable**; otherwise, it is an \index{ordered categorical variable} **ordered categorical variable**. `Condition` is an ordered categorical variable since there is a natural progression in condition from worst to best: `Dead`, `Poor`, `Fair`, `Good`. In contrast, `Functional_Type` simply represents different types of trees. 
 
@@ -192,7 +188,7 @@ terms_chp_1 <- c(terms_chp_1, c("numerical variable",
                  )
 ```
 
-When data are collected, there may be some amount of data cleaning required before the data can be presented as numerical or categorical variables that are easily analyzed. An opinion survey might record open-ended responses to a survey which will initially appear as unstructured text data. Someone interested in analyzing whether the responses represent positive impressions might first need to apply specialized techniques to count the number of words in a response associated with positive emotions to construct a numerical variable. Other sorts of unstructured data include images, such as those from an imaging procedure like magnetic resonance imaging (MRI). Methods for handling unstructured data are not discussed in this text.
+When data are collected, there may be some amount of data cleaning required before the data can be  analyzed. An opinion survey might record open-ended responses to a survey which will initially appear as unstructured text data. Someone interested in analyzing whether the responses represent positive impressions might first need to apply specialized techniques to count the number of words in a response associated with positive emotions to construct a numerical variable. Other sorts of unstructured data include images, such as those from an imaging procedure like magnetic resonance imaging (MRI). Methods for handling unstructured data are not discussed in this text.
 
 @fig-variable-types shows the main types of variables explored in this text. 
 ```{r}
@@ -876,7 +872,7 @@ p_uni <- ggplot(df_modes, aes(x = uni)) +
   geom_histogram(binwidth = 2) +
   labs(x = NULL, y = NULL) +
   scale_x_continuous(breaks = seq(0, 30, 10)) +
-  ylim(0, 23) 
+  ylim(0, 23)
 p_bi <- ggplot(df_modes, aes(x = bi)) +
   geom_histogram(binwidth = 2) +
   labs(x = NULL, y = NULL) +
@@ -913,7 +909,7 @@ ggplot(crabs, aes(x = satell)) +
   geom_histogram(binwidth = 1) +
   stat_bin(binwidth = 1, aes(label = after_stat(count)), geom = "text", vjust = -0.5) +
   labs(x = "Satellites", y = "Count") +
-  scale_x_continuous(breaks = seq(0, 15, 1)) 
+  scale_x_continuous(breaks = seq(0, 15, 1))
 ```
 
 ### The empirical rule for symmetric distributions {#sec-empirical-rule-intro}
@@ -930,18 +926,17 @@ terms_chp_1 <- c(terms_chp_1, c("empirical rule")
 
 
 ```{r crab-width-summ-stat,  include = FALSE}
-dc  <- crabs
+dc <- crabs
 summary(dc$width)
-m_c  <- round(mean(dc$width), 1)
-med_c  <- round(median(dc$width), 1)
-sd_c  <- round(sd(dc$width), 1) 
-int_1_lb  <- round(m_c - sd_c, 1)
-int_1_ub  <- round(m_c + sd_c, 1)
-int_2_lb  <- round(m_c - 2*sd_c, 1)
-int_2_ub  <- round(m_c + 2*sd_c, 1)
-int_3_lb  <- round(m_c - 3*sd_c, 1)
-int_3_ub  <- round(m_c + 3*sd_c, 2)
-
+m_c <- round(mean(dc$width), 1)
+med_c <- round(median(dc$width), 1)
+sd_c <- round(sd(dc$width), 1)
+int_1_lb <- round(m_c - sd_c, 1)
+int_1_ub <- round(m_c + sd_c, 1)
+int_2_lb <- round(m_c - 2 * sd_c, 1)
+int_2_ub <- round(m_c + 2 * sd_c, 1)
+int_3_lb <- round(m_c - 3 * sd_c, 1)
+int_3_ub <- round(m_c + 3 * sd_c, 2)
 ```
 
 @fig-crabs-width-histogram is a histogram of distribution of female crab widths. The distribution is approximately symmetric, with a slight right skewing; the mean `r m_c`cm is only slightly larger than the median `r med_c`cm.  The standard deviation is `r sd_c`cm.
@@ -962,7 +957,7 @@ ggplot(crabs, aes(x = width)) +
   geom_histogram(breaks = seq(20, 34, 1)) +
   labs(x = "Female crab width (cm)", y = "Count") +
   scale_x_continuous(
-    breaks = seq(20, 34,2)
+    breaks = seq(20, 34, 2)
   )
 
 ```
@@ -994,7 +989,6 @@ terms_chp_1 <- c(terms_chp_1, c("explanatory variable",
 \index{data!World Values Survey|(}
 
 ```{r missing-count-wvs}
-
 load("./data/wvs_edu_health.Rdata")
 load("./data/wvs_edu_health_cc.Rdata")
 
@@ -1021,16 +1015,17 @@ This section explores responses to education and health assessment questions fro
 #| label: tbl-wvs-9-countries
 #| tbl-cap:  "The number of cases in each of the 9 countries from the WVS data"
 #| tbl-pos: H
-wvs_edu_health_cc |> 
-  count(Country) |> 
-  rename(Count = n)  |> 
+wvs_edu_health_cc |>
+  count(Country) |>
+  rename(Count = n) |>
   adorn_totals(where = "row") |>
-  kbl(linesep = "", booktabs = TRUE) |> 
+  kbl(linesep = "", booktabs = TRUE) |>
   kable_styling(
     bootstrap_options = c("striped", "condensed"),
     latex_options = c("striped"),
     full_width = FALSE,
-    position = "center")
+    position = "center"
+  )
 ```
 
 For simplicity, this brief analysis skips two important steps typically performed when preparing a survey for analysis. Because some people sampled do not respond to a survey, the respondents are usually not a completely representative sample from a country's population. The WVS data includes weights for each respondent that can be used to create a further sub-sample that matches the population demographics of each country. That has not been done with these data. In addition, respondents who participate in a survey always have the option not to provide a response. Instead of exploring the reasons for non-response to questions, this analysis is restricted to participants who chose to respond. A small number (`r n_dropped`) of the  `r n_original`  respondents in the original sample chose not to respond to at least one of the questions used here.
@@ -1039,10 +1034,9 @@ For simplicity, this brief analysis skips two important steps typically performe
 df <- wvs_edu_health_cc
 
 t <- table(df$Education_level, df$Health_status)
-t_tot <-  addmargins(table(df$Education_level, df$Health_status))
+t_tot <- addmargins(table(df$Education_level, df$Health_status))
 t_rprop <- round(proportions(t, 1), 3)
 t_cprop <- round(proportions(t, 2), 3)
-
 ```
 
 @tbl-wvs-edu-health is a **contingency table** \index{contingency table} showing the number of responses to the questions about highest education level attained and perceived health status. A contingency table summarizes data for two categorical variables.[^intro-to-data-7] The rows of @tbl-wvs-edu-health correspond to education levels and the columns to health status. The cells of the table contain the counts for each row and column combination. For instance,  `r t_tot["Middle", "Fair"]`  respondents reported a `Middle` level of education (at most a secondary school or specific job training) and `Fair` health status.
@@ -1068,23 +1062,28 @@ terms_chp_1 <- c(terms_chp_1, c("contingency table",
 #| tbl-cap:  "Health rating by educational level"
 #| tbl-pos: H
 
-wvs_edu_health_cc |> 
-  count(Health_status, Education_level) |> 
-  group_by(Education_level) |> 
-  pivot_wider(names_from = Health_status, 
-              values_from = n) |> 
-  adorn_totals(where = c("row", "col"), name = "Sum") |> 
-  kbl(linesep = "",
-      booktabs = TRUE) |> 
+wvs_edu_health_cc |>
+  count(Health_status, Education_level) |>
+  group_by(Education_level) |>
+  pivot_wider(
+    names_from = Health_status,
+    values_from = n
+  ) |>
+  adorn_totals(where = c("row", "col"), name = "Sum") |>
+  kbl(
+    linesep = "",
+    booktabs = TRUE
+  ) |>
   kable_styling(
     bootstrap_options = c("striped", "condensed"),
     latex_options = c("striped"),
-    full_width = FALSE) |>
+    full_width = FALSE
+  ) |>
   add_header_above(c(" " = 1, "Health_status" = 5, " " = 1)) |>
   column_spec(1, width = "8em") |>
-  column_spec(2:7, width = "4em") |> 
-  column_spec(7, bold = TRUE) |> 
-  row_spec(4, bold = TRUE) 
+  column_spec(2:7, width = "4em") |>
+  column_spec(7, bold = TRUE) |>
+  row_spec(4, bold = TRUE)
 ```
 
 What else does the table tell us about the  `r t_tot["Sum", "Sum"]`  participants responding to the survey? A large majority of the participants (`r t_tot["Sum", "Good"]`  +  `r t_tot["Sum", "Very Good"]`  =  `r t_tot["Sum", "Good"] + t_tot["Sum", "Very Good"]`) responded that their health was `Good` to `Very Good`. A small number of respondents (`r t_tot["Sum", "Very Poor"]`) reported `Very Poor` health status. This is a generally healthy population.
@@ -1172,21 +1171,27 @@ terms_chp_1 <- c(terms_chp_1, c("frequency bar plot",
 
 ggplot(wvs_edu_health_cc, aes(x = Education_level, fill = Health_status)) +
   geom_bar(show.legend = FALSE) +
-  labs(x = "Educational level",
-       y = "Count",
-       fill = "Health_status") 
+  labs(
+    x = "Educational level",
+    y = "Count",
+    fill = "Health_status"
+  )
 
 ggplot(wvs_edu_health_cc, aes(x = Education_level, fill = Health_status)) +
   geom_bar(position = "fill", show.legend = FALSE) +
-  labs(x = "Educational level",
-       y = "Proportion",
-       fill = "Health_status") 
+  labs(
+    x = "Educational level",
+    y = "Proportion",
+    fill = "Health_status"
+  )
 
 ggplot(wvs_edu_health_cc, aes(x = Education_level, fill = Health_status)) +
   geom_bar(position = "dodge") +
-  labs(x = "Educational level",
-       y = "Count",
-       fill = "Health_status") +
+  labs(
+    x = "Educational level",
+    y = "Count",
+    fill = "Health_status"
+  ) +
   theme(legend.position = "bottom")
 
 ```
@@ -1211,7 +1216,6 @@ ggplot(wvs_edu_health_cc) +
   ) +
   labs(x = "Education level", y = "Health Status") +
   guides(fill = "none")
-
 ```
 
 
@@ -1262,14 +1266,13 @@ Among the participants reporting `Fair` health status, what proportion have a se
 \index{data!pdxTrees|(}
 
 ```{r portland-trees-numbers-for-text}
-
 df <- pdxTrees_parks_sample
 x <- df$Condition
 l <- length(x)
 a <- (x == "Dead")
 
-mean_carbon_dt <- round(mean(df$Carbon_Storage_lb[a]),1)
-med_carbon_dt <- round(median(df$Carbon_Storage_lb[a]),1)
+mean_carbon_dt <- round(mean(df$Carbon_Storage_lb[a]), 1)
+med_carbon_dt <- round(median(df$Carbon_Storage_lb[a]), 1)
 ```
 
 How does the amount of stored carbon (`Carbon_Storage_lb`) and the rate at which carbon is sequestered (`Carbon_Sequestration_lb`) vary by tree condition?  In statistical terms, what is the relationship between the explanatory variable tree condition and the response variable carbon storage?
@@ -1290,17 +1293,16 @@ How does the amount of stored carbon (`Carbon_Storage_lb`) and the rate at which
 #| label: tbl-trees-condition-frequency
 #| tbl-cap:  "Distribution of tree condition for the 500 trees in the  Portland trees dataset."
 #| tbl-pos: H
-pdxTrees_parks_sample |> 
+pdxTrees_parks_sample |>
   count(Condition) |>
-  rename(Count = n)  |> 
+  rename(Count = n) |>
   adorn_totals(where = "row") |>
-  kbl(linesep = "", booktabs = TRUE) |> 
+  kbl(linesep = "", booktabs = TRUE) |>
   kable_styling(
     bootstrap_options = c("striped", "condensed"),
     latex_options = c("striped"),
     full_width = FALSE
   )
-  
 
 ```
 

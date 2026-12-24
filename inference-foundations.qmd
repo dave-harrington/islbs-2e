@@ -972,7 +972,7 @@ stat_boot_diabetes_500 <- boot_diabetes_500 |>
 
 The mean and standard deviation for the bootstrap distribution in @fig-hist-boot-diabetes-500 are, respectively, `r stat_boot_diabetes_500$mean` and `r stat_boot_diabetes_500$se`, so the standard error based confidence interval is `r stat_boot_diabetes_500$mean`  $\pm$ (2) (`r stat_boot_diabetes_500$se`), or (`r stat_boot_diabetes_500$mean - 2 * stat_boot_diabetes_500$se`,  `r stat_boot_diabetes_500$mean + 2 * stat_boot_diabetes_500$se`), very close to the percentile based interval (`r boot_diabetes_500_95ci$lower_ci`, `r boot_diabetes_500_95ci$upper_ci`) calculated from software and shown earlier.
 
-### Theory-based standard errors
+### Theory-based standard errors {#sec-theory-based-sampling-dist}
 
 In the example of diabetes prevalence, an observation of the diabetes status (Yes or No) of each participant is a binomial random variable.  In one bootstrap replicate, the estimate of prevalence is a sample proportion.  It is possible to show that the standard error of a sample proportion $\hat{p}$ is given by the formula
 

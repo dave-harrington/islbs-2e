@@ -32,3 +32,13 @@ index.pdf
 index.md
 index.synctex(busy)
 islbs.Rproj
+.positai
+
+# OS, editor, and render artifacts
+.DS_Store
+.vscode/
+exercises/*.html
+exercises/*_files/
+
+# Large raw data (exceeds GitHub 100 MB limit)
+data/WVS_Cross-National_Wave_7_Rdata_v6_0.rdata
