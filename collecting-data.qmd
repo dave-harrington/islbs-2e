@@ -6,13 +6,6 @@
 source("_common.R")
 ```
 
-:::{.underconstruction data-latex=""}
-
-Incomplete draft, additions and proofing to come
-
-:::
-
-
 
 ::: {.chapterintro data-latex=""}
 The important work in conducting studies in public health and medicine begins by answering the following questions:
@@ -25,7 +18,7 @@ The important work in conducting studies in public health and medicine begins by
 
 * Are there important questions the study will not be able to answer?  If so, perhaps the design should be reconsidered.
 
-This chapter discusses three study designs:  randomized experiments, observational studies, and sampling from a population.  Each has important advantages and constraints, but done well, studies of each type can lead to progress in treating disease or in understanding the health of a population.
+This chapter discusses three study designs:  randomized experiments, observational studies, and sample surveys from a population.  Each has important advantages and constraints, but done well, studies of each type can lead to progress in treating disease or in understanding the health of a population.
 :::
 
 
@@ -75,7 +68,7 @@ The primary analysis in the published study was based on data from 530 of the 54
 #| label:  tbl-leap-study-results
 #| tbl-cap:  "Results from the LEAP study"
 #| tbl-pos: H
-options(knitr.kable.NA = '')
+options(knitr.kable.NA = "")
 
 LEAP_analyzed <- LEAP |>
   dplyr::filter(stratum == "SPT-Negative") |>
@@ -112,11 +105,13 @@ Importantly, the study required informed consent from parents to allow their chi
 
 ```{r}
 #| include: false
-terms_chp_2 <- c("clinical trial",
-                 "experiment",
-                 "evidence-based medicine",
-                 "human subjects",
-                 "participants")
+terms_chp_2 <- c(
+  "clinical trial",
+  "experiment",
+  "evidence-based medicine",
+  "human subjects",
+  "participants"
+)
 ```
 \index{data!LEAP|)}
 
@@ -155,18 +150,20 @@ There are important additional features in the design of experiments with human 
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, "blinding",
-                 "blocking",
-                 "stratifying",
-                 "double blind",
-                 "placebo",
-                 "blind study",
-                 "informed consent",
-                 "randomization",
-                 "replication",
-                 "control",
-                 "bias",
-                 "uncertainty")
+terms_chp_2 <- c(
+  terms_chp_2, "blinding",
+  "blocking",
+  "stratifying",
+  "double blind",
+  "placebo",
+  "blind study",
+  "informed consent",
+  "randomization",
+  "replication",
+  "control",
+  "bias",
+  "uncertainty"
+)
 ```
 
 ::: {.workedexample data-latex=""}
@@ -215,12 +212,12 @@ ggplot(df, aes(x, y, fill = fill)) +
 :::
 
 ::: {.guidedpractice data-latex=""}
-@fig-gardeners-latin-sq shows one way the fertilizer and control treatments could be randomly assigned to the garden plots, with white and gray denoting the fertilized and unfertilized plots in a checkerboard pattern.  This particular arrangement is called a Latin square - the randomized assignment is balanced in both the rows and columns. Describe how randomization might be used to produce this arrangement.[^collecting-data-1]
+@fig-gardeners-latin-sq shows one way the fertilizer and control treatments could be randomly assigned to the garden plots, with white and gray denoting the fertilized and unfertilized plots in a checkerboard pattern.  This particular arrangement is a balanced checkerboard design.  Describe how randomization might be used to produce this arrangement.[^collecting-data-1]
 
 ```{r}
 #| label: fig-gardeners-latin-sq
 #| out-width: 40%
-#| fig-cap: Latin square design for the gardener's experiment.
+#| fig-cap: Balanced checkerboard design for the gardener's experiment.
 #| fig-asp: 1.0
 #| fig-pos: H
 
@@ -238,7 +235,7 @@ ggplot(df, aes(x, y, fill = fill)) +
 ```
 :::
 
-[^collecting-data-1]: Once a decision is made to use a Latin square, the alternating pattern of fertilizer and control is determined by random assignment of treatment versus control to the plot in the upper left corner. A simple coin toss can be used to make that assignment.
+[^collecting-data-1]: Once a decision is made to use a balanced checkerboard design, the alternating pattern of fertilizer and control is determined by random assignment of treatment versus control to the plot in the upper left corner. A simple coin toss can be used to make that assignment.
 
 
 ::: {.workedexample data-latex=""}
@@ -273,7 +270,7 @@ Rigorous use of the principles of experimental design has revolutionized the pra
 ```{r}
 #| label: fig-polio-vaccine-owid
 #| out-width: 60%
-#| fig-cap: | 
+#| fig-cap: |
 #|     Annual number of people paralyzed from polio in the years following the introduction of the polio vaccine.
 #| fig-asp: 1.0
 #| fig-pos: H
@@ -281,7 +278,7 @@ knitr::include_graphics("images/Polio-cases-over-time-by-world-region.jpg")
 ```
 
 
-More recently, a study of 42,548 participants established the efficacy of the BNT162b2 mRNA Covid-19 vaccine [@polack2020safety].   Small studies can be effective as well. A 1994 study [@connor1994hiv] of 477 women showed that the anti-retroviral therapy azidothymidine (AZT) reduced the rate of mother-to-child transmission when HIV-infected women gave birth.
+More recently, a study of 43,548 participants established the efficacy of the BNT162b2 mRNA Covid-19 vaccine [@polack2020safety].   Small studies can be effective as well. A 1994 study [@connor1994hiv] of 477 women showed that the anti-retroviral therapy azidothymidine (AZT) reduced the rate of mother-to-child transmission when HIV-infected women gave birth.
 
 Not all controlled experiments are randomized. In the initial stages of studying a pharmaceutical intervention, a small number of participants are given it to explore safety. Designs for these studies are not discussed here.
  
@@ -292,7 +289,8 @@ Not all controlled experiments are randomized. In the initial stages of studying
 
 LEAP was not conducted in a vacuum; it would not have been ethical to randomize infants susceptible to peanut allergies to a diet of peanut consumption without prior data suggesting the strategy might be effective.  LEAP was preceded by several studies, including one in which investigators compared diets and the presence of peanut allergies among children in the United Kingdom (UK) and Israel [@du2008early]. The study found that 1.85% of UK children had peanut allergies compared to 0.17% in Israel. However, Israeli infants consumed 7.1g of peanut protein per month, compared to 0g in the UK. The study showed a strong negative association between peanut consumption and the presence of a peanut allergy.
 
-The 2008 Du Toit study was an \index{observational study} **observational study**, a study in which potential explanatory and response variables are simply recorded and not assigned using randomization or other mechanisms.  Without the benefit of randomization, observational studies are not guaranteed to be free of confounders, so causal effects cannot be claimed for observed associations.^[Advanced courses in statistics cover methods for making causal conclusions in observational data.]  Nevertheless, well-designed observational studies can be important to justify a subsequent randomized experiment, as in LEAP.  In settings where a randomized study cannot be done, an observational study may be the only option. The Harvard Six Cities Study [@dockery1993pope] collected data on 8,111 adults in six communities between 1975 and 1991 and found that long term exposure to fine particulate matter in the air was associated with an increased risk of death from cardiopulmonary causes.  The study influenced the 1990 amendments to the US Clean Air Act.
+The 2008 Du Toit study was an \index{observational study} **observational study**, a study in which potential explanatory and response variables are simply recorded and not assigned using randomization or other mechanisms.  Without the benefit of randomization, observational studies are not guaranteed to be free of confounders, so causal effects cannot be claimed for observed associations.^[Advanced courses in statistics cover methods for making causal conclusions in observational data.]  Nevertheless, well-designed observational studies can be important to justify a subsequent randomized experiment, as in LEAP.  In settings where a randomized study cannot be done, an observational study may be the only option. The Harvard Six Cities Study [@dockery1993pope] collected data on 8,111 adults in six communities between 1975 and 1991 and found that long term exposure to fine particulate matter in the air was associated with an increased risk of death from cardiopulmonary causes. In 1997, the US Environmental Protection Agency revised the National Ambient Air Quality Standards, adding the first limits on fine particulate matter (PM2.5), influenced in part by Six Cities data.
+
 
 The Six Cities Study was a \index{prospective observational study} **prospective observational study**, since it collected information as it unfolded in a population of interest. \index{retrospective observational study} **Retrospective observational studies** collect data after events have taken place.  Studies that use medical records to examine health behavior and outcomes are examples of retrospective studies.  \index{cross-sectional study} **Cross-sectional studies** collect data on response and explanatory variables at a single point in time. The 2008 Du Toit study was cross-sectional, since it used questionnaires to collect data on diet and peanut allergies in UK and Israeli school children.   
 
@@ -326,9 +324,9 @@ An observational study can be a complex enterprise and details about its design 
 
   - **Selection bias.** \index{selection bias} Selection bias arises when the method of selecting participants leads to systematic differences between those included in the study and those who are not — distorting the relationship between variables.  Studies of sleep disorders often recruit volunteers who are young and able to participate in overnight sessions, leading to \index{self-selection bias} **self-selection bias**.  Self-selection bias is a particular problem in observational studies that recruit volunteers.
   
-  - **Exclusion bias.** \index{exclusion bias} Exclusion bias occurs when certain subgroups are unintentionally left out of a study.  Clinical exams often assess food insecurity in patients.   A hospital using its medical records to study the association between food insecurity and health outcomes will unintentionally exclude low income patients if it does not have an indigent population, as often happens in major general hospitals.  
+  - **Exclusion bias.** \index{exclusion bias} Exclusion bias occurs when certain subgroups are unintentionally left out of a study.  Clinical exams often assess food insecurity in patients.   A hospital using its medical records to study the association between food insecurity and health outcomes will unintentionally exclude low income patients if the hospital does not have an indigent population, as might happen in a suburban hospital.  
   
-  - **Measurement bias.** \index{measurement bias} Measurement bias occurs when the data collected on exposure, outcome, or confounders is inaccurate, inconsistent, or systematically misclassified. Until recently, gender and race/ethnicity have been have 
+  - **Measurement bias.** \index{measurement bias} Measurement bias occurs when the data collected on exposure, outcome, or confounders is inaccurate, inconsistent, or systematically misclassified. Until recently, gender and race/ethnicity have been coded in broad categories (Male/Female, Black/White/other) that misclassified or omitted certain groups.
   
   - **Attrition bias.** \index{attrition bias} In prospective studies participants who drop out may differ from those who remain in the study.  A particular strength of the Harvard Six Cities Study was its low dropout rate. Of the 8,111 participants, only 77 dropped out of the study.
   
@@ -353,7 +351,7 @@ List one potentially important confounder and one source of measurement bias tha
 
 Even when a well-done observational study may provide an accurate estimate of the relationship between exposure and outcome,  the relationship should not be misinterpreted as causal.   This misinterpretation is sometimes obvious, such as the claim that eating ice cream causes drowning -- ice cream consumption and swimming both increase in warm weather, so there are more drownings when people consume more ice cream.  Other instances of incorrectly believing a correlation is a causal effect can be more subtle and require substantial studies to correct.
 
-Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] led to the conjecture that beta carotene and vitamin E or vitamin A prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994alpha; @blumberg1994alpha] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in some populations. 
+Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] led to the conjecture that beta carotene and vitamin E or vitamin A prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994effect; @omenn1996effects] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in some populations. 
 
 It is important to remember the mantra repeated in nearly all statistics texts: "Correlation is not causation".
 
@@ -361,19 +359,20 @@ It is important to remember the mantra repeated in nearly all statistics texts: 
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, c("observational study",
-                                "prospective observational study",
-                                "retrospective observational study",
-                                "cross-sectional study",
-                                "outcome variable",
-                                "exposure variable",
-                                "confounding",
-                                "selection bias",
-                                "exclusion bias",
-                                "measurement bias",
-                                "attrition bias",
-                                "self-selection bias")
-                 )
+terms_chp_2 <- c(terms_chp_2, c(
+  "observational study",
+  "prospective observational study",
+  "retrospective observational study",
+  "cross-sectional study",
+  "outcome variable",
+  "exposure variable",
+  "confounding",
+  "selection bias",
+  "exclusion bias",
+  "measurement bias",
+  "attrition bias",
+  "self-selection bias"
+))
 ```
 ## Sample surveys {#sec-sample-surveys}
 
@@ -403,7 +402,6 @@ somerstat_sidewalks <- somerstat_2023 |>
     "No" = "0",
     "Yes" = "1"
   ))
-  
 ```
 
 ```{r somerstat-2023-disability-sidewalks}
@@ -411,10 +409,10 @@ somerstat_sidewalks <- somerstat_2023 |>
 #| fig-cap: |
 #|   A mosaic plot of the association between presence of a disability and attitude toward sidewalk
 #|   maintenance.
-#| fig-alt: | 
+#| fig-alt: |
 #|   The width of the bars reflects the relative size of the respondents with and without a disability.
 #|      There are many more respondents without than with a disability.
-#|   
+#|
 #| fig-asp: 0.4
 
 ggplot(somerstat_sidewalks) +
@@ -431,9 +429,9 @@ How does the Somerville city government learn about this and other views of its 
 
 ### Sampling from a population {#sec-sampling-from-a-populaton}
 
-A \index{census} **census** collects information on every unit in a \index{population} **population**.  Because the US Constitution mandates that the apportionment of representatives in Congress must be adjusted every 10 years according to population size, the US Decennial Census attempts a complete count of the population in each state.  The R package [`pdxTrees`](https://github.com/mcconvil/pdxTrees) contains data from a census of the population of all trees in Portland as of 2019. 
+A \index{census} **census** collects information on every unit in a \index{population} **population**.  Because the US Constitution mandates that the apportionment of representatives in Congress must be adjusted every 10 years according to population size, the US Decennial Census attempts a complete count of the population in each state.  The R package [`pdxTrees`](https://github.com/mcconvil/pdxTrees) contains data from a census of the population of all trees in Portland as of 2019.  @sec-case-study-examining-carbon-sequestration sampled data from the census of park trees.
 
-In almost all cases, it is either impossible or too expensive to collect information from all members of a  population.  In fact, it is unnecessary to conduct a full census to learn about a population because sampling from a population, when done correctly, provides reliable information about the characteristics of a large population. The US Centers for Disease Control and Prevention (US CDC) conducts several surveys to obtain information about the US population, including the [Behavioral Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS). The BRFSS was established in 1984 to collect data about health-related risk behaviors, and now collects data from more than 400,000 telephone interviews conducted each year. The CDC conducts similar surveys for diabetes, health care access, and immunization. Likewise, the World Health Organization (WHO) conducts the [World Health Survey](http://www.who.int/healthinfo/survey/en/) in partnership  with approximately 70 countries to learn about the health of adult populations  in those countries.  The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) discussed in @sec-relationships-two-categorical explores values, beliefs, and cultural norms in 100 countries.
+In almost all cases, it is either impossible or too expensive to collect information from all members of a  population.  In fact, it is unnecessary to conduct a full census to learn about a population because sampling from a population, when done correctly, provides reliable information about the characteristics of a large population. The US Centers for Disease Control and Prevention (US CDC) conducts several surveys to obtain information about the US population, including the [Behavioral Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS). The BRFSS was established in 1984 to collect data about health-related risk behaviors, and now collects data from more than 400,000 telephone interviews conducted each year. The CDC conducts similar surveys for diabetes, health care access, and immunization. Likewise, the World Health Organization (WHO) conducts the [World Health Survey](http://www.who.int/healthinfo/survey/en/) in partnership  with approximately 70 countries to learn about the health of adult populations  in those countries.  The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) discussed in @sec-relationships-two-categorical explored values, beliefs, and cultural norms in 100 countries.
 
 The general principle of sampling is straightforward: a sample is useful for learning about a population only when it is a \index{representative sample}\index{sample!representative sample} **representative sample**. In other words, the characteristics of the sample should, on average, match the characteristics of the population.   
 
@@ -443,12 +441,13 @@ Just as random treatment allocation is used to prevent bias in experiments, rand
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, c("census",
-                                "parameter",
-                                "statistic",
-                                "population",
-                                "representative sample")
-                 )
+terms_chp_2 <- c(terms_chp_2, c(
+  "census",
+  "parameter",
+  "statistic",
+  "population",
+  "representative sample"
+))
 ```
 
 **Simple random sampling**
@@ -491,25 +490,29 @@ sys_samp <- seq(from = start, by = interval, length.out = 20)
 
 samples_df <- as.data.frame(cbind(srs_samp, sys_samp))
 
-samples_df <- samples_df |> 
-  pivot_longer(cols = c("srs_samp", "sys_samp"),
-               names_to = "method",
-               values_to = "value")
-samples_df |> 
+samples_df <- samples_df |>
+  pivot_longer(
+    cols = c("srs_samp", "sys_samp"),
+    names_to = "method",
+    values_to = "value"
+  )
+samples_df |>
   mutate(method = case_when(
     method == "srs_samp" ~ "Simple Random Sampling",
     method == "sys_samp" ~ "Systematic Sampling"
-  )) |> 
+  )) |>
   ggplot(aes(x = value)) +
   geom_dotplot(col = "cornflowerblue", binwidth = 1) +
   ylim(-0.25, 0.25) +
   facet_wrap(~method, ncol = 1) +
   theme_minimal() +
-  theme(axis.ticks.y = element_blank(),
-        axis.text.y = element_blank(),
-        strip.text.x = element_text(size = 10),
-        panel.grid.major.y = element_blank(),
-        panel.grid.minor.y = element_blank()) +
+  theme(
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank(),
+    strip.text.x = element_text(size = 10),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor.y = element_blank()
+  ) +
   labs(y = "", x = "Observation ID")
 ```
 
@@ -526,22 +529,23 @@ Cluster sampling is used when a population can be partitioned into groups, calle
 #| label: fig-cluster-multistage
 #| out-width: 60%
 #| fig-cap: |
-#|   Examples of cluster and multistage sampling. The top panel illustrates cluster sampling: data are binned into nine clusters, three of which are chosen randomly, and all observations within these clusters are sampled. The bottom panel illustrates multistage sampling, where random sampling is used within each cluster. 
+#|   Examples of cluster and multistage sampling. The top panel illustrates cluster sampling: data are binned into nine clusters, three of which are chosen randomly, and all observations within these clusters are sampled. The bottom panel illustrates multistage sampling, where random sampling is used within each cluster.
 #| fig-pos: H
 knitr::include_graphics("images/cluster-multistage.png")
 ```
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, c("simple random sample",
-                                "sampling frame",
-                                "systematic sample",
-                                "stratified sampling",
-                                "strata",
-                                "cluster sample",
-                                "multistage sample",
-                                "convenience sample")
-                 )
+terms_chp_2 <- c(terms_chp_2, c(
+  "simple random sample",
+  "sampling frame",
+  "systematic sample",
+  "stratified sampling",
+  "strata",
+  "cluster sample",
+  "multistage sample",
+  "convenience sample"
+))
 ```
 
 
@@ -579,13 +583,13 @@ Applying stratified, cluster, or multistage sampling can often be more economica
 
 **Convenience sampling**
 
-Many studies do not use random sampling.  Suppose that the quality improvement team at an integrated health care system, such as Atrius Health, is interested in learning about how members of the health plan perceive the quality of the services offered under the plan. A common pitfall in conducting a survey is to use a \index{convenience sample}\index{sample!convenience sample} **convenience sample**, in which individuals who are easily accessible are more likely to be included in the sample than other individuals. If a sample were collected by approaching plan members visiting an outpatient clinic during a particular week, the sample would fail to enroll generally healthy members who typically do not use outpatient services or schedule routine physical examinations; this method would produce an unrepresentative sample, as illustrated in @fig-sample-convenience-health-plan. 
+Many studies do not use random sampling.  Suppose that the quality improvement team at an integrated health care system is interested in learning about how members of the health plan perceive the quality of the services offered under the plan. A common pitfall in conducting a survey is to use a \index{convenience sample}\index{sample!convenience sample} **convenience sample**, in which individuals who are easily accessible are more likely to be included in the sample than other individuals. If a sample were collected by approaching plan members visiting an outpatient clinic during a particular week, the sample would fail to enroll generally healthy members who typically do not use outpatient services or schedule routine physical examinations; this method would produce an unrepresentative sample, as illustrated in @fig-sample-convenience-health-plan. 
 
 ```{r sample-convenience-shema}
 #| label: fig-sample-convenience-health-plan
 #| out-width: 60%
 #| fig-cap: |
-#|   Instead of sampling from all members equally, approaching members visiting a clinic during 
+#|   Instead of sampling from all members equally, approaching members visiting a clinic during
 #|   a particular week disproportionately selects members who frequently use outpatient services.
 #| fig-pos: H
 knitr::include_graphics("images/sample-convenience-health-plan.png")
@@ -607,8 +611,8 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 #| label: fig-sample-nonresponse-health-plan
 #| out-width: 60%
 #| fig-cap: |
-#|   Surveys may only reach a certain group within the population, which leads to non-response bias. 
-#|   For example, a survey written in English may only result in responses from health plan 
+#|   Surveys may only reach a certain group within the population, which leads to non-response bias.
+#|   For example, a survey written in English may only result in responses from health plan
 #|   members fluent in English.
 #| fig-pos: H
 knitr::include_graphics("images/sample-nonresponse-health-plan.png")
@@ -620,22 +624,24 @@ It is increasingly common for health care facilities to follow-up a patient visi
 [^collecting-data-4]: It is unlikely that the patients who respond constitute a representative sample from the larger population of patients. This is not a random sample, because individuals are selecting themselves into a group, and it is unclear that each person has an equal chance of answering the survey. If our experience is any guide, dissatisfied people are more likely to respond to these informal surveys than satisfied patients.
 
 ```{r somerstat-2023-disability-sidewalks-tbl}
-somerstat_sidewalks_wna <-  somerstat_2023 |> 
-  #filter(Sidewalks.Accessibility.Satisfaction.5pt.label != "Not Sure") |> 
-  mutate(Sidewalks.Accessibility = fct_relevel(Sidewalks.Accessibility.Satisfaction.5pt.label,
-                                                                "Very Unsatisfied",
-                                                                "Unsatisfied",
-                                                                "Neutral",
-                                                                "Satisfied",
-                                                                "Very Satisfied",
-                                                                "Not Sure"))|>
+somerstat_sidewalks_wna <- somerstat_2023 |>
+  mutate(Sidewalks.Accessibility = fct_relevel(
+    Sidewalks.Accessibility.Satisfaction.5pt.label,
+    "Very Unsatisfied",
+    "Unsatisfied",
+    "Neutral",
+    "Satisfied",
+    "Very Satisfied",
+    "Not Sure"
+  )) |>
   mutate(Sidewalks.Accessibility = factor(Sidewalks.Accessibility,
-                                         ordered = TRUE))  |> 
-  mutate(Disability = as.factor(Disability.YN)) |> 
+    ordered = TRUE
+  )) |>
+  mutate(Disability = as.factor(Disability.YN)) |>
   mutate(Disability = fct_recode(Disability,
-                                     "No" = "0",
-                                     "Yes" = "1")
-  )
+    "No" = "0",
+    "Yes" = "1"
+  ))
 ```
 
 
@@ -649,23 +655,28 @@ somerstat_sidewalks_wna <-  somerstat_2023 |>
 #| tbl-pos: H
 
 options(knitr.kable.NA = "NA")
-somerstat_sidewalks_wna |> 
-  count(Sidewalks.Accessibility, Disability) |> 
-  group_by(Disability) |> 
-  pivot_wider(names_from = Sidewalks.Accessibility, 
-              values_from = n) |> 
-  adorn_totals(where = c("row", "col"), name = "Sum") |> 
-  kbl(linesep = "",
-      booktabs = TRUE) |> 
+somerstat_sidewalks_wna |>
+  count(Sidewalks.Accessibility, Disability) |>
+  group_by(Disability) |>
+  pivot_wider(
+    names_from = Sidewalks.Accessibility,
+    values_from = n
+  ) |>
+  adorn_totals(where = c("row", "col"), name = "Sum") |>
+  kbl(
+    linesep = "",
+    booktabs = TRUE
+  ) |>
   kable_styling(
     bootstrap_options = c("striped", "condensed"),
     latex_options = c("striped"),
-    full_width = FALSE) |>
+    full_width = FALSE
+  ) |>
   add_header_above(c(" " = 1, "Sidewalks.Accessibility" = 7, " " = 1)) |>
   column_spec(1, width = "8em") |>
-  column_spec(2:8, width = "4em") |> 
-  column_spec(9, bold = TRUE) |> 
-  row_spec(4, bold = TRUE) 
+  column_spec(2:8, width = "4em") |>
+  column_spec(9, bold = TRUE) |>
+  row_spec(4, bold = TRUE)
 ```
 
 
@@ -677,24 +688,25 @@ Methods to adjust for non-response bias and item non-response are discussed in a
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, c("non-response bias",
-                                "non-response rate",
-                                "biased sample",
-                                "item non-response bias",
-                                "response bias",
-                                "sampling bias")
-                 )
+terms_chp_2 <- c(terms_chp_2, c(
+  "non-response bias",
+  "non-response rate",
+  "biased sample",
+  "item non-response bias",
+  "response bias",
+  "sampling bias"
+))
 ```
 
 ### Examples of complex survey designs {#sec-complex-survey-designs}
 
 **Mortality in Puerto Rico after hurricane Maria**  On September 20, 2017, the powerful Hurricane Maria made landfall in southeastern Puerto Rico as a Category 4 hurricane, with winds recorded as high as 155 mph.  As it moved northwest across the island,  Maria destroyed much of the island's infrastructure in its path and was responsible for substantial loss of life. The Government of Puerto Rico initially reported that only 64 individuals had died as a result of the storm.  That was widely believed to be a substantial underestimate, prompting several groups to conduct independent studies of the excess mortality due to the storm.  
 
-A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate [@kishore2018mortality], reporting that a more realistic estimate of excess deaths was approximately 4,600. Due to the damage sustained by the information infrastructure used to report deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey, administered to 3,299 randomly selected households during January and February 2018. In addition to collecting demographic and facility-related data, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
+A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate [@kishore2018mortality], reporting that a more realistic estimate of excess deaths was approximately 4,600. Due to the damage sustained by the information infrastructure used to report deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey in randomly selected households during January and February 2018. In addition to collecting demographic and facility-related data, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
 
-The sampling frame for the survey consisted of all households in Puerto Rico. Administratively, the island’s 78 towns and cities are divided into a total of 902 barrios, the rough equivalent of wards or boroughs in U.S. cities. These barrios vary widely in population density, ranging from highly urban areas like San Juan to remote, rural communities in the inland mountains. Anticipating that the impact of Hurricane Maria would differ between urban and remote areas, the team partitioned the island into 8 strata based on remoteness.
+The sampling frame for the survey consisted of all households in Puerto Rico, and the study used a multistage stratified design.  The 902 barrios on the island were partitioned into 8 strata based on remoteness (distance to the nearest city).  The team randomly selected 13 barrios from each stratum, then visited 35 randomly selected households in each barrio.  This design targeted 8 × 13 × 35 = 3,640 households.  Surveys were completed in 3,299 households.^[The published paper describes the team's procedure when a household was not occupied or members of a household declined to participate.]
 
-The map in the upper panel of @fig-pr-sampling uses color coding to show the 902 barrios and the 8 strata.  Thirteen barrios were randomly selected from each stratum.  The map in the lower panel of @fig-pr-sampling shows a simulated selection of the barrios. Because there were few residents in some of the remote barrios, the actual selection of barrios is not shown to preserve confidentiality of those residents.  Thirty-five households were then randomly selected from each barrio, and members of the team visited those households to administer the survey.^[The published paper describes what the survey team did when a household was not occupied or members of a household declined to participate.]
+The map in the upper panel of @fig-pr-sampling uses color coding to show the 902 barrios and the 8 strata.  The map in the lower panel of @fig-pr-sampling shows a simulated selection of the barrios. Because there were few residents in some of the remote barrios, the actual selection of barrios is not shown to preserve confidentiality of those residents.
 
 ```{r Puerto-Rico-sampling}
 #| label: fig-pr-sampling
@@ -715,7 +727,7 @@ knitr::include_graphics("images/Puerto-Rico-sampling.png")
 #| fig-cap: |
 #|   Bar charts comparing the distribution of age of respondents (upper panel) and number of persons in sample households (lower panel) with the American Community Survey (ACS) conducted by the US Census Bureau.
 #| fig-alt: |
-#|   
+#|
 #| fig-pos: H
 knitr::include_graphics("images/Puerto-Rico-rep-sample.jpg")
 ```
@@ -726,13 +738,13 @@ From the survey data, the mortality rate in the sampled population between Septe
 
 Data are collected using a complex multistage sampling design:
 
-  - Stage 1: The United States is stratified by geography and distribution of minority populations. Counties are randomly selected within each stratum.
+  - Stage 1: The United States is stratified by geography and distribution of minority populations. Counties or groups of neighboring counties are randomly selected within each stratum.
   
-  - Stage 2: From sampled counties, city blocks are randomly selected.
+  - Stage 2: From sampled counties, area segments (clusters of city blocks) are randomly selected.
   
-  - Stage 3: From sampled city blocks, households are randomly selected.
+  - Stage 3: From sampled segments, households are randomly selected.
   
-  - Stage 4: From sampled households, people are randomly selected. For the sampled households, a mobile health vehicle goes to the house and medical professionals take the necessary measurements.
+  - Stage 4: From sampled households, people are randomly selected. Selected participants are interviewed in their homes and then examined by medical staff in a Mobile Examination Center, a set of specially equipped trailers that travels to each sampled location so that measurements are made under standardized conditions.
   
 The NHANES design includes \index{oversampling} **oversampling**, also called \index{disproportionate sampling} **disproportionate sampling**. Oversampling selects potential participants from specified groups with a higher probability than others, intentionally sampling a larger proportion of individuals from some groups to increase the reliability of estimates for small groups. NHANES oversamples from several groups, including people at or below 130% of the poverty level, certain age groups, and certain race/ethnicity groups. Case weights based on sampling probabilities are used to estimate parameters in the whole population. 
 
@@ -755,32 +767,41 @@ data("NHANESraw")
 
 library(patchwork)
 
-p1 <- NHANESraw %>% 
-  drop_na(Race3) %>% 
-  ggplot(aes(x = fct_infreq(Race3),
-         fill = Race3)) +
+p1 <- NHANESraw |>
+  drop_na(Race3) |>
+  ggplot(aes(
+    x = fct_infreq(Race3),
+    fill = Race3
+  )) +
   geom_bar() +
   guides(fill = "none") +
-  labs(y = "Count", x = "Race of Respondents",
-       title = "Original NHANES Data")
+  labs(
+    y = "Count", x = "Race of Respondents",
+    title = "Original NHANES Data"
+  )
 
-p2 <- NHANES %>% 
-  drop_na(Race3) %>% 
-  ggplot(aes(x = fct_infreq(Race3),
-         fill = Race3)) +
+p2 <- NHANES |>
+  drop_na(Race3) |>
+  ggplot(aes(
+    x = fct_infreq(Race3),
+    fill = Race3
+  )) +
   geom_bar() +
   guides(fill = "none") +
-  labs(y = "Count", x = "Race of Respondents",
-       title = "NHANES Data Resampled to Mimic SRS")
+  labs(
+    y = "Count", x = "Race of Respondents",
+    title = "NHANES Data Resampled to Mimic SRS"
+  )
 
 p1 / p2
 ```
 
 ```{r }
 #| include: false
-terms_chp_2 <- c(terms_chp_2, c("oversampling",
-                                "disproportionate sampling")
-                 )
+terms_chp_2 <- c(terms_chp_2, c(
+  "oversampling",
+  "disproportionate sampling"
+))
 ```
 
 ## Chapter review {#sec-chp2-review}
