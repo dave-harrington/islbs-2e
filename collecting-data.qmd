@@ -137,7 +137,7 @@ In a single study, \index{replication} **replication** is accomplished by collec
 
 @fig-leap-design illustrates the design of LEAP. 
 
-![Design of the LEAP study](./images/leapBlocking.png){#fig-leap-design width=60%}
+![Design of the LEAP study](./images/leapBlocking.png){#fig-leap-design width=60% fig-alt="Flowchart of the LEAP study design. 640 infants received a skin-prick test for peanut sensitivity: 542 had no wheal (negative) and 98 had a wheal (positive). Within each skin-test group, infants were randomized to peanut consumption or peanut avoidance. The consumption group had 272 skin-test-negative and 47 skin-test-positive infants; the avoidance group had 270 negative and 51 positive infants."}
 
 Experiments with human participants have two additional features.
 
@@ -184,6 +184,8 @@ Design an experiment to evaluate the fertilizers. State a specific question to i
 #| label: fig-gardeners-plot
 #| out-width: 40%
 #| fig-cap:  Layout of the gardener's plot.
+#| fig-alt: |
+#|   An empty 4 by 4 grid of 16 equal square plots, all white.
 #| fig-asp: 1.0
 #| fig-pos: H
 
@@ -220,6 +222,8 @@ ggplot(df, aes(x, y, fill = fill)) +
 #| label: fig-gardeners-latin-sq
 #| out-width: 40%
 #| fig-cap: Balanced checkerboard design for the gardener's experiment.
+#| fig-alt: |
+#|   A 4 by 4 grid of 16 square plots shaded in an alternating checkerboard pattern of gray and white, starting with gray in the upper left corner. Each row and each column contains 2 gray and 2 white plots.
 #| fig-asp: 1.0
 #| fig-pos: H
 
@@ -274,6 +278,8 @@ Rigorous use of the principles of experimental design has revolutionized the pra
 #| out-width: 60%
 #| fig-cap: |
 #|     Annual number of people paralyzed from polio in the years following the introduction of the polio vaccine.
+#| fig-alt: |
+#|   Stacked area chart from Our World in Data of the annual number of people paralyzed by polio from 1980 to 2020, by WHO region. Cases peaked at about 460,000 in 1981, fell steeply through the late 1980s and early 1990s, were near zero by the late 1990s, and have stayed near zero since, a reduction of more than 99 percent. Most cases in the 1980s were in South-East Asia. Three world maps below the chart show polio endemic in 147 countries in 1980, in 22 countries in 2000, and only in Pakistan and Afghanistan in 2020.
 #| fig-asp: 1.0
 #| fig-pos: H
 knitr::include_graphics("images/Polio-cases-over-time-by-world-region.jpg")
@@ -416,9 +422,7 @@ somerstat_sidewalks <- somerstat_2023 |>
 #|   A mosaic plot of the association between presence of a disability and attitude toward sidewalk
 #|   maintenance.
 #| fig-alt: |
-#|   The width of the bars reflects the relative size of the respondents with and without a disability.
-#|      There are many more respondents without than with a disability.
-#|
+#|   Mosaic plot of satisfaction with sidewalk maintenance by disability status. Bar widths show group sizes: the bar for respondents without a disability is about ten times as wide as the bar for respondents with a disability (91 percent versus 9 percent of respondents). Without a disability, 7 percent were very unsatisfied, 13 percent unsatisfied, 23 percent neutral, 35 percent satisfied, and 22 percent very satisfied. With a disability, 11 percent were very unsatisfied, 22 percent unsatisfied, 22 percent neutral, 22 percent satisfied, and 21 percent very satisfied.
 #| fig-asp: 0.4
 
 ggplot(somerstat_sidewalks) +
@@ -471,6 +475,8 @@ Suppose a health care organization wants to measure patient satisfaction with pr
 #| out-width: 60%
 #| fig-cap: |
 #|   Five members are randomly selected from the population to be interviewed.
+#| fig-alt: |
+#|   Diagram of a simple random sample. A large circle labeled All members contains many dots. Arrows lead from five dots scattered throughout the large circle to five dots in a smaller circle labeled Sample.
 #| fig-pos: H
 knitr::include_graphics("images/sample-random-health-plan.png")
 ```
@@ -489,6 +495,8 @@ In a \index{systematic sample} **systematic sample**, a starting point is random
 #| out-width: 60%
 #| fig-cap: |
 #|   Random and systematic sampling for a sample of size 20 from the population (1, 2, $\dots$, 100)
+#| fig-alt: |
+#|   Two dot plots of selected observation IDs on a scale from 0 to 100. In the upper panel, the 20 IDs from the simple random sample are spread unevenly, with some close together and some large gaps. In the lower panel, the 20 IDs from the systematic sample are evenly spaced, 5 apart, across the whole range.
 #| fig-pos: H
 set.seed(2024)
 srs_samp <- sample(1:100, size = 20, replace = FALSE)
@@ -544,6 +552,8 @@ Cluster sampling is used when a population can be partitioned into groups, calle
 #| out-width: 60%
 #| fig-cap: |
 #|   Examples of cluster and multistage sampling. The top panel illustrates cluster sampling: data are binned into nine clusters, three of which are chosen randomly, and all observations within these clusters are sampled. The bottom panel illustrates multistage sampling, where random sampling is used within each cluster.
+#| fig-alt: |
+#|   Two panels, each showing nine circles of dots labeled Cluster 1 through Cluster 9. In the upper panel, showing cluster sampling, clusters 3, 4, and 8 are outlined in red and every dot in them is highlighted as sampled. In the lower panel, showing multistage sampling, the same three clusters are selected, but only some of the dots within each are highlighted.
 #| fig-pos: H
 knitr::include_graphics("images/cluster-multistage.png")
 ```
@@ -579,6 +589,8 @@ Suppose the health care organization studying quality of care in the earlier exa
 #| out-width: 60%
 #| fig-cap: |
 #|   Examples of simple random and stratified sampling. In the top panel, simple random sampling is used to randomly select 18 cases (circled orange dots) out of the total population (all dots). The bottom panel illustrates stratified sampling: cases are grouped into six strata, then simple random sampling is employed within each stratum.
+#| fig-alt: |
+#|   Two panels of dots. In the upper panel, dots are scattered across the whole area and 18 are highlighted at random, unevenly spread across it. In the lower panel, the dots are grouped into six circles of different sizes labeled Stratum 1 through Stratum 6, and 3 dots are highlighted in each stratum.
 #| fig-pos: H
 knitr::include_graphics("images/simple-stratified.png")
 ```
@@ -605,6 +617,8 @@ Many studies do not use random sampling.  Suppose that the quality improvement t
 #| fig-cap: |
 #|   Instead of sampling from all members equally, approaching members visiting a clinic during
 #|   a particular week disproportionately selects members who frequently use outpatient services.
+#| fig-alt: |
+#|   Diagram of a convenience sample. A large circle labeled All members contains a smaller inner circle labeled Frequent users of outpatient services. Arrows lead to the five dots in a separate circle labeled Sample only from dots inside the inner circle, so members outside it are never selected.
 #| fig-pos: H
 knitr::include_graphics("images/sample-convenience-health-plan.png")
 ```
@@ -628,6 +642,8 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 #|   Surveys may only reach a certain group within the population, which leads to non-response bias.
 #|   For example, a survey written in English may only result in responses from health plan
 #|   members fluent in English.
+#| fig-alt: |
+#|   Diagram of non-response bias. A large circle labeled All members contains a smaller inner circle labeled English speakers. Arrows lead to the five dots in a separate circle labeled Sample only from dots inside the English speakers circle, so members who do not speak English are missing from the sample.
 #| fig-pos: H
 knitr::include_graphics("images/sample-nonresponse-health-plan.png")
 ```
@@ -730,7 +746,7 @@ The map in the upper panel of @fig-pr-sampling uses color coding to show the 902
 #| fig-cap: |
 #|   The 902 Puerto Rican barrios color coded according to remoteness (upper panel a) and a simulated sampling plan for selecting barrios within strata (lower panel b).  The actual selected barrios are not shown to preserve respondent confidentiality in barrios with small populations.
 #| fig-alt: |
-#|   Remoteness was coded on a scale from 1 to 8, based on driving distance to the nearest population center of 50,000 or more people.  The map is Figure S1 in the appendix of Kishore et al. (2018).
+#|   Two maps of Puerto Rico divided into its 902 barrios. In the upper map, barrios are shaded from light to dark blue by remoteness on a scale from 1 (least remote) to 8 (most remote), measured as average travel time to a population center of 50,000 or more people. The most remote barrios are in the mountainous center of the island and the least remote are along the coast. In the lower map, a simulated sample of barrios, color coded by stratum, is scattered across all regions of the island; unselected barrios are left blank.
 #| fig-pos: H
 knitr::include_graphics("images/Puerto-Rico-sampling.png")
 ```
@@ -743,7 +759,7 @@ knitr::include_graphics("images/Puerto-Rico-sampling.png")
 #| fig-cap: |
 #|   Bar charts comparing the distribution of age of respondents (upper panel) and number of persons in sample households (lower panel) with the American Community Survey (ACS) conducted by the US Census Bureau.
 #| fig-alt: |
-#|
+#|   Two side-by-side bar charts comparing the percentage of the survey sample (light blue bars) with the ACS population (red bars). In the upper panel, by 10-year age group, the survey sample has smaller percentages in every age group under 50 and larger percentages in every group aged 50 and older; for example, about 16 percent of the survey sample is aged 60 to 69 compared with about 12 percent of the ACS population. In the lower panel, by household size, the survey sample has fewer one-person households (about 16 percent versus 26 percent) and slightly more households of 3 or more persons. Two-person households are the most common in both, at about 31 to 33 percent.
 #| fig-pos: H
 knitr::include_graphics("images/Puerto-Rico-rep-sample.jpg")
 ```
@@ -776,6 +792,8 @@ The R package [NHANES](https://cran.r-project.org/web/packages/NHANES/index.html
 #| out-width: 60%
 #| fig-cap: |
 #|   Distribution of NHANES 2011-2012 participants by race in the study sample (upper panel) and after resampling to reflect the US population (lower panel).
+#| fig-alt: |
+#|   Two bar charts of NHANES 2011-2012 participants by race. In the upper panel, the original sample of 9,756 participants is 30 percent White, 28 percent Black, 14 percent Mexican, 13 percent Asian, 11 percent Hispanic, and 4 percent Other. In the lower panel, the 5,000 participants resampled to reflect the US population are 63 percent White, 12 percent Black, 10 percent Mexican, 7 percent Hispanic, 6 percent Asian, and 3 percent Other. Oversampling made Black, Mexican, Asian, and Hispanic participants a much larger share of the original sample than of the population.
 #| fig-pos: H
 library(NHANES)
 data("NHANES")

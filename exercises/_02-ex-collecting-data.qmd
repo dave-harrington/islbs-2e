@@ -295,6 +295,9 @@ study?
 #| label: fig-ma-forests
 #| out-width: 60%
 #| fig-cap: "Massachusetts counties with a grid overlay (left) and forest types in the state (right)."
+#| fig-alt: !expr |
+#|   c("Map of Massachusetts showing its 14 counties in different colors, each with its county seat marked. From west to east, Berkshire County spans the western edge of the state; Franklin, Hampshire, and Hampden lie in the Connecticut River valley; Worcester covers the center; Middlesex, Essex, Suffolk, and Norfolk surround Boston in the east; Bristol and Plymouth lie to the southeast; Barnstable covers Cape Cod; and the islands of Dukes and Nantucket lie off the south coast.",
+#|     "Map of forest types in Massachusetts, shaded by ecoregion. Spruce, fir, and northern hardwoods form a small patch in the northwest. Northern hardwoods, hemlock, and white pine cover much of the western edge. Transition hardwoods, white pine, and hemlock cover a broad band across the north-central part of the state. Central hardwoods, hemlock, and white pine cover the south-central, eastern, and coastal regions, including Cape Cod and the islands. Pitch pine and oak cover a small area in the southeast.")
 #| layout-ncol: 2
 #| fig-asp: 1.0
 #| fig-pos: H
