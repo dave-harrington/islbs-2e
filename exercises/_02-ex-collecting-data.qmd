@@ -301,8 +301,10 @@ study?
 #| layout-ncol: 2
 #| fig-asp: 1.0
 #| fig-pos: H
-knitr::include_graphics("./exercises/images/ma-counties.png")
-knitr::include_graphics("./exercises/images/ma-forests.png")
+# works whether rendered from the book chapter or from this file alone
+img_dir <- if (dir.exists("exercises/images")) "exercises/images" else "images"
+knitr::include_graphics(file.path(img_dir, "ma-counties.png"))
+knitr::include_graphics(file.path(img_dir, "ma-forests.png"))
 ```
 
 **Quality control in patient billing**  The management of a large  clinic wishes to design a system for checking the accuracy of its patient billing procedures.  The accounting staff processes about 200 patient bills each day.  The management team would like to check 50 randomly selected bills each week. 
@@ -325,7 +327,7 @@ knitr::include_graphics("./exercises/images/ma-forests.png")
 
 *This section contains open-ended discussion questions and prompts for exploring data on the web.  They are most valuable when done in groups or in smaller course section meetings.  No example answers are provided, but questions usually provide hints on how to get started.*
 
-**Sampling bias** Read an article discussing the implications of sampling bias in a particular setting and share something you learned. Some possible options are these articles discussing [crime data that shows racial bias](https://fivethirtyeight.com/features/why-statistics-dont-capture-the-full-extent-of-the-systemic-bias-in-policing/), [possible steps for making biobanks more representative](https://labblog.uofmhealth.org/industry-dx/how-bias-can-creep-into-medical-databanks-drive-precision-health-and-clinical-ai), [how voluntary recruitment leads to non-response bias in public health monitoring](https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-017-4189-8), [the importance of diverse clinical trial participation](https://www.nejm.org/doi/full/10.1056/NEJMp2215609), and [the importance of random sampling for tracking COVID-19 infections](https://www.nature.com/articles/d41586-022-00336-8).
+**Sampling bias** Read an article discussing the implications of sampling bias in a particular setting and share something you learned. Some possible options are these articles discussing [crime data that shows racial bias](https://web.archive.org/web/20240105143830/https://fivethirtyeight.com/features/why-statistics-dont-capture-the-full-extent-of-the-systemic-bias-in-policing/), [possible steps for making biobanks more representative](https://labblog.uofmhealth.org/industry-dx/how-bias-can-creep-into-medical-databanks-drive-precision-health-and-clinical-ai), [how voluntary recruitment leads to non-response bias in public health monitoring](https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-017-4189-8), [the importance of diverse clinical trial participation](https://www.nejm.org/doi/full/10.1056/NEJMp2215609), and [the importance of random sampling for tracking COVID-19 infections](https://www.nature.com/articles/d41586-022-00336-8).
 
 **Data fraud** There have been many well-publicized instances of scientific misconduct, but the general public tends to be unaware of the extent of data fraud. Read about a specific case of scientific misconduct and then share something you found surprising (or any questions that came to mind). What was your reaction to the story? Some possible options are these articles discussing [allegations that Francesca Gino's research contains fraudulent data](https://www.science.org/content/article/after-honesty-researcher-s-retractions-colleagues-expand-scrutiny-her-work)^[You might also find it interesting to look at the blog posts detailing evidence of fraud on [Data Colada](https://datacolada.org/109).], [the Surgisphere COVID-19 scandal](https://www.science.org/content/article/whos-blame-these-three-scientists-are-heart-surgisphere-covid-19-scandal), [the prevalence of photoshopped images in scientific publications](https://www.nytimes.com/interactive/2022/10/29/opinion/science-fraud-image-manipulation-photoshop.html), [false claims made about the properties of adult stem cells](https://www.reuters.com/investigates/special-report/health-hearts-stem-cells/) and [a former social psychology professor who fabricated data at least 50 times](https://www.nytimes.com/2013/04/28/magazine/diederik-stapels-audacious-academic-fraud.html).
 
