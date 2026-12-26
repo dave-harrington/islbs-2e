@@ -1,0 +1,67 @@
+% LaTeX setup for the PDF build of ISLBS 2e.
+% Defines an environment for each custom div class used in the chapters,
+% e.g. ::: {.workedexample data-latex=""} becomes \begin{workedexample}.
+
+% Newer pandoc writes alt= in \includegraphics (from fig-alt); graphicx
+% releases before 2021 lack that key, so define it as a no-op if missing.
+\makeatletter
+\ifcsname KV@Gin@alt\endcsname\else\define@key{Gin}{alt}{}\fi
+\makeatother
+
+\usepackage{makeidx}
+\makeindex
+
+\usepackage[most]{tcolorbox}
+
+% floats cannot sit inside boxes; place tables and figures exactly where they occur
+\usepackage{float}
+\floatplacement{table}{H}
+\floatplacement{figure}{H}
+\restylefloat{table}
+\restylefloat{figure}
+
+\definecolor{islbsblue}{HTML}{569BBD}
+\definecolor{islbsgreen}{HTML}{4C721D}
+\definecolor{islbsred}{HTML}{C12D2C}
+\definecolor{islbsgray}{HTML}{6B6B6B}
+
+% Shared box style: light background, colored left rule, optional title
+\tcbset{
+  islbsbox/.style={
+    enhanced, breakable,
+    colback=#1!6, colframe=#1,
+    boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=10pt, after skip=10pt,
+    fonttitle=\bfseries\sffamily, coltitle=#1!80!black,
+    attach title to upper={\par\smallskip},
+  }
+}
+
+\newtcolorbox{chapterintro}{islbsbox=islbsgray}
+\newtcolorbox{important}{islbsbox=islbsred, title={Important}}
+\newtcolorbox{workedexample}{islbsbox=islbsblue, title={Example}}
+\newtcolorbox{guidedpractice}{islbsbox=islbsgreen, title={Guided practice}}
+\newtcolorbox{singletutorial}{islbsbox=islbsgray, title={Tutorial}}
+\newtcolorbox{singlelab}{islbsbox=islbsgray, title={Lab}}
+% the exercises div wraps a whole end-of-chapter section (with tables), so no box
+\newenvironment{exercises}{}{}
+\newtcolorbox{underconstruction}{islbsbox=islbsred, title={Under construction}}
+\newtcolorbox{data}{islbsbox=islbsgray, title={Data}}
+\newtcolorbox{alltutorials}{islbsbox=islbsgray, title={Tutorials}}
+
+% Custom macros used in chapter text (raw LaTeX; dropped in HTML output)
+\newcommand{\term}[1]{\index{#1}}                 % index entry for a key term
+\newcommand{\indexthis}[2]{\index{#2}}            % \indexthis{text}{index entry}
+\newcommand{\urlwofont}[1]{\url{#1}}
+\newcommand{\oiRedirect}[2]{\href{https://www.openintro.org/go?id=#1}{#2}}
+\definecolor{redcards}{HTML}{C12D2C}
+
+% Raw-LaTeX environments carried over from the first edition
+\newenvironment{examplewrap}{}{}
+\newenvironment{exercisewrap}{}{}
+\newtcolorbox{nexample}[1]{islbsbox=islbsblue, title={Example}, before upper={#1\par\smallskip}}
+\newtcolorbox{nexercise}{islbsbox=islbsgreen, title={Guided practice}}
+\newtcolorbox{onebox}[1]{islbsbox=islbsred, title={#1}}
+% defined for MathJax in important-distributions.qmd (HTML only)
+\newcommand{\succObs}[1]{\color{blue}{\stackrel{#1}{S}}}

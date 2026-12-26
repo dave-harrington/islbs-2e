@@ -61,25 +61,25 @@ format:
     fig-dpi: 300
     fig-show: hold
     fig-align: center
-  #pdf:
-  #  include-in-header: latex/ims-style.tex
-  #  include-after-body: latex/after-body.tex
-  #  documentclass: book
-  #  classoption: 
-  #    - 10pt
-  #    - openany
-  #  pdf-engine: xelatex
-  #  biblio-style: apalike
-  #  keep-tex: true
-  #  block-headings: false
-  #  top-level-division: chapter
-  #  fig-dpi: 300
-  #  fig-show: hold
-  #  fig-pos: H
-  #  tbl-pos: H
-  #  fig-align: center
-  #  toc: true
-  #  toc-depth: 2
+  pdf:
+    include-in-header: latex/islbs-style.tex
+    include-after-body: latex/after-body.tex
+    documentclass: book
+    classoption: 
+      - 10pt
+      - openany
+    pdf-engine: xelatex
+    biblio-style: apalike
+    keep-tex: true
+    block-headings: false
+    top-level-division: chapter
+    fig-dpi: 300
+    fig-show: hold
+    fig-pos: H
+    tbl-pos: H
+    fig-align: center
+    toc: true
+    toc-depth: 2
     
 editor: source
 

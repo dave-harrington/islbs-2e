@@ -23,6 +23,7 @@ ims.md
 ims.synctex(busy)
 /.quarto/
 *.tex
+!latex/*.tex
 index.aux
 index.idx
 index.log
