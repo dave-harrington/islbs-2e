@@ -123,7 +123,7 @@ Statistics is often used in medical research to explore the effectiveness of int
 
 LEAP, a designed experiment, evaluated the effectiveness of peanut consumption in reducing the likelihood of a child developing a peanut allergy. It was based on a specific research question: does peanut consumption reduce the likelihood of a peanut allergy compared to peanut avoidance? The study specified a response variable, the outcome to an oral food challenge at age 5, and an explanatory variable, a treatment with two levels, peanut consumption and avoidance.  LEAP adhered to four main principles of experimental design to reduce bias and minimize uncertainty: control, randomization, replication, and blocking. 
 
-1. \index{control}**Control.** When selecting participants for a study, researchers limit extraneous variation by enrolling participants only from the population of interest. For instance, the LEAP study restricted infants to those with severe eczema, an egg allergy, or both, between 4 and 11 months old. Control reduces uncertainty by minimizing extraneous variability.  As in LEAP, the term control group is often used to denote the participants assigned to the standard treatment.  It is important not to confuse the two uses of the term.
+1. \index{control}**Control.** When selecting participants for a study, researchers limit extraneous variation by enrolling participants only from the population of interest. For instance, the LEAP study restricted infants to those with  eczema, an egg allergy, or both, between 4 and 11 months old. Control reduces uncertainty by minimizing extraneous variability.  As in LEAP, the term "control group" is often used to denote the participants assigned to the standard treatment.  It is important not to confuse the two uses of the term.
 
 2. **Randomization.** Randomizing patients to treatment groups ensures that potential confounders are distributed similarly in the groups. This balance implies that the treatment is the only systematic difference between the groups, and differences in outcome can be attributed to the treatment. Randomization minimizes confounding and prevents biased conclusions about causality. In the LEAP study, infants were randomly assigned to one of two treatment groups; randomization is also used when comparing more than two interventions.
 
@@ -139,7 +139,7 @@ In a single study, \index{replication} **replication** is accomplished by collec
 
 ![Design of the LEAP study](./images/leapBlocking.png){#fig-leap-design width=60%}
 
-Experiments with human participants have two additional requirements.
+Experiments with human participants have two additional features.
 
   - \index{informed consent} **Informed Consent** Nearly all countries require that participants in a clinical trial be informed about the goals of the study, as well as its potential benefit or harm, and sign an informed consent acknowledging agreement to participate.  In the United States this requirement is monitored by 
 [the Food and Drug Administration](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-50) and  [the Department of Health and Human Services](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46).  
@@ -357,7 +357,7 @@ List one potentially important confounder and one source of measurement bias tha
 
 Even a well-done observational study that accurately estimates an association cannot, by itself, show that the association is causal.   This misinterpretation is sometimes obvious, such as the claim that eating ice cream causes drowning -- ice cream consumption and swimming both increase in warm weather, so there are more drownings when people consume more ice cream.  Other mistaken causal claims are subtler and can take large randomized trials to correct.
 
-Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] suggested that beta carotene alone or with vitamin A or E might prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994effect; @omenn1996effects] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in smokers and asbestos-exposed workers. 
+Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] suggested that beta carotene alone or with one of the vitamins A or E might prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994effect; @omenn1996effects] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in smokers and asbestos-exposed workers. 
 
 It is important to remember the advice repeated in nearly all statistics texts: "Correlation is not causation".
 
@@ -384,7 +384,7 @@ terms_chp_2 <- c(terms_chp_2, c(
 
 ### Example: The Somerville Happiness Survey {#sec-somerville-happiness}
 
-How do opinions about sidewalk conditions differ between residents with and without disabilities? The mosaic plot in @fig-somerstat-2023-disability-sidewalks shows the association between disability status and attitudes about sidewalk maintenance in Somerville, MA, a city adjacent to Boston. Unsurprisingly,  citizens with a disability are more likely to report being either unsatisfied or very unsatisfied with sidewalk maintenance than those without a disability. Perhaps more surprising, the proportion of residents who are very satisfied with sidewalk maintenance is about the same in both groups.
+How do opinions about sidewalk conditions differ between residents with and without disabilities? The mosaic plot in @fig-somerstat-2023-disability-sidewalks shows the association between disability status and attitudes about sidewalk maintenance in Somerville, MA, a city adjacent to Boston. Unsurprisingly,  residents with a disability are more likely to report being either unsatisfied or very unsatisfied with sidewalk maintenance than those without a disability. Perhaps more surprising, the proportion of residents who are very satisfied with sidewalk maintenance is about the same in both groups.
 
 ```{r}
 load("./data/somerstat_2023.Rdata")
@@ -718,7 +718,7 @@ terms_chp_2 <- c(terms_chp_2, c(
 
 **Mortality in Puerto Rico after hurricane Maria**  On September 20, 2017, the powerful Hurricane Maria made landfall in southeastern Puerto Rico as a Category 4 hurricane, with winds recorded as high as 155 mph.  As it moved northwest across the island,  Maria destroyed much of the island's infrastructure in its path and was responsible for substantial loss of life. The Government of Puerto Rico initially reported that only 64 individuals had died as a result of the storm.  That was widely believed to be a substantial underestimate, prompting several groups to conduct independent studies of the excess mortality due to the storm.  
 
-A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate [@kishore2018mortality], estimating approximately 4,600. Because the storm damaged the systems used to register deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey in randomly selected households during January and February 2018. In addition to collecting demographic information and data on access to utilities and access to health care, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
+A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate  of approximately 4,600.[@kishore2018mortality] Because the storm damaged the systems used to register deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey in randomly selected households during January and February 2018. In addition to collecting demographic information and data on access to utilities and access to health care, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
 
 The sampling frame for the survey consisted of all households in Puerto Rico, and the study used a multistage stratified design.  The 902 barrios on the island were partitioned into 8 strata based on remoteness (distance to the nearest city).  The team randomly selected 13 barrios from each stratum, then visited 35 randomly selected households in each barrio.  This design targeted 8 × 13 × 35 = 3,640 households.  Surveys were completed in 3,299 households.^[The published paper describes the team's procedure when a household was not occupied or members of a household declined to participate.]
 
@@ -748,7 +748,7 @@ knitr::include_graphics("images/Puerto-Rico-sampling.png")
 knitr::include_graphics("images/Puerto-Rico-rep-sample.jpg")
 ```
 
-From the survey data, the mortality rate in the sampled population between September 20 and December 31  was 14.3 deaths per 1,000 residents.  During the same period in 2016, the mortality rate was 8.8 deaths per 1,000, so the estimated rate was 62% higher (14.3/8.8 = 1.62).  Applying the difference in rates (14.3 − 8.8 per 1,000) to the island's population gave the estimate of excess deaths.^[The paper provides a measure of the uncertainty in the estimated excess deaths using a method discussed in @sec-inference-foundations.]
+From the survey data, the annual mortality rate in the sampled population in the 3 month period between September 20 and December 31 was 14.3 deaths per 1,000 residents.  During the same period in 2016, the annual mortality rate was 8.8 deaths per 1,000, so the estimated rate was 62% higher (14.3/8.8 = 1.62).  Applying the difference in rates (14.3 − 8.8 per 1,000) to the island's population gave the estimate of excess deaths.^[The paper provides a measure of the uncertainty in the estimated excess deaths using a method discussed in @sec-inference-foundations.]
 
 **NHANES** The National Health and Nutrition Examination Survey (NHANES), administered by the US Centers for Disease Control and Prevention (US CDC), assesses the health and nutritional status of adults and children in the US. The program began in the 1960s and has been conducted continuously since 1999. Approximately 5,000 adults and children participate annually.
 
