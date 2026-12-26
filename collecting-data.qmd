@@ -8,17 +8,19 @@ source("_common.R")
 
 
 ::: {.chapterintro data-latex=""}
-The important work in conducting studies in public health and medicine begins by answering the following questions:
+Reliable studies in public health and medicine begin by answering four questions:
 
-* What question does the study intend to answer?  The question should be as specific as possible.  Rather than the important but vague "What is the quality of post-natal care in rural Maine?", a better question might be "How does the rate of infant deaths in the five counties in Maine with the lowest population density compare to the rate in urban centers?"  
+
+* What question does the study intend to answer?  The question should be as specific as possible.  Rather than "What effect did Hurricane Maria have on health in Puerto Rico?", a better question is "Did Puerto Rico experience more than the expected number of deaths following the hurricane?"
 
 * What are the response and explanatory variables used to answer the question?
 
-* What potential sources of error and variability in data can be controlled in data collection, at least as much as possible?
+* Which sources of error and variability can be controlled during data collection?
+
 
 * Are there important questions the study will not be able to answer?  If so, perhaps the design should be reconsidered.
 
-This chapter discusses three study designs:  randomized experiments, observational studies, and sample surveys from a population.  Each has important advantages and constraints, but done well, studies of each type can lead to progress in treating disease or in understanding the health of a population.
+This chapter discusses three study designs:  randomized experiments, observational studies, and sample surveys from a population. Each has strengths and limitations; done well, each can advance treatment of disease or understanding of population health.
 :::
 
 
@@ -30,11 +32,11 @@ This chapter discusses three study designs:  randomized experiments, observation
 
 Should peanut allergies in children be prevented by avoiding peanut products in the diet of infants who have egg or other food allergies, or by introducing a steady diet of peanut products?
 
-The proportion of young children in Western countries with peanut allergies has doubled in the last 10 years. Some studies have suggested that exposing infants to peanut-based foods, rather than excluding those foods from their diets, may help prevent peanut allergies (see @du2008early). The study "Learning Early about Peanut Allergy" (LEAP, @du2015randomized) was conducted in a controlled setting to investigate whether early exposure to peanut products reduces the likelihood of developing a peanut allergy.
+The proportion of young children in Western countries with peanut allergies has doubled in the last 10 years. Some studies have suggested that exposing infants to peanut-based foods, rather than excluding those foods from their diets, may help prevent peanut allergies (see @du2008early). The study "Learning Early about Peanut Allergy" (LEAP, @du2015randomized) tested whether early exposure to peanut products reduces the likelihood of developing a peanut allergy.
 
 The study team enrolled children in the United Kingdom between 2006 and 2009, selecting  640 infants between  4  and  11  months old who had eczema, an egg allergy, or both. Each child was randomly assigned to one of two groups: peanut consumption (the treatment group)  or  peanut avoidance (the control group). Children in the treatment group were fed at least 6 grams (g) of peanut protein per week until 5 years of age, while children in the control group avoided peanut protein during the same period.   To detect a peanut allergy at age five, each child underwent an oral food challenge (OFC) --  consuming 5g of peanut protein. In the data collection, "PASS" was used to indicate no allergic reaction, while a "FAIL" indicated an allergic reaction.
 
-The response and explanatory variables were the OFC outcome and peanut content of the child's diet.
+The response variable was the OFC outcome; the explanatory variable was the diet (peanut consumption or avoidance).
 
 The LEAP [data](http://openintrostat.github.io/openintro/reference/LEAP.html) are available in the [**openintro**](http://openintrostat.github.io/openintro) R package. Individual-level data from 5 cases are shown in @tbl-leap-study-results-df. Each row represents a participant, showing their `participant.ID`, `treatment.group`, and `overall.V60.outcome` (OFC result at 60 months). 
 
@@ -92,13 +94,13 @@ LEAP_analyzed |>
 
 The table shows clear patterns in the data. Overall, 7.7% of the children (41 of 530) showed a peanut allergy at the OFC, but the proportions in the treatment and control groups differ: in the avoidance group 13.7% of the children showed a peanut allergy, while only 1.9% showed an allergy in the consumption group.
 
-The difference in OFC failure proportions is 0.118; the proportion of OFC failures is approximately 12 percentage points higher in the avoidance group. The ratio of the two proportions is 0.1369/0.0187 = 7.31, indicating the avoidance group has a 7 times larger risk of a subsequent peanut allergy.
+The difference in OFC failure proportions is 0.118; the proportion of OFC failures is approximately 12 percentage points higher in the avoidance group. The ratio of the two proportions is 0.1369/0.0187 = 7.31, indicating children in the avoidance group were about 7 times as likely to develop a peanut allergy.
 
-The LEAP study results are striking. Early peanut product exposure seems effective in reducing the likelihood of later peanut allergies. Is it reasonable to assume peanut product consumption caused this reduction? 
+The LEAP study results are striking. Early exposure to peanut products appears to reduce the likelihood of later peanut allergies. Is it reasonable to assume peanut product consumption caused this reduction? 
 
-In the language of medical research, LEAP was a \index{clinical trial} **clinical trial** -- a study done to test the value of an intervention in a clinical setting. In statistical terms, LEAP was an \index{experiment} **experiment** involving \index{human subjects} **human subjects**, also called \index{participants} **participants** -- a study done in a controlled setting to estimate the difference in outcome between two interventions. 
+In the language of medical research, LEAP was a \index{clinical trial} **clinical trial** -- a study done to test the value of an intervention in a clinical setting. In statistical terms, LEAP was an \index{experiment} **experiment** in which investigators assign the interventions. Its\index{human subjects} **human subjects** are also called \index{participants} **participants**.
 
-This study illustrates important issues in \index{evidence-based medicine} **evidence-based medicine**. At the time the study was conducted, avoiding peanut products was the prevailing approach to preventing peanut allergies in at-risk children. LEAP  challenged this belief, providing evidence that avoidance was not the most effective strategy. In 2017 the National Institute of Allergy and Infectious Diseases issued [new guidelines](https://www.niaid.nih.gov/sites/default/files/addendum-peanut-allergy-prevention-guidelines.pdf) for the management of children susceptible to peanut allergies based largely on the LEAP findings.
+This study illustrates important issues in \index{evidence-based medicine} **evidence-based medicine**. At the time the study was conducted, avoiding peanut products was the prevailing approach to preventing peanut allergies in at-risk children. LEAP showed that avoidance was the less effective strategy. In 2017 the National Institute of Allergy and Infectious Diseases issued [new guidelines](https://www.niaid.nih.gov/sites/default/files/addendum-peanut-allergy-prevention-guidelines.pdf) for the management of children susceptible to peanut allergies based largely on the LEAP findings.
 
 Importantly, the study required informed consent from parents to allow their children to be randomly assigned to one of two interventions with uncertain outcomes. In return, investigators ensured that the study was justified by preliminary data, had a sound design, and protected the well-being of the participants.^[The 2024 revision of the World Medical Association (WMA) Ethical Principles for Medical Research Involving Human Participants can be found in @wma2024jama.]
 
@@ -121,30 +123,30 @@ Statistics is often used in medical research to explore the effectiveness of int
 
 LEAP, a designed experiment, evaluated the effectiveness of peanut consumption in reducing the likelihood of a child developing a peanut allergy. It was based on a specific research question: does peanut consumption reduce the likelihood of a peanut allergy compared to peanut avoidance? The study specified a response variable, the outcome to an oral food challenge at age 5, and an explanatory variable, a treatment with two levels, peanut consumption and avoidance.  LEAP adhered to four main principles of experimental design to reduce bias and minimize uncertainty: control, randomization, replication, and blocking. 
 
-1. **Control.**  When selecting participants for a study, researchers \index{control} **control** for extraneous variables by enrolling a sample of participants restricted to the population of interest.  For instance, the LEAP study restricted infants to those with severe eczema, an egg allergy, or both, between 4 and 11 months old. Control reduces uncertainty by minimizing extraneous variability.
+1. \index{control}**Control.** When selecting participants for a study, researchers limit extraneous variation by enrolling participants only from the population of interest. For instance, the LEAP study restricted infants to those with severe eczema, an egg allergy, or both, between 4 and 11 months old. Control reduces uncertainty by minimizing extraneous variability.  As in LEAP, the term control group is often used to denote the participants assigned to the standard treatment.  It is important not to confuse the two uses of the term.
 
 2. **Randomization.** Randomizing patients to treatment groups ensures that potential confounders are distributed similarly in the groups. This balance implies that the treatment is the only systematic difference between the groups, and differences in outcome can be attributed to the treatment. Randomization minimizes confounding and prevents biased conclusions about causality. In the LEAP study, infants were randomly assigned to one of two treatment groups; randomization is also used when comparing more than two interventions.
 
-    Random assignment may not perfectly balance groups. Chance variation can sometimes produce large differences in a confounder's distribution between intervention groups. If a potential confounder has not been measured, researchers generally trust the randomization.
+    Random assignment may not perfectly balance groups. Chance variation can sometimes produce large differences in a confounder's distribution between intervention groups. Unmeasured confounders cannot be checked, so researchers rely on randomization to balance them on average.
 
-3. **Replication.** The results of a study conducted on a larger number of cases are more reliable than in smaller studies.  In a single study, \index{replication} **replication** is accomplished by collecting a sufficiently large sample, and reduces uncertainty in the conclusions. The LEAP study randomized a total of 640 infants.
+3. **Replication.** Results from larger studies are more reliable than results from smaller ones.
+In a single study, \index{replication} **replication** is accomplished by collecting a sufficiently large sample, and reduces uncertainty in the conclusions. The LEAP study randomized a total of 640 infants.
 
-4. **Blocking.** Experiments use \index{blocking} **blocking** when a few variables are suspected to significantly influence the response. Participants are grouped into blocks based on levels of these variables and randomized to treatment versus control within each block. This is also called \index{stratifying} **stratifying**. Randomizing participants within each block is more reliable than simple randomization for balancing potential confounders.  The LEAP study team blocked infants into two cohorts based on the skin test outcome: red, swollen mark (wheal) versus no wheal. Infants were randomized between peanut consumption and avoidance groups within each block. 
+4. **Blocking.** Investigators use \index{blocking} **blocking** when they expect a few variables to strongly influence the response. Participants are grouped into blocks based on levels of these variables and randomized to treatment versus control within each block. This is also called \index{stratifying} **stratifying**. Randomizing participants within each block is more reliable than simple randomization for balancing potential confounders.  The LEAP study team blocked infants into two cohorts based on the result of a skin-prick test for peanut sensitivity: a raised, red bump (wheal) or no wheal.  Infants were randomized between peanut consumption and avoidance groups within each block. 
 
 
 @fig-leap-design illustrates the design of LEAP. 
 
 ![Design of the LEAP study](./images/leapBlocking.png){#fig-leap-design width=60%}
 
+Experiments with human participants have two additional requirements.
 
-There are important additional features in the design of experiments with human subjects.
+  - \index{informed consent} **Informed Consent** Nearly all countries require that participants in a clinical trial be informed about the goals of the study, as well as its potential benefit or harm, and sign an informed consent acknowledging agreement to participate.  In the United States this requirement is monitored by 
+[the Food and Drug Administration](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-50) and  [the Department of Health and Human Services](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46).  
 
-  - **Informed Consent** Nearly all countries require that participants in a clinical trial be informed about the goals of the study, as well as its potential benefit or harm, and sign an informed consent acknowledging agreement to participate.  In the United States this requirement is monitored by 
-[the Food and Drug Administration](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-50) and  [the Department of Health and Human Services](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46).  There are rare exceptions to this requirement.
-
-  - **Blinding**  The knowledge of a participant's treatment assignment can influence their assessment of its effectiveness. For instance, participants may be more likely to report an experimental treatment for depression as effective if they know they are receiving it. To avoid bias, participants are usually not informed of their treatment assignment, making the study a \index{blind study} **blind study**. In some cases, a \index{placebo} **placebo**, an inert substance administered similarly to the experimental treatment, may be used. In diseases with a known effective treatment it would be unethical to use a placebo, so a current standard intervention is used in the randomization instead of a placebo.    
+  - \index{blinding} **Blinding**  The knowledge of a participant's treatment assignment can influence their assessment of its effectiveness. For instance, participants may be more likely to report an experimental treatment for depression as effective if they know they are receiving it. To avoid bias, participants are usually not informed of their treatment assignment, making the study a \index{blind study} **blind study**. In some cases, a \index{placebo} **placebo**, an inert substance administered similarly to the experimental treatment, may be used. In diseases with a known effective treatment it would be unethical to use a placebo, so a current standard intervention is used in the randomization instead of a placebo.    
   
-    When members of the research team might be influenced by knowing the assigned treatment, they are also blinded to the treatment.  For instance, a psychiatrist might assess a participant's depression differently if the clinician is aware the participant is being given an experimental treatment.  Studies in which both the participant and members of the research team are not told the assigned treatment are called \index{double blind} **double blind**.  
+    When members of the research team might be influenced by knowing the assigned treatment, they are also blinded to the treatment.  For instance, a psychiatrist might assess a participant's depression differently if the clinician is aware the participant is being given an experimental treatment.  Studies in which neither the participants nor the research team know the assignment are \index{double blind} **double blind**.
 
     Blinding is not always possible.  The parents of the infants participating in LEAP knew whether or not the child was consuming peanut based material and could not be blinded.  Blinding the study team was less important because the outcome of an oral food challenge, an allergic reaction or none, is objective and difficult to influence.
 
@@ -174,7 +176,7 @@ Design an experiment to evaluate the fertilizers. State a specific question to i
 
 ----------------------------
 
-There are many possible answers.  One research question is whether bushes given the fertilizer produce more blossoms than bushes given no fertilizer.  The response variable is the number of blossoms on each bush; the explanatory variable is the treatment for each square plot (fertilizer or none).
+ Research question: does the fertilizer increase the number of blossoms? The response variable is the number of blossoms per bush; the explanatory variable is treatment (fertilizer or none).
 
 @fig-gardeners-plot shows the layout of the garden with the 16 square plots.
 
@@ -207,7 +209,7 @@ ggplot(df, aes(x, y, fill = fill)) +
 
 **Blocking**. Within each row, the gardener could randomly assign 2 plots to fertilizer and 2 to control.  
 
-**Blinding**.   The gardener cannot be blinded to the treatment, unless she can find an inert substance (a placebo!) that looks identical to the fertilizer.  She can be blinded to the evaluation, however, by asking someone who was not aware  of the treatment to count the blossoms on each bush.
+**Blinding**.   The gardener cannot be blinded to the treatment, unless she can find an inert substance (a placebo!) that looks identical to the fertilizer.  The evaluation can be blinded, however, by having someone unaware of the assignments count the blossoms.
 
 :::
 
@@ -240,7 +242,7 @@ ggplot(df, aes(x, y, fill = fill)) +
 
 ::: {.workedexample data-latex=""}
 
-The staff at an outpatient clinic plans to test a new method of ensuring its physician assistants (PAs) accurately complete vital signs and symptom measurements. Currently, PAs attend a training session for one of four specialties, and begin seeing patients after passing an exam. The clinic is considering eliminating the training session and equipping PAs with an electronic checklist that uses software to check errors and inconsistencies.
+The staff at an outpatient clinic plans to test a new way to help its physician assistants (PAs) record vital signs and symptoms accurately. Currently, PAs attend a training session for one of four specialties, and begin seeing patients after passing an exam. The clinic is considering eliminating the training session and equipping PAs with an electronic checklist that uses software to check errors and inconsistencies.
 
 Each June, the clinic hires 80 new PAs and assigns them to their program of choice.  Typically at least 16 elect each of the specialties.
 
@@ -264,7 +266,7 @@ The question of interest is whether PAs using the checklist make more or fewer e
 
 :::
 
-Rigorous use of the principles of experimental design has revolutionized the practice of medicine and shaped public policy. The Salk vaccine trials (1954-1955) demonstrated effectiveness in preventing polio, based on results from 401,974 randomized children. The long-term impact has been significant.  @fig-polio-vaccine-owid from Our World in Data shows the decrease in polio-related paralysis between 1980 and 2020 after global vaccine adoption.
+Rigorous use of the principles of experimental design has revolutionized the practice of medicine and shaped public policy. The Salk vaccine trials (1954-1955) showed that the vaccine prevented polio, based on results from 401,974 randomized children. The long-term impact has been significant.  @fig-polio-vaccine-owid from Our World in Data shows the decrease in polio-related paralysis between 1980 and 2020 after global vaccine adoption.
 
 
 ```{r}
@@ -278,21 +280,25 @@ knitr::include_graphics("images/Polio-cases-over-time-by-world-region.jpg")
 ```
 
 
-More recently, a study of 43,548 participants established the efficacy of the BNT162b2 mRNA Covid-19 vaccine [@polack2020safety].   Small studies can be effective as well. A 1994 study [@connor1994hiv] of 477 women showed that the anti-retroviral therapy azidothymidine (AZT) reduced the rate of mother-to-child transmission when HIV-infected women gave birth.
+More recently, a study of 43,548 participants established the efficacy of the BNT162b2 mRNA Covid-19 vaccine [@polack2020safety].  
 
-Not all controlled experiments are randomized. In the initial stages of studying a pharmaceutical intervention, a small number of participants are given it to explore safety. Designs for these studies are not discussed here.
- 
+Smaller trials can also be decisive.  A 1994 study [@connor1994hiv] of 477 women showed that the anti-retroviral therapy azidothymidine (AZT) reduced the rate of mother-to-child transmission when HIV-infected women gave birth.
+
+Not all controlled experiments are randomized. In the initial stages of studying a pharmaceutical intervention, researchers give the drug to a small number of participants to assess its safety.
+
 
 ## Observational studies {#sec-observational-studies}
 
 ### Example: The precursor to LEAP {#sec-precursor-to-leap}
 
-LEAP was not conducted in a vacuum; it would not have been ethical to randomize infants susceptible to peanut allergies to a diet of peanut consumption without prior data suggesting the strategy might be effective.  LEAP was preceded by several studies, including one in which investigators compared diets and the presence of peanut allergies among children in the United Kingdom (UK) and Israel [@du2008early]. The study found that 1.85% of UK children had peanut allergies compared to 0.17% in Israel. However, Israeli infants consumed 7.1g of peanut protein per month, compared to 0g in the UK. The study showed a strong negative association between peanut consumption and the presence of a peanut allergy.
+LEAP was not conducted in a vacuum; it would not have been ethical to randomize infants susceptible to peanut allergies to a diet of peanut consumption without prior data suggesting the strategy might be effective.  LEAP was preceded by several studies, including one in which investigators compared diets and the presence of peanut allergies among children in the United Kingdom (UK) and Israel [@du2008early]. The study found that 1.85% of UK children had peanut allergies compared to 0.17% in Israel. Israeli children consumed 7.1g of peanut protein per month, compared to 0g in the UK. The study showed a strong negative association between peanut consumption and the presence of a peanut allergy.
 
-The 2008 Du Toit study was an \index{observational study} **observational study**, a study in which potential explanatory and response variables are simply recorded and not assigned using randomization or other mechanisms.  Without the benefit of randomization, observational studies are not guaranteed to be free of confounders, so causal effects cannot be claimed for observed associations.^[Advanced courses in statistics cover methods for making causal conclusions in observational data.]  Nevertheless, well-designed observational studies can be important to justify a subsequent randomized experiment, as in LEAP.  In settings where a randomized study cannot be done, an observational study may be the only option. The Harvard Six Cities Study [@dockery1993pope] collected data on 8,111 adults in six communities between 1975 and 1991 and found that long term exposure to fine particulate matter in the air was associated with an increased risk of death from cardiopulmonary causes. In 1997, the US Environmental Protection Agency revised the National Ambient Air Quality Standards, adding the first limits on fine particulate matter (PM2.5), influenced in part by Six Cities data.
+The 2008 Du Toit study was an \index{observational study} **observational study**, a study in which the explanatory variables are observed rather than assigned using randomization or other mechanisms.  Without the benefit of randomization, observational studies are not guaranteed to be free of confounders, so causal effects cannot be claimed for observed associations.^[Advanced courses in statistics cover methods for making causal conclusions in observational data.]  Nevertheless, well-designed observational studies can be important to justify a subsequent randomized experiment, as in LEAP.  
+
+In settings where a randomized study cannot be done, an observational study may be the only option. The Harvard Six Cities Study [@dockery1993pope] collected data on 8,111 adults in six communities between 1975 and 1991 and found that long term exposure to fine particulate matter in the air was associated with an increased risk of death from cardiopulmonary causes. In 1997, the US Environmental Protection Agency revised the National Ambient Air Quality Standards, adding the first limits on fine particulate matter (PM2.5), influenced in part by Six Cities data.
 
 
-The Six Cities Study was a \index{prospective observational study} **prospective observational study**, since it collected information as it unfolded in a population of interest. \index{retrospective observational study} **Retrospective observational studies** collect data after events have taken place.  Studies that use medical records to examine health behavior and outcomes are examples of retrospective studies.  \index{cross-sectional study} **Cross-sectional studies** collect data on response and explanatory variables at a single point in time. The 2008 Du Toit study was cross-sectional, since it used questionnaires to collect data on diet and peanut allergies in UK and Israeli school children.   
+The Six Cities Study was a \index{prospective observational study} **prospective observational study** because it enrolled participants and followed them forward in time.  \index{retrospective observational study} **Retrospective observational studies** collect data after events have taken place.  Studies that use medical records to examine health behavior and outcomes are examples of retrospective studies.  \index{cross-sectional study} **Cross-sectional studies** collect data on response and explanatory variables at a single point in time. The 2008 Du Toit study was cross-sectional, since it used questionnaires to collect data on diet and peanut allergies in UK and Israeli school children.   
 
 In observational studies in public health, the response variable is often called an \index{outcome variable} **outcome variable** and the primary explanatory variable is called the \index{exposure variable} **exposure variable**.  In most studies, additional explanatory variables are collected along with the exposure.
 
@@ -318,7 +324,7 @@ c. Retrospective.  Outcome is number of hospitalizations for respiratory disorde
 
 ### Common pitfalls in observational studies {#sec-observational-studies-pitfalls}
 
-An observational study can be a complex enterprise and details about its design and analysis are covered in more advanced texts.  But it is important to be aware of sources of bias that can threaten its value.  The most common are:
+Designing and analyzing observational studies is covered in more advanced texts, but readers should recognize the main sources of bias:
 
   - **Confounding.**  The lack of a randomized assignment to levels of an explanatory variable makes confounding likely. In the 2008 Du Toit study, exposure to a peanut consumption diet was determined by geography -- whether a child lived in the UK versus Israel.   Possible confounders could include other dietary differences or environmental exposures that might cause  increases in peanut allergies in the UK.  Since the possibility of confounding cannot be eliminated by randomization, well-done observational studies collect as much data on confounders as is feasible to allow for statistical adjustment.    
 
@@ -326,7 +332,7 @@ An observational study can be a complex enterprise and details about its design 
   
   - **Exclusion bias.** \index{exclusion bias} Exclusion bias occurs when certain subgroups are unintentionally left out of a study.  Suppose a hospital uses its medical records, which include a screening question about food insecurity, to study the association between food insecurity and health outcomes.  If the hospital serves few low-income patients, as might be true of a suburban hospital, the patients most likely to experience food insecurity are effectively excluded.  
   
-  - **Measurement bias.** \index{measurement bias} Measurement bias occurs when the data collected on exposure, outcome, or confounders is inaccurate, inconsistent, or systematically misclassified. Until recently, gender and race/ethnicity have been coded in broad categories (Male/Female, Black/White/other) that misclassified or omitted certain groups.
+  - **Measurement bias.** \index{measurement bias} Measurement bias occurs when the data collected on exposure, outcome, or confounders is inaccurate, inconsistent, or systematically misclassified. Until recently, gender and race/ethnicity were coded in broad categories (Male/Female, Black/White/other) that misclassified or omitted certain groups.
   
   - **Attrition bias.** \index{attrition bias} In prospective studies participants who drop out may differ from those who remain in the study.  A particular strength of the Harvard Six Cities Study was its low dropout rate. Of the 8,111 participants, only 77 dropped out of the study.
   
@@ -349,11 +355,11 @@ List one potentially important confounder and one source of measurement bias tha
 
 [^collecting-data-2]: Patients often have more difficulty with a newly prescribed medication, so another potential confounder is the length of time the patient has been using the medication.   Medical records are sometimes incomplete and a patient's report of possible difficulties with the medication may not have been recorded.
 
-Even when a well-done observational study may provide an accurate estimate of the relationship between exposure and outcome,  the relationship should not be misinterpreted as causal.   This misinterpretation is sometimes obvious, such as the claim that eating ice cream causes drowning -- ice cream consumption and swimming both increase in warm weather, so there are more drownings when people consume more ice cream.  Other instances of incorrectly believing a correlation is a causal effect can be more subtle and require substantial studies to correct.
+Even a well-done observational study that accurately estimates an association cannot, by itself, show that the association is causal.   This misinterpretation is sometimes obvious, such as the claim that eating ice cream causes drowning -- ice cream consumption and swimming both increase in warm weather, so there are more drownings when people consume more ice cream.  Other mistaken causal claims are subtler and can take large randomized trials to correct.
 
-Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] led to the conjecture that beta carotene and vitamin E or vitamin A prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994effect; @omenn1996effects] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in some populations. 
+Observational studies in the 1980s and 1990s [@peto1981can; @van1995epidemiologic] suggested that beta carotene alone or with vitamin A or E might prevent lung cancer.[^collecting-data-3] Two large randomized trials in the 1990s [@atbc1994effect; @omenn1996effects] showed that the combination of beta carotene with vitamins likely increased the risk of lung cancer in smokers and asbestos-exposed workers. 
 
-It is important to remember the mantra repeated in nearly all statistics texts: "Correlation is not causation".
+It is important to remember the advice repeated in nearly all statistics texts: "Correlation is not causation".
 
 [^collecting-data-3]: Aware of the possible misinterpretation of correlation in the 1981 study, the editors of *Nature* added an editorial caution for readers: "Unwary readers (if such there are) should not take the accompanying article as a sign that the consumption of large quantities of carrots (or other major dietary sources of $\beta$-carotene) is necessarily protective against cancer, and the correlation between blood retinol and cancer avoidance is, for the time being, *sub judice*." --- Editor, *Nature*
 
@@ -378,7 +384,7 @@ terms_chp_2 <- c(terms_chp_2, c(
 
 ### Example: The Somerville Happiness Survey {#sec-somerville-happiness}
 
-How does the opinion about sidewalk conditions in a city differ between citizens with and without disabilities? The mosaic plot in @fig-somerstat-2023-disability-sidewalks shows the association between disability status and attitudes about sidewalk maintenance in Somerville, MA, a city adjacent to Boston. Unsurprisingly,  citizens with a disability are more likely to report being either unsatisfied or very unsatisfied with sidewalk maintenance than those without a disability. Perhaps more surprising, the proportion of residents who are very satisfied with sidewalk maintenance is about the same in both groups.
+How do opinions about sidewalk conditions differ between residents with and without disabilities? The mosaic plot in @fig-somerstat-2023-disability-sidewalks shows the association between disability status and attitudes about sidewalk maintenance in Somerville, MA, a city adjacent to Boston. Unsurprisingly,  citizens with a disability are more likely to report being either unsatisfied or very unsatisfied with sidewalk maintenance than those without a disability. Perhaps more surprising, the proportion of residents who are very satisfied with sidewalk maintenance is about the same in both groups.
 
 ```{r}
 load("./data/somerstat_2023.Rdata")
@@ -429,9 +435,12 @@ How does the Somerville city government learn about this and other views of its 
 
 ### Sampling from a population {#sec-sampling-from-a-populaton}
 
-A \index{census} **census** collects information on every unit in a \index{population} **population**.  Because the US Constitution mandates that the apportionment of representatives in Congress must be adjusted every 10 years according to population size, the US Decennial Census attempts a complete count of the population in each state.  The R package [`pdxTrees`](https://github.com/mcconvil/pdxTrees) contains data from a census of the population of all trees in Portland as of 2019.  @sec-case-study-examining-carbon-sequestration sampled data from the census of park trees.
+A \index{census} **census** collects information on every unit in a \index{population} **population**.  Because the US Constitution requires that seats in Congress be reapportioned every 10 years, the US Decennial Census attempts a complete count of the population in each state.  The R package [`pdxTrees`](https://github.com/mcconvil/pdxTrees) contains data from a census of the population of all trees in Portland as of 2019.  
+The case study in @sec-case-study-examining-carbon-sequestration used a random sample of 500 trees from that census.
 
-In almost all cases, it is either impossible or too expensive to collect information from all members of a  population.  In fact, it is unnecessary to conduct a full census to learn about a population because sampling from a population, when done correctly, provides reliable information about the characteristics of a large population. The US Centers for Disease Control and Prevention (US CDC) conducts several surveys to obtain information about the US population, including the [Behavioral Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS). The BRFSS was established in 1984 to collect data about health-related risk behaviors, and now collects data from more than 400,000 telephone interviews conducted each year. The CDC conducts similar surveys for diabetes, health care access, and immunization. Likewise, the World Health Organization (WHO) conducts the [World Health Survey](http://www.who.int/healthinfo/survey/en/) in partnership  with approximately 70 countries to learn about the health of adult populations  in those countries.  The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) discussed in @sec-relationships-two-categorical explored values, beliefs, and cultural norms in 100 countries.
+In almost all cases, it is either impossible or too expensive to collect information from all members of a  population.  Fortunately, a well-designed sample can provide reliable information about a large population. 
+
+The US Centers for Disease Control and Prevention (US CDC) conducts several surveys to obtain information about the US population, including the [Behavioral Risk Factor Surveillance System](https://www.cdc.gov/brfss/index.html) (BRFSS). The BRFSS was established in 1984 to collect data about health-related risk behaviors, and now collects data from more than 400,000 telephone interviews conducted each year. The CDC conducts similar surveys for diabetes, health care access, and immunization. Likewise, the World Health Organization (WHO) conducts the [World Health Survey](http://www.who.int/healthinfo/survey/en/) in partnership  with approximately 70 countries to learn about the health of adult populations  in those countries.  The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) discussed in @sec-relationships-two-categorical explored values, beliefs, and cultural norms in 100 countries.
 
 The general principle of sampling is straightforward: a sample is useful for learning about a population only when it is a \index{representative sample}\index{sample!representative sample} **representative sample**. In other words, the characteristics of the sample should, on average, match the characteristics of the population.   
 
@@ -454,7 +463,7 @@ terms_chp_2 <- c(terms_chp_2, c(
 
 In a \index{simple random sample}\index{sample!simple random sample} **simple random sample (SRS)**, every member of a population has an equal probability of being selected.  More formally, a simple random sample of size $n$ from a population of size $N$ is a sample chosen such that every possible sample of size $n$ has an equal probability of being selected.
 
-Suppose a health care organization wants to study some measure of quality of care, perhaps patient satisfaction with their interaction with a primary care physician.  The analytics unit of the plan might use a list of all plan members, and sample a subset randomly by selecting a small number of members, illustrated schematically in @fig-random-sample-health-plan.
+Suppose a health care organization wants to measure patient satisfaction with primary care. The plan's analytics unit could draw a simple random sample from its list of members, illustrated schematically in @fig-random-sample-health-plan.
 
 
 ```{r srs-health-plan-schema}
@@ -466,11 +475,11 @@ Suppose a health care organization wants to study some measure of quality of car
 knitr::include_graphics("images/sample-random-health-plan.png")
 ```
 
-Despite its appeal, simple random sampling often presents practical constraints. Random selection is made from a \index{sampling frame} **sampling frame**, a complete list of the members of a population.   In the health plan example, the list of all plan members is the sampling frame.  But the sampling frame may not be available, for instance, in a study of the health needs of people who have recently become unemployed. 
+Simple random sampling is often impractical.  Random selection is made from a \index{sampling frame} **sampling frame**, a complete list of the members of a population.   In the health plan example, the list of all plan members is the sampling frame.  But the sampling frame may not be available, for instance, in a study of the health needs of people who have recently become unemployed. 
 
 **Systematic sampling**
 
-In a \index{systematic sample} **systematic sample**, a starting point is randomly chosen and then units are sampled at a regular interval.   For example, to select a systematic sample of size 20 from 100 individuals, one might randomly choose an individual between 1 through 5, then pick every 5th individual.
+In a \index{systematic sample} **systematic sample**, a starting point is randomly chosen and then units are sampled at a regular interval.   For example, to select a systematic sample of size 20 from 100 individuals, one might randomly choose a starting individual from 1 through 5, then pick every 5th individual.
 
 @fig-srs-systematic-sample illustrates simple random and systematic samples of size 20 from the population (1, 2, $\dots$, 100).
 
@@ -516,8 +525,13 @@ samples_df |>
   labs(y = "", x = "Observation ID")
 ```
 
-Systematic sampling might be used to study the reasons for patient visits to a health clinic on a particular day.  There would be no sampling frame for patients who might visit on any given day, but systematic sampling could be used by randomly selecting a weekday, randomly selecting which patient in the first 10 visitors would be administered a brief survey, then administering the survey to every tenth visitor. 
+Systematic sampling might be used to study the reasons for patient visits to a health clinic on a particular day.  There would be no sampling frame for patients who might visit on any given day, but systematic sampling could be used by:
 
+* Picking a weekday at random;
+
+* Randomly choosing one of the first 10 visitors that day to complete the survey;
+
+* Then administering the survey to every tenth visitor. 
 
 
 **Cluster and multistage sampling**
@@ -557,8 +571,8 @@ In \index{stratified sampling}\index{sample!stratified sampling} **stratified sa
 
 @fig-simple-stratified compares schematically simple random sampling (upper panel) and stratified sampling (lower panel).
 
+Suppose the health care organization studying quality of care in the earlier example has facilities in different neighborhoods. If services differ across neighborhoods but are similar within each, the team could treat each neighborhood as a stratum and sample members at random within each.
 
-Suppose the health care organization studying quality of care in the earlier example has facilities in different neighborhoods. If the range of services offered differs by neighborhood, but all locations in a given neighborhood offer similar services,  the quality improvement team might use stratified sampling to identify participants for their study, where each neighborhood represents a stratum and plan members are randomly sampled from each city neighborhood.
 
 ```{r simple-stratified-schema}
 #| label: fig-simple-stratified
@@ -575,7 +589,7 @@ Construct a simple example that shows a stratified sample need not be a simple r
 
 ------------------------------------------
 
-Suppose a population consists of two strata, the first with two members and the second with 10 members.  A stratified sampling plan picks one member randomly from the smaller stratum and 2 from the larger.  All samples chosen will be of size 3, but no subset of size three from the larger stratum can ever be included. Not all subsets of size 3 are equally likely.
+Suppose a population consists of two strata, the first with two members and the second with 10 members.  A stratified sampling plan picks one member randomly from the smaller stratum and 2 from the larger.  All samples chosen will be of size 3; no sample can contain three members of the larger stratum.   Not all subsets of size 3 are equally likely.
 
 :::
 
@@ -583,7 +597,7 @@ Applying stratified, cluster, or multistage sampling can often be more economica
 
 **Convenience sampling**
 
-Many studies do not use random sampling.  Suppose that the quality improvement team at an integrated health care system is interested in learning about how members of the health plan perceive the quality of the services offered under the plan. A common pitfall in conducting a survey is to use a \index{convenience sample}\index{sample!convenience sample} **convenience sample**, in which individuals who are easily accessible are more likely to be included in the sample than other individuals. If a sample were collected by approaching plan members visiting an outpatient clinic during a particular week, the sample would fail to enroll generally healthy members who typically do not use outpatient services or schedule routine physical examinations; this method would produce an unrepresentative sample, as illustrated in @fig-sample-convenience-health-plan. 
+Many studies do not use random sampling.  Suppose that the quality improvement team at an integrated health care system wants to know how members rate the plan's services.  A common pitfall in conducting a survey is to use a \index{convenience sample}\index{sample!convenience sample} **convenience sample**, in which individuals who are easily accessible are more likely to be included in the sample than other individuals. If a sample were collected by approaching plan members visiting an outpatient clinic during a particular week, the sample would fail to enroll generally healthy members who typically do not use outpatient services or schedule routine physical examinations; this method would produce an unrepresentative sample, as illustrated in @fig-sample-convenience-health-plan. 
 
 ```{r sample-convenience-shema}
 #| label: fig-sample-convenience-health-plan
@@ -599,7 +613,7 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 
 ### Sources of bias in sample surveys {#sec-bias-sample-surveys}
 
-  - **Non-response bias.** \index{non-response bias} Even a simple random sample is not guaranteed to be representative of the population.  The proportion of individuals who do not respond to a survey is the \index{non-response rate}\index{sample!non-response} **non-response rate**. If the non-responders are disproportionately members of a particular segment of a population, that segment will be under-represented in the survey.  In that case, the survey responses will be a \index{biased sample}\index{sample!biased} **biased sample**, a sample that does not match, on average, the characteristics of the population. Of the 5,000 randomly selected households who received the Happiness Survey, `r nrow(somerstat_2023)` responded, a response rate of `r 100 - round(1 - nrow(somerstat_2023)/5000, 2) * 100`% (non-response rate `r round(1 - nrow(somerstat_2023)/5000, 2) * 100`%).  The response rate to the Somerville survey is characteristic of many mailed surveys.  
+  - **Non-response bias.** \index{non-response bias} Even a simple random sample is not guaranteed to be representative of the population.  The proportion of individuals who do not respond to a survey is the \index{non-response rate}\index{sample!non-response} **non-response rate**. If the non-responders are disproportionately members of a particular segment of a population, that segment will be under-represented in the survey.  In that case, the survey responses will be a \index{biased sample}\index{sample!biased} **biased sample**, a sample that does not match, on average, the characteristics of the population. Of the 5,000 randomly selected households that received the Happiness Survey, `r nrow(somerstat_2023)` responded, a response rate of `r 100 - round(1 - nrow(somerstat_2023)/5000, 2) * 100`% (non-response rate `r round(1 - nrow(somerstat_2023)/5000, 2) * 100`%).  The response rate to the Somerville survey is typical of mailed surveys.  
 
     The design of a survey usually includes strategies to reduce non-response bias. In 2023 the Somerville analytics team offered paper surveys in English, Spanish, Portuguese, Haitian Creole, and online options for Nepali, Traditional Chinese, and Simplified Chinese to reduce non-response bias. Language is one barrier to responding; others include cognitive impairment among elderly residents and lack of time among residents working two or more jobs.
  
@@ -618,10 +632,10 @@ knitr::include_graphics("images/sample-convenience-health-plan.png")
 knitr::include_graphics("images/sample-nonresponse-health-plan.png")
 ```
 ::: {.guidedpractice data-latex=""}
-It is increasingly common for health care facilities to follow-up a patient visit with an email providing a link to a website where patients can rate their experience.  Typically, fewer than 50% of patients visit the website. If half of those who respond indicate a negative experience, do you think that this implies that at least 25% of patient visits are unsatisfactory?[^collecting-data-4]
+It is increasingly common for health care facilities to follow up a patient visit with an email providing a link to a website where patients can rate their experience.  Typically, fewer than 50% of patients visit the website. If half of those who respond indicate a negative experience, do you think that this implies that at least 25% of patient visits are unsatisfactory?[^collecting-data-4]
 :::
 
-[^collecting-data-4]: It is unlikely that the patients who respond constitute a representative sample from the larger population of patients. This is not a random sample, because individuals are selecting themselves into a group, and it is unclear that each person has an equal chance of answering the survey. If our experience is any guide, dissatisfied people are more likely to respond to these informal surveys than satisfied patients.
+[^collecting-data-4]: It is unlikely that the patients who respond constitute a representative sample from the larger population of patients. This is not a random sample, because individuals are selecting themselves into a group, and it is unclear that each person has an equal chance of answering the survey. If our experience is any guide, dissatisfied patients are more likely to respond to these informal surveys than satisfied ones.
 
 ```{r somerstat-2023-disability-sidewalks-tbl}
 somerstat_sidewalks_wna <- somerstat_2023 |>
@@ -646,7 +660,9 @@ somerstat_sidewalks_wna <- somerstat_2023 |>
 
 
 
-  - **Item non-response bias** \index{item non-response bias} Even when someone participates in a survey, they may choose not to answer certain questions. For example, respondents may be reluctant to report whether they have a disability. @tbl-somerstat-2023-disability-sidewalks shows the count data used to create @fig-somerstat-2023-disability-sidewalks, but with more detail. The first 2 rows and 5 columns of the table contain the data shown in the figure.    The label "NA" in the table denotes a non-response to a category.  Ninety-five participants did not answer the question about the presence of a disability; 10 did not answer the question about sidewalk maintenance, and 2 did not answer either question.  The table also adds the category "Not Sure" which was omitted from  @fig-somerstat-2023-disability-sidewalks because it did not seem  informative about opinions on sidewalk maintenance.  
+  - **Item non-response bias** \index{item non-response bias} Even when someone participates in a survey, they may choose not to answer certain questions. For example, respondents may be reluctant to report whether they have a disability. @tbl-somerstat-2023-disability-sidewalks shows the count data used to create @fig-somerstat-2023-disability-sidewalks, but with more detail. The first 2 rows and 5 columns of the table contain the data shown in the figure.    The label "NA" in the table denotes a non-response to a category.  Ninety-five participants did not answer the question about the presence of a disability; 10 did not answer the question about sidewalk maintenance, and 2 did not answer either question.
+
+    The table also adds the category "Not Sure" which was omitted from  @fig-somerstat-2023-disability-sidewalks because it did not seem  informative about opinions on sidewalk maintenance.  
 
 
 ```{r}
@@ -680,11 +696,11 @@ somerstat_sidewalks_wna |>
 ```
 
 
-  - **Response bias** \index{response bias} Respondents to a survey sometimes do not respond truthfully to a survey question they deem sensitive or even invasive or because of concern for the confidentiality of survey data.  Respondents to an employee survey may be reluctant to disclose mental health issues if they feel that disclosing them might lead to discrimination or loss of employment.
+  - **Response bias** \index{response bias} Respondents may answer untruthfully when a question feels sensitive or invasive, or when they doubt their answers will be kept confidential.  Respondents to an employee survey may be reluctant to disclose mental health issues if they feel that disclosing them might lead to discrimination or loss of employment.
 
   - **Sampling bias** \index{sampling bias} Sampling bias occurs when the sampling method systematically over- or under-represents some groups in the population. Unlike oversampling (discussed below), the imbalance is *unintended*.   Convenience sampling generally leads to sampling bias as illustrated in @fig-sample-convenience-health-plan. Homeless or marginally housed populations are sometimes missed in health care surveys because of the lack of accurate contact information.
   
-Methods to adjust for non-response bias and item non-response are discussed in advanced texts about survey design and analysis and are beyond the scope of this  text.  It is important, however, to be aware of these possible sources of bias when reading the results of a survey.
+Methods to adjust for non-response and item non-response  bias are discussed in advanced texts about survey design and analysis and are beyond the scope of this  text.  It is important, however, to be aware of these possible sources of bias when reading the results of a survey.
 
 ```{r }
 #| include: false
@@ -702,7 +718,7 @@ terms_chp_2 <- c(terms_chp_2, c(
 
 **Mortality in Puerto Rico after hurricane Maria**  On September 20, 2017, the powerful Hurricane Maria made landfall in southeastern Puerto Rico as a Category 4 hurricane, with winds recorded as high as 155 mph.  As it moved northwest across the island,  Maria destroyed much of the island's infrastructure in its path and was responsible for substantial loss of life. The Government of Puerto Rico initially reported that only 64 individuals had died as a result of the storm.  That was widely believed to be a substantial underestimate, prompting several groups to conduct independent studies of the excess mortality due to the storm.  
 
-A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate [@kishore2018mortality], reporting that a more realistic estimate of excess deaths was approximately 4,600. Due to the damage sustained by the information infrastructure used to report deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey in randomly selected households during January and February 2018. In addition to collecting demographic and facility-related data, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
+A team from the Harvard T.H. Chan School of Public Health was among the first to provide a revised estimate [@kishore2018mortality], estimating approximately 4,600. Because the storm damaged the systems used to register deaths, the team could not rely on official records such as death certificates. Instead, they conducted a sample survey in randomly selected households during January and February 2018. In addition to collecting demographic information and data on access to utilities and access to health care, the survey asked how many individuals were living in the household at the beginning of 2017 and how many had died during that year.
 
 The sampling frame for the survey consisted of all households in Puerto Rico, and the study used a multistage stratified design.  The 902 barrios on the island were partitioned into 8 strata based on remoteness (distance to the nearest city).  The team randomly selected 13 barrios from each stratum, then visited 35 randomly selected households in each barrio.  This design targeted 8 × 13 × 35 = 3,640 households.  Surveys were completed in 3,299 households.^[The published paper describes the team's procedure when a household was not occupied or members of a household declined to participate.]
 
@@ -732,7 +748,7 @@ knitr::include_graphics("images/Puerto-Rico-sampling.png")
 knitr::include_graphics("images/Puerto-Rico-rep-sample.jpg")
 ```
 
-From the survey data, the mortality rate in the sampled population between September 20 and December 31  was 14.3 deaths per 1,000 residents.  During the same period in 2016, the mortality rate was 8.8 deaths per 1,000, so the estimated rate was 62% higher (14.3/8.8 = 1.62).  The larger mortality rate was used to estimate the total number of excess deaths on the island.^[The paper provides a measure of the uncertainty in the estimated excess deaths using a method discussed in @sec-inference-foundations.]
+From the survey data, the mortality rate in the sampled population between September 20 and December 31  was 14.3 deaths per 1,000 residents.  During the same period in 2016, the mortality rate was 8.8 deaths per 1,000, so the estimated rate was 62% higher (14.3/8.8 = 1.62).  Applying the difference in rates (14.3 − 8.8 per 1,000) to the island's population gave the estimate of excess deaths.^[The paper provides a measure of the uncertainty in the estimated excess deaths using a method discussed in @sec-inference-foundations.]
 
 **NHANES** The National Health and Nutrition Examination Survey (NHANES), administered by the US Centers for Disease Control and Prevention (US CDC), assesses the health and nutritional status of adults and children in the US. The program began in the 1960s and has been conducted continuously since 1999. Approximately 5,000 adults and children participate annually.
 
@@ -746,7 +762,7 @@ Data are collected using a complex multistage sampling design:
   
   - Stage 4: From sampled households, people are randomly selected. Selected participants are interviewed in their homes and then examined by medical staff in a Mobile Examination Center, a set of specially equipped trailers that travels to each sampled location so that measurements are made under standardized conditions.
   
-The NHANES design includes \index{oversampling} **oversampling**, also called \index{disproportionate sampling} **disproportionate sampling**. Oversampling selects potential participants from specified groups with a higher probability than others, intentionally sampling a larger proportion of individuals from some groups to increase the reliability of estimates for small groups. NHANES oversamples from several groups, including people at or below 130% of the poverty level, certain age groups, and certain race/ethnicity groups. Case weights based on sampling probabilities are used to estimate parameters in the whole population. 
+The NHANES design includes \index{oversampling} **oversampling**, also called \index{disproportionate sampling} **disproportionate sampling**. Oversampling deliberately selects members of some groups with larger probability than others, so that estimates for small groups are more precise. NHANES oversamples from several groups, including people at or below 130% of the poverty level, certain age groups, and certain race/ethnicity groups. Analyses then weight each participant by the inverse of their selection probability, so that estimates reflect the whole population.
 
 Data and documentation from NHANES are available from [National Center for Health Statistics](https://wwwn.cdc.gov/nchs/nhanes/Default.aspx).  
 
