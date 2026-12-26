@@ -5,7 +5,7 @@
 source("_common.R")
 ```
 
-:::{.underconstruction data-latex="}
+:::{.underconstruction data-latex=""}
 
 Incomplete draft.
 
@@ -99,7 +99,6 @@ pdxTrees_parks_sample |>
        color = "Functional Type")
 ```
 
-\index{data!pdxTrees|)}
 
 ## Organizing and classifying data {#sec-data-organization}
 
@@ -1609,7 +1608,7 @@ missing <- all_countries - cc_pairs
 
 When the relationship between explanatory and response variables is linear, a correlation coefficient near 1 or -1 indicate that the linear relationship is a strong one.  But large correlation coefficients can occur in relationships that are not linear, so a correlation coefficient itself does not imply that a relationship is linear.
 
-\index{data!wdi_2022|(}
+\index{data!wdi\_2022|(}
 
 @fig-wdi-2022-income-infant-mortality is a scatterplot of infant mortality vs per-capita income for `r cc_pairs` countries using the dataset `wdi_2022` abstracted from the 2022 World Bank Indicators of economic development. ^[The full data set includes data on `r all_countries` countries, but data on both income and infant mortality was not available for `r missing` countries.]    Infant mortality is calculated as the number of  infant deaths before 1 year of age among 1,000 live births.  Per-capita income is measured in US dollars but is adjusted for the buying power of each currency in its own country, using an economic measure called purchasing power parity. The [`wdi_2022`](http://openintrostat.github.io/openintro/reference/wdi_2022.html)  data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package. 
 
@@ -1720,7 +1719,7 @@ ggplot(df_cc, aes(x = gni_percap, y = infant_mortality_rate)) +
   scale_x_continuous(labels = waiver()) +
   scale_y_continuous(labels = waiver())
 ```
-\index{data!wdi_2022|)}
+\index{data!wdi\_2022|)}
 
 ### More than two variables {#sec-relationships-more-than-two-variables}
 

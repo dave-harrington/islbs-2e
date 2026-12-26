@@ -9,7 +9,7 @@ source("_common.R")
 options(warn = 1)
 ```
 
-:::{.underconstruction data-latex="}
+:::{.underconstruction data-latex=""}
 
 Incomplete draft, possible additions and corrections pending
 
@@ -996,7 +996,7 @@ For a pair of random variables $X$ and $Y$, the \index{conditional distribution}
 
 \begin{onebox}{Conditional distribution}
 
-Suppose in a pair of random variables $(X, Y)$ the value of $X$ is known to be $x$. The conditional distribution $p_{Y|X(y|x)$ is the collection of probabilities
+Suppose in a pair of random variables $(X, Y)$ the value of $X$ is known to be $x$. The conditional distribution $p_{Y|X}(y|x)$ is the collection of probabilities
 \begin{align*}
 P(Y = y_j| X = x) = \frac{P(Y = y_j \text{ and } X = x)}{P(X = x)}
 \end{align*}

@@ -814,23 +814,23 @@ The earlier example showing the calculation for a row proportion points to a gen
 
 Suppose that $A$ = {Age 26 to 45} and $B$ = {Health rating good}. The element in @tbl-gss-age-health-row-prop corresponding to $P(B \mid A)$ can be calculated as
 
-\begin{aligned}
+\begin{align*}
 P(B \mid A) 
   &= \frac{\text{number of outcomes in } (B \text{ and } A)}{\text{number of outcomes in } A} \\
   &= \frac{2180}{4076} \\
   &= 0.535
-\end{aligned}
+\end{align*}
 
 Equivalently, it can also be calculated from the joint probability and the marginal probability of $B$, rather from directly using the counts.
 
-\begin{aligned}
+\begin{align*}
 P(B \mid A) 
   &= \frac{\text{number of outcomes in } (B \text{ and } A) /{\text{total outcomes}}}
           {\text{number of outcomes in } A / {\text{total outcomes}}} \\
   &= \frac{P(B \text{ and } A)}{P(A)} \\
   &= \frac{0.1858}{0.3473} \\
   &= 0.535
-\end{aligned}
+\end{align*}
 
 ::: {.important data-latex=""}
 **Formula for conditional probability.**

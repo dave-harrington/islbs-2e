@@ -1102,9 +1102,11 @@ The geometric distribution in @sec-geometric-dist describes the probability of o
 
 Suppose a research assistant needs to successfully extract RNA from four plant samples before leaving the lab for the day. Yesterday, it took 6 attempts to attain the fourth successful extraction. The last extraction must have been a success; that leaves three successful extractions and two unsuccessful ones that make up the first five attempts. There are ten possible sequences, which are shown in @tbl-rna-extractions.
 
+::: {.content-visible when-format="html"}
 $$
 \newcommand{\succObs}[1]{\color{blue}{\stackrel{#1}{S}}}
 $$
+:::
 
 
 
