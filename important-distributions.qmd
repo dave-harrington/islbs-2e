@@ -1279,7 +1279,7 @@ A small clinic would like to draw a random sample of 10 individuals from their p
 [^important-distributions-406]: \(a\) Let $X$ represent the number of smokers in the sample. $P(X = 6) = \dfrac{{30 \choose 6}{90 \choose 4}}{{120 \choose 10}} = 0.013$. (b) $P(X \geq 2) = 1 - P(X \leq 1) = 1 - P(X = 0) - P(X = 1) = 1 - \dfrac{{30 \choose 0}{90 \choose 10}}{{120 \choose 10}} - \dfrac{{30 \choose 1}{90 \choose 9}}{{120 \choose 10}} = 0.768$. 
 
 
-## Chapter review {#sec-chp4-review}
+## Chapter review {#sec-chp5-review}
 
 ### Summary
 
@@ -1295,5 +1295,5 @@ make_terms_table(terms_chp_4)
 
 \clearpage
 
-## Exercises {#sec-chp4-exercises}
+## Exercises {#sec-chp5-exercises}
 
