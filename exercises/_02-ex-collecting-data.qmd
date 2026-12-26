@@ -283,7 +283,7 @@ study?
   
 <!-- new problem -->
 
-**Massachusetts forests** The US Forest Service maintains an inventory of the nation's forests.  As part of that mandate it collects random samples of trees from forested areas.  The left panel of the figure below is a map of Massachusetts with its 14 counties color coded and with a grid overlay.  The right panel is a map of forest types in the state from [a state-sponsored website](https://www.mass.gov/guides/forestry-in-massachusetts).  Suppose the Forest Service decides to use county boundaries in its sampling frame.  Discuss the advantages of:
+**Massachusetts forests** The US Forest Service maintains an inventory of the nation's forests.  As part of that mandate it collects random samples of trees from forested areas.  The left panel of the figure below is a map of Massachusetts with its 14 counties color coded.  The right panel is a map of forest types in the state from [a state-sponsored website](https://www.mass.gov/guides/forestry-in-massachusetts).  Suppose the Forest Service decides to use county boundaries in its sampling frame.  Discuss the advantages of:
 
    a. Clustering by county, sampling 4 counties then taking an SRS within each county.
 
@@ -294,7 +294,7 @@ study?
 ```{r}
 #| label: fig-ma-forests
 #| out-width: 60%
-#| fig-cap: "Massachusetts counties with a grid overlay (left) and forest types in the state (right)."
+#| fig-cap: "Massachusetts counties (left) and forest types in the state (right)."
 #| fig-alt: !expr |
 #|   c("Map of Massachusetts showing its 14 counties in different colors, each with its county seat marked. From west to east, Berkshire County spans the western edge of the state; Franklin, Hampshire, and Hampden lie in the Connecticut River valley; Worcester covers the center; Middlesex, Essex, Suffolk, and Norfolk surround Boston in the east; Bristol and Plymouth lie to the southeast; Barnstable covers Cape Cod; and the islands of Dukes and Nantucket lie off the south coast.",
 #|     "Map of forest types in Massachusetts, shaded by ecoregion. Spruce, fir, and northern hardwoods form a small patch in the northwest. Northern hardwoods, hemlock, and white pine cover much of the western edge. Transition hardwoods, white pine, and hemlock cover a broad band across the north-central part of the state. Central hardwoods, hemlock, and white pine cover the south-central, eastern, and coastal regions, including Cape Cod and the islands. Pitch pine and oak cover a small area in the southeast.")
