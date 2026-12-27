@@ -40,6 +40,7 @@ islbs.Rproj
 .vscode/
 exercises/*.html
 exercises/*_files/
+/*_files/
 
 # Large raw data (exceeds GitHub 100 MB limit)
 data/WVS_Cross-National_Wave_7_Rdata_v6_0.rdata
