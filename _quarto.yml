@@ -70,7 +70,6 @@ format:
       - openany
     pdf-engine: xelatex
     biblio-style: apalike
-    keep-tex: true
     block-headings: false
     top-level-division: chapter
     fig-dpi: 300
