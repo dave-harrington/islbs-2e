@@ -409,18 +409,18 @@ crabs |>
 # for illustrating sample mean median
 # population mean mu and sd sigma calculated in code fetching data
 
-x <- pdxTrees_parks_sample$Carbon_Storage_lb
+x <- pdxTrees_parks_sample$Carbon_Sequestration_lb
 x1 <- x[1]
 x2 <- x[2]
 x3 <- x[3]
 xl <- x[length(x)]
-m <- round(mean(x),2)
+m <- round(mean(x), 1)
 M <- median(x)
 l <- length(x)
 sorted <- sort(x)
 middle_low <- sorted[250]
 middle_high <- sorted[251]
-q_90 <-  quantile(pdxTrees_parks_sample$Carbon_Storage_lb, probs = 0.90)
+q_90 <- quantile(x, probs = 0.90)
 
 #  for illustrating var and sd
 d1 <- x1 - m
@@ -437,8 +437,8 @@ dl_sq  <-  round(dl^2, 2)
 
 sd_den = length(x) - 1
 
-q <- round(sd(x), 2)
-q2 <- round(var(x), 2)
+q <- round(sd(x), 1)
+q2 <- round(var(x), 1)
 
 
 
@@ -447,11 +447,11 @@ q2 <- round(var(x), 2)
 
 Recall that the distribution of a numerical variable is its collection of its values. The \index{mean} **mean** of the distribution is its numerical average; for a generic variable $x$ it is denoted by $\overline{x}$. If you were asked to guess one value from a distribution you would probably guess the mean. For that reason the mean is one measure of the center of a distribution.  It is not the only measure; another measure (the median) is introduced later.
 
-The average carbon storage in this sample of `r portland_size` trees is calculated by summing all the storage values and dividing by the total number of trees, as illustrated below.
+The average amount of carbon sequestered annually by the `r portland_size` trees in this sample is calculated by summing all the sequestration values and dividing by the total number of trees, as illustrated below.
 
 
 \begin{align*}
-\overline{x} =& \frac{`r x1` + `r x2` + `r x3` \cdots + `r xl`}{`r l`} = `r m`\,\textrm{lbs}.
+\overline{x} =& \frac{`r x1` + `r x2` + `r x3` \cdots + `r xl`}{`r l`} = `r m`\,\textrm{lbs per year}.
 \end{align*}
 
 
@@ -465,7 +465,7 @@ terms_chp_1 <- c(terms_chp_1, c("mean",
 ```
 The \index{standard deviation} **standard deviation** of $x$ is (loosely speaking) the average distance of the values of $x$ from the mean.  
 
-The distance of an observation from the mean is its \index{deviation} **deviation**. The deviations for the 1^st^, 2^nd^, 3^rd^, and 500^th^ observations of carbon storage are:\begin{align*}
+The distance of an observation from the mean is its \index{deviation} **deviation**. The deviations for the 1^st^, 2^nd^, 3^rd^, and 500^th^ observations of carbon sequestration are:\begin{align*}
 x_1-\overline{x} &= `r x1` - `r m` = `r x1 - m` \hspace{5mm}\text{ } \\
 x_2-\overline{x} &= `r x2` - `r m` = `r x2 - m` \\
 x_3-\overline{x} &= `r x3` - `r m` = `r x3 - m` \\
@@ -473,22 +473,22 @@ x_3-\overline{x} &= `r x3` - `r m` = `r x3 - m` \\
 x_{500}-\overline{x} &= `r xl` - `r m` = `r xl - m`
 \end{align*}
 
-The units for these four values are lbs.
+The units for these four values are lbs per year.
 
-The \index{variance} **variance** is the average of the squares of these deviations, denoted by $s^2$. For carbon storage,
+The \index{variance} **variance** is the average of the squares of these deviations, denoted by $s^2$. For carbon sequestration,
 
 \begin{align*}
 s^2 &= \frac{`r d1`^2 + (`r d2`)^2 + (`r d3`)^2 + \cdots + (`r dl`)^2}{`r sd_den`} \\
-&= `r comma(q2)`.
+&= `r q2`.
 \end{align*}
 
-The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case lb^2^.  
+The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case (lbs per year)^2^.  
 
 The deviations are squared so that observations either below or above the mean contribute positively.
 
 The \index{standard deviation} **standard deviation** $s$ is the square root of the variance and so has the same units of measurement of the variable.
 $$
-s=\sqrt{`r q2`} = `r q` \,\textrm{lbs}.
+s=\sqrt{`r q2`} = `r q` \,\textrm{lbs per year}.
 $$
 
 ::: {.important data-latex=""}
@@ -533,7 +533,7 @@ More robust measures of center and spread are based on dividing a distribution i
 
 The upper and lower halves of the data are then split by their respective medians.   Twenty-five percent of the values are below the median of the lower half; it is the 25^th^ percentile or first quartile of the distribution, labeled $Q_1$.  The middle value of the upper half is the 75^th^ percentile since 50% are below the median another 25% are between median and the upper split.  It is labeled $Q_3$. [^intro-to-data-4]
 
-[^intro-to-data-4]: An $\alpha$^th^ **percentile** \index{percentile} is the number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Storage_lb` (`r q_90`) is larger than 90% of the carbon values and smaller than 10%.
+[^intro-to-data-4]: An $\alpha$^th^ **percentile** \index{percentile} is the number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Sequestration_lb` (`r q_90` lbs per year) is larger than 90% of the sequestration values and smaller than 10%.
 
 The median is a robust measure of location, since large or small values usually have little effect on the middle value.  In the simple dataset (2, 4, 6, 8, 10) used earlier replacing 10 by 40 does not change the median, nor does replacing 2 by -20, for instance.  
 
@@ -549,23 +549,34 @@ terms_chp_1 <- c(terms_chp_1,
 ```{r describing-trees-five-num-summary, include=FALSE}
 # values for text below
 # 
-cs_lb <- pdxTrees_parks_sample$Carbon_Storage_lb
+cs_lb <- pdxTrees_parks_sample$Carbon_Sequestration_lb
 min_nr <- min(cs_lb)
-min_r <- round(min_nr, 0)
+min_r <- round(min_nr, 1)
 max_r <- round(max(cs_lb), 0)
 med <- median(cs_lb)
-q1_r <- round(quantile(cs_lb, probs = 0.25), 0)
-q3_r <- round(quantile(cs_lb, probs = 0.75), 0)
+q1_r <- round(quantile(cs_lb, probs = 0.25), 1)
+q3_r <- round(quantile(cs_lb, probs = 0.75), 1)
 iqr_r <- q3_r - q1_r
-m_r <- round(mean(cs_lb),1)
+m_r <- round(mean(cs_lb), 1)
 lower_w <- q1_r - 1.5 * iqr_r
 upper_w <- q3_r + 1.5 * iqr_r
+upper_outer <- q3_r + 3.0 * iqr_r
+
+# counts used in the box plot worked example
+n_mild <- sum(cs_lb > upper_w & cs_lb <= upper_outer)
+n_extreme <- sum(cs_lb > upper_outer)
+n_over_100 <- sum(cs_lb > 100)
+n_le_20 <- sum(cs_lb <= 20)
+n_le_40 <- sum(cs_lb <= 40)
+n_over_80 <- sum(cs_lb > 80)
+# height of the left-most bar in the density-scaled histogram (bin width 20)
+dens_first_bin <- n_le_20 / (portland_size * 20)
 
 
 ```
-In the Portland tree sample, there are `r portland_size` trees. After the carbon storage values have been sorted in ascending order, the median `r med` is the average of the observations in rows 250 and 251 , `r middle_low` and `r middle_high` respectively. The first and third quartiles of the distribution of carbon storage are $Q_1 = `r q1_r`$ and $Q_3 = `r q3_r`$.  The units of all these measurements are lbs.
+In the Portland tree sample, there are `r portland_size` trees. After the carbon sequestration values have been sorted in ascending order, the median `r format(med, nsmall = 2)` is the average of the observations in rows 250 and 251, `r middle_low` and `r format(middle_high, nsmall = 1)` respectively. The first and third quartiles of the distribution of carbon sequestration are $Q_1 = `r q1_r`$ and $Q_3 = `r format(q3_r, nsmall = 1)`$. The units of all these measurements are lbs per year.
 
-The \index{five number summary} **five number summary** provides a compact display summary statistics of a distribution.  It shows the largest and smallest observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Storage_lb`.  These 500 trees store an impressive amount of carbon, ranging from `r min_nr` to approximately `r max_r`lbs! The median `r med`lbs splits the data in half: 50% of these trees store at least `r med`lbs of carbon. The middle 50% of the trees store between `r q1_r` lbs and `r q3_r` lbs of carbon. 
+The \index{five number summary} **five number summary** provides a compact display summary statistics of a distribution.  It shows the largest and smallest observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Sequestration_lb`. Each year, these 500 trees remove between `r min_nr` and approximately `r max_r` lbs of carbon from the atmosphere. The median `r format(med, nsmall = 2)` lbs splits the data in half: 50% of these trees sequester at least `r format(med, nsmall = 2)` lbs of carbon per year. The middle 50% of the trees sequester between `r q1_r` and `r format(q3_r, nsmall = 1)` lbs of carbon per year.
 
 ```{r }
 #| include: false
@@ -578,17 +589,16 @@ terms_chp_1 <- c(terms_chp_1, c("percentile",
 ```{r}
 #| label: tbl-trees-five-num-summ-carbon
 #| tbl-cap: |
-#|   The five number summary and the mean for carbon storage values in Portland tree data.  All measurements are in lbs (pounds).
+#|   The five number summary for carbon sequestration values in the Portland tree data.  All measurements are in lbs (pounds) per year.
 #| tbl-pos: H
-summ_stat_portland_trees<- pdxTrees_parks_sample |> 
+summ_stat_portland_trees <- pdxTrees_parks_sample |>
   summarize(
-    Minimum = min(Carbon_Storage_lb),
-    `First Quartile (Q1)` = quantile(Carbon_Storage_lb, probs = 0.25),
-    Median = median(Carbon_Storage_lb),
-##    Mean = mean(Carbon_Storage_lb),
-    `Third Quartile (Q3)` = quantile(Carbon_Storage_lb, probs = 0.75),
-    Maximum = max(Carbon_Storage_lb)
-  ) 
+    Minimum = min(Carbon_Sequestration_lb),
+    `First Quartile (Q1)` = quantile(Carbon_Sequestration_lb, probs = 0.25),
+    Median = median(Carbon_Sequestration_lb),
+    `Third Quartile (Q3)` = quantile(Carbon_Sequestration_lb, probs = 0.75),
+    Maximum = max(Carbon_Sequestration_lb)
+  )
 
 summ_stat_portland_trees |> 
   mutate(across(where(is.numeric), ~ num(., digits = 1))) |> 
@@ -603,6 +613,58 @@ summ_stat_portland_trees |>
 
 ```
 
+
+```{r storage-summary-stats, include=FALSE}
+# carbon storage values for the guided practice exercises in this section
+st_lb <- pdxTrees_parks_sample$Carbon_Storage_lb
+st_q1 <- round(quantile(st_lb, probs = 0.25), 0)
+st_med <- round(median(st_lb), 0)
+st_q3 <- round(quantile(st_lb, probs = 0.75), 0)
+st_max <- round(max(st_lb), 0)
+st_mean <- round(mean(st_lb), 0)
+st_iqr <- st_q3 - st_q1
+st_lower_inner <- st_q1 - 1.5 * st_iqr
+st_upper_inner <- st_q3 + 1.5 * st_iqr
+st_upper_outer <- st_q3 + 3.0 * st_iqr
+st_n_mild <- sum(st_lb > st_upper_inner & st_lb <= st_upper_outer)
+st_n_extreme <- sum(st_lb > st_upper_outer)
+st_min_extreme <- min(st_lb[st_lb > st_upper_outer])
+st_n_over_15000 <- sum(st_lb > 15000)
+st_n_12000 <- sum(st_lb >= 12000)
+st_n_le_2000 <- sum(st_lb <= 2000)
+```
+
+::: {.guidedpractice data-latex=""}
+The variable `Carbon_Storage_lb` is the total amount of carbon stored in a tree, accumulated over its lifetime, rather than the amount sequestered in a single year. @tbl-trees-five-num-summ-storage shows its five number summary. How do the median and interquartile range of carbon storage compare to those of carbon sequestration in @tbl-trees-five-num-summ-carbon? Why are the storage values so much larger?[^intro-to-data-storage-1]
+:::
+
+[^intro-to-data-storage-1]: The median carbon storage is `r comma(st_med)` lbs and the IQR is `r comma(st_q3)` $-$ `r comma(st_q1)` = `r comma(st_iqr)` lbs, compared with a median of `r format(med, nsmall = 2)` lbs per year and an IQR of `r iqr_r` lbs per year for carbon sequestration. Storage is the carbon a tree has accumulated over its whole life, so it is many times larger than the amount the tree adds in one year.
+
+```{r}
+#| label: tbl-trees-five-num-summ-storage
+#| tbl-cap: |
+#|   The five number summary for carbon storage values in the Portland tree data.  All measurements are in lbs (pounds).
+#| tbl-pos: H
+pdxTrees_parks_sample |>
+  summarize(
+    Minimum = min(Carbon_Storage_lb),
+    `First Quartile (Q1)` = quantile(Carbon_Storage_lb, probs = 0.25),
+    Median = median(Carbon_Storage_lb),
+    `Third Quartile (Q3)` = quantile(Carbon_Storage_lb, probs = 0.75),
+    Maximum = max(Carbon_Storage_lb)
+  ) |>
+  mutate(across(where(is.numeric), ~ num(., digits = 1))) |>
+  kbl(
+    linesep = "",
+    booktabs = TRUE,
+    align = "rrrrr",
+    digits = 2
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    latex_options = c("striped")
+  )
+```
 
 The \index{interquartile range} **interquartile range** is the distance between the first and third quartile ($Q_3 - Q_1$). The IQR is the measures the spread of the middle 50% of the observations.
 
@@ -639,53 +701,64 @@ In addition to giving the range of the middle 50% of a distribution, the IQR is 
 
 ::: {.workedexample data-latex=""}
 
-Does the carbon storage distribution have outliers or extreme outliers?
+Does the carbon sequestration distribution have outliers or extreme outliers?
 
 ------------------------------------------------------------------------
 
-The inner fences in the carbon storage data are 
-$$Q_1 - 1.5 \times \textrm{IQR} = `r q1_r` - 1.5\times `r iqr_r` = `r lower_w` \text{ and},$$
-$$Q_3 + 1.5 \times \textrm{IQR} = `r q3_r` + 1.5\times `r iqr_r` = `r upper_w`$$.  
-Since the lower inner fence is negative and carbon storage cannot be less than zero there are no small outliers.  The maximum  value is `r summ_stat_portland_trees$Maximum` (@tbl-trees-five-num-summ-carbon), so there is at least one outlier.  
+The inner fences in the carbon sequestration data are
+$$Q_1 - 1.5 \times \textrm{IQR} = `r q1_r` - 1.5\times `r iqr_r` = `r lower_w` \text{ and}$$
+$$Q_3 + 1.5 \times \textrm{IQR} = `r format(q3_r, nsmall = 1)` + 1.5\times `r iqr_r` = `r upper_w`.$$
+Since the lower inner fence is negative and carbon sequestration cannot be less than zero, there are no small outliers. The maximum value is `r format(summ_stat_portland_trees$Maximum, nsmall = 1)` (@tbl-trees-five-num-summ-carbon), so there is at least one outlier.
 
-Are there extreme outliers?  The upper outer fence is 
-$$`r q3_r` + 3.0\times `r iqr_r` = `r q3_r + 3.0 * iqr_r`,$$
+Are there extreme outliers? The upper outer fence is
+$$`r format(q3_r, nsmall = 1)` + 3.0\times `r iqr_r` = `r format(upper_outer, nsmall = 1)`,$$
 so there is at least one extreme outlier as well.
 
 :::
+
+::: {.guidedpractice data-latex=""}
+Use the five number summary in @tbl-trees-five-num-summ-storage to calculate the inner and outer fences for carbon storage, rounding the quartiles to the nearest lb. Does the distribution of carbon storage have outliers or extreme outliers?[^intro-to-data-storage-2]
+:::
+
+[^intro-to-data-storage-2]: With $Q_1 = `r comma(st_q1)`$ and $Q_3 = `r comma(st_q3)`$, the IQR is `r comma(st_iqr)` lbs. The inner fences are `r comma(st_q1)` $- 1.5 \times$ `r comma(st_iqr)` = `r comma(st_lower_inner)` and `r comma(st_q3)` $+ 1.5 \times$ `r comma(st_iqr)` = `r comma(st_upper_inner)`, and the upper outer fence is `r comma(st_q3)` $+ 3.0 \times$ `r comma(st_iqr)` = `r comma(st_upper_outer)`. The lower fences are negative, so there are no small outliers. The maximum, `r comma(st_max)` lbs, is beyond the upper outer fence, so there is at least one extreme outlier.
 
 Summary statistics based on the mean and standard deviation or on the median and IQR provide concise summaries of a distribution, but convey little information about its appearance.  Graphical summaries are used for that.
 
 **Graphical summaries of numerical data**
 
-A \index{box plot} **box plot** is a visual display of the information in the five-number summary. @fig-trees-carbon-boxplot is a boxplot of the carbon storage distribution.
+A \index{box plot} **box plot** is a visual display of the information in the five-number summary. @fig-trees-carbon-boxplot is a box plot of the carbon sequestration distribution.
 
 ```{r carbon-boxplot}
 #| label: fig-trees-carbon-boxplot
-#| fig-cap: Boxplot of `Carbon_Storage_lb` from the Portland trees data.
+#| fig-cap: Box plot of `Carbon_Sequestration_lb` from the Portland trees data.
 #| fig-alt: |
+#|   A box plot of annual carbon sequestration in lbs. The box spans about 11 to 40 lbs,
+#|   the upper whisker ends near 84 lbs, mild outliers above it are dots, and
+#|   four extreme outliers above 128 lbs are asterisks.
 #| fig-asp: 0.3
 #| layout-ncol: 1
 
-q1 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.25)
-q3 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.75)
+q1 <- quantile(pdxTrees_parks_sample$Carbon_Sequestration_lb, 0.25)
+q3 <- quantile(pdxTrees_parks_sample$Carbon_Sequestration_lb, 0.75)
 iqr <- q3 - q1
 
 # mild: beyond the inner fences; extreme: beyond the outer fences
 outliers_df <- pdxTrees_parks_sample |>
   mutate(
     outlier_type = case_when(
-      Carbon_Storage_lb < q1 - 3 * iqr | Carbon_Storage_lb > q3 + 3 * iqr ~ "extreme",
-      Carbon_Storage_lb < q1 - 1.5 * iqr | Carbon_Storage_lb > q3 + 1.5 * iqr ~ "mild"
+      Carbon_Sequestration_lb < q1 - 3 * iqr |
+        Carbon_Sequestration_lb > q3 + 3 * iqr ~ "extreme",
+      Carbon_Sequestration_lb < q1 - 1.5 * iqr |
+        Carbon_Sequestration_lb > q3 + 1.5 * iqr ~ "mild"
     )
   ) |>
   filter(!is.na(outlier_type))
 
-ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb)) +
   geom_boxplot(outlier.shape = NA) +
   geom_point(
     data = outliers_df,
-    aes(x = Carbon_Storage_lb, y = 0, shape = outlier_type),
+    aes(x = Carbon_Sequestration_lb, y = 0, shape = outlier_type),
     size = 2.5
   ) +
   scale_shape_manual(values = c(mild = 16, extreme = 8), guide = "none") +
@@ -694,8 +767,8 @@ ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
     axis.text.y = element_blank(),
     axis.ticks.y = element_blank()
   ) +
-  labs(x = "Carbon Storage (lbs)") +
-  scale_x_continuous(breaks = seq(0, 18000, 2000))
+  labs(x = "Carbon sequestration (lbs per year)") +
+  scale_x_continuous(breaks = seq(0, 180, 20))
 ```
 In a box plot, the interquartile range is represented by a rectangle extending from the first to the third quartile, and the rectangle is split by the median (second quartile). The whiskers extending from first and third quartiles reach toward the fences ($Q_1 - 1.5\times \textrm{IQR}$ and $Q_3 + 1.5\times \textrm{IQR}$) but do not generally stop at  the fences.  They stop at the last observed data point inside the upper and lower fences, so always end at observed data points. Outliers are shown as dots and extreme outliers as stars (*).
 
@@ -706,11 +779,11 @@ Describe the information in the box plot that is not visible in the five number 
 ------------------------------------------------------------------------
 
 
-* The data has 17 mild outliers and 10 extreme ones, all above 11,000 lbs, which matches the earlier calculation showing  at least one extreme outlier.
+* The data have `r n_mild` mild outliers and `r n_extreme` extreme outliers. The extreme outliers are all above the upper outer fence of `r format(upper_outer, nsmall = 1)` lbs per year, which matches the earlier calculation showing at least one extreme outlier.
 
-* In this sample of 500 trees, two are storing approximately 16,000 lbs of carbon or 8 tons!
+* In this sample of 500 trees, one tree sequesters approximately `r max_r` lbs of carbon per year, more than four times the third quartile ($`r max_r` / `r format(q3_r, nsmall = 1)` = `r round(max_r / q3_r, 1)`$).
 
-* There are 8 trees storing 6 or more tons of carbon.
+* There are `r n_over_100` trees sequestering more than 100 lbs of carbon per year.
 
 * The distribution is "lop sided".  There are many more values above the center than below  it.  In statistical terms, the distribution is \index{skewed distribution} **skewed**.
 
@@ -722,13 +795,65 @@ Loosely speaking, the tails of a distribution consist values distant from the ce
 
 
 
-@fig-trees-carbon-beeswarm-boxplot shows an aptly named **beeswarm plot** \index{beeswarm plot} in the upper panel with the earlier box plot in the lower panel.  Just as in the box plot, horizontal axis shows values of carbon storage. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as carbon storage increases and the number of observations decreases.  
+@fig-trees-carbon-beeswarm-boxplot shows an aptly named **beeswarm plot** \index{beeswarm plot} in the upper panel with the earlier box plot in the lower panel.  Just as in the box plot, the horizontal axis shows values of carbon sequestration. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as carbon sequestration increases and the number of observations decreases.  
 
 
-It highlights an interesting feature of the distribution of stored carbon.  There are many trees storing relatively smaller amounts of carbon (less than 2,000lbs), but a few with very large amounts such as 8,000lbs and some even greater than 14,000lbs. Averages are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the variance of `Carbon_Storage_lb`, as well as why the mean is larger than the median.
+It highlights an interesting feature of the distribution of sequestered carbon.  There are many trees sequestering relatively small amounts of carbon (`r n_le_20` of the `r portland_size` trees sequester 20 lbs or less per year), but a few sequester very large amounts, such as the `r n_over_100` trees above 100 lbs per year and one near `r max_r` lbs. Averages are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the variance of `Carbon_Sequestration_lb`, as well as why the mean (`r m_r` lbs per year) is larger than the median (`r format(med, nsmall = 2)` lbs per year).
 
 ```{r}
 #| label: fig-trees-carbon-beeswarm-boxplot
+#| fig-cap: Distribution of `Carbon_Sequestration_lb` from the Portland trees data.
+#| fig-subcap:
+#|   - Beeswarm plot
+#|   - Box plot
+#| fig-alt: |
+#|   Two plots showing the same variable, annual carbon sequestration in lbs. The upper
+#|   image is a beeswarm plot, the lower is a box plot in which mild outliers are dots and
+#|   extreme outliers are asterisks.
+#| fig-asp: 0.3
+#| layout-ncol: 1
+
+# same horizontal scale in both panels so they line up
+carbon_x_scale <- scale_x_continuous(
+  limits = c(0, 180),
+  breaks = seq(0, 180, 20)
+)
+no_y_axis <- theme(
+  axis.title.y = element_blank(),
+  axis.text.y = element_blank(),
+  axis.ticks.y = element_blank()
+)
+
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb, y = 0)) +
+  geom_quasirandom(method = "pseudorandom", orientation = "y") +
+  carbon_x_scale +
+  labs(x = NULL) +
+  no_y_axis
+
+# outliers_df was computed for the box plot in @fig-trees-carbon-boxplot
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_point(
+    data = outliers_df,
+    aes(x = Carbon_Sequestration_lb, y = 0, shape = outlier_type),
+    size = 2.5
+  ) +
+  scale_shape_manual(values = c(mild = 16, extreme = 8), guide = "none") +
+  carbon_x_scale +
+  labs(x = "Carbon sequestration (lbs per year)") +
+  no_y_axis
+```
+
+
+
+::: {.guidedpractice data-latex=""}
+@fig-trees-storage-beeswarm-boxplot shows a beeswarm plot and a box plot of carbon storage. Describe the distribution of carbon storage. How does its shape compare to the distribution of carbon sequestration in @fig-trees-carbon-beeswarm-boxplot?[^intro-to-data-storage-3]
+:::
+
+[^intro-to-data-storage-3]: There are `r st_n_mild` mild outliers and `r st_n_extreme` extreme outliers; the extreme outliers are all above the upper outer fence of `r comma(st_upper_outer)` lbs, the smallest being `r comma(round(st_min_extreme))` lbs. The number of trees storing more than 15,000 lbs of carbon (about 8 tons) is `r st_n_over_15000`, and `r st_n_12000` trees store at least 12,000 lbs (6 tons). Like carbon sequestration, carbon storage is strongly right-skewed, with the mean (`r comma(st_mean)` lbs) larger than the median (`r comma(st_med)` lbs). The right tail of carbon storage is longer relative to the center of the distribution: the largest value is `r round(st_max / st_q3, 1)` times the third quartile, compared with `r round(max_r / q3_r, 1)` times for sequestration, and there are more extreme outliers (`r st_n_extreme` compared with `r n_extreme`).
+
+```{r}
+#| label: fig-trees-storage-beeswarm-boxplot
 #| fig-cap: Distribution of `Carbon_Storage_lb` from the Portland trees data.
 #| fig-subcap:
 #|   - Beeswarm plot
@@ -741,32 +866,29 @@ It highlights an interesting feature of the distribution of stored carbon.  Ther
 #| layout-ncol: 1
 
 # same horizontal scale in both panels so they line up
-carbon_x_scale <- scale_x_continuous(
+storage_x_scale <- scale_x_continuous(
   limits = c(0, 16500),
   breaks = seq(0, 16000, 2000)
-)
-no_y_axis <- theme(
-  axis.title.y = element_blank(),
-  axis.text.y = element_blank(),
-  axis.ticks.y = element_blank()
 )
 
 ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb, y = 0)) +
   geom_quasirandom(method = "pseudorandom", orientation = "y") +
-  carbon_x_scale +
+  storage_x_scale +
   labs(x = NULL) +
   no_y_axis
 
-q1 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.25)
-q3 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.75)
-iqr <- q3 - q1
+st_box_q1 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.25)
+st_box_q3 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.75)
+st_box_iqr <- st_box_q3 - st_box_q1
 
 # mild: beyond the inner fences; extreme: beyond the outer fences
-outliers_df <- pdxTrees_parks_sample |>
+storage_outliers_df <- pdxTrees_parks_sample |>
   mutate(
     outlier_type = case_when(
-      Carbon_Storage_lb < q1 - 3 * iqr | Carbon_Storage_lb > q3 + 3 * iqr ~ "extreme",
-      Carbon_Storage_lb < q1 - 1.5 * iqr | Carbon_Storage_lb > q3 + 1.5 * iqr ~ "mild"
+      Carbon_Storage_lb < st_box_q1 - 3 * st_box_iqr |
+        Carbon_Storage_lb > st_box_q3 + 3 * st_box_iqr ~ "extreme",
+      Carbon_Storage_lb < st_box_q1 - 1.5 * st_box_iqr |
+        Carbon_Storage_lb > st_box_q3 + 1.5 * st_box_iqr ~ "mild"
     )
   ) |>
   filter(!is.na(outlier_type))
@@ -774,17 +896,15 @@ outliers_df <- pdxTrees_parks_sample |>
 ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
   geom_boxplot(outlier.shape = NA) +
   geom_point(
-    data = outliers_df,
+    data = storage_outliers_df,
     aes(x = Carbon_Storage_lb, y = 0, shape = outlier_type),
     size = 2.5
   ) +
   scale_shape_manual(values = c(mild = 16, extreme = 8), guide = "none") +
-  carbon_x_scale +
-  labs(x = "Carbon Storage (lbs)") +
+  storage_x_scale +
+  labs(x = "Carbon storage (lbs)") +
   no_y_axis
 ```
-
-
 
 ```{r}
 #| include: false
@@ -797,7 +917,7 @@ terms_chp_1 <- c(terms_chp_1, c("beeswarm plot",
 
 
 
-A \index{histogram} **histogram** provides a balance between the detail of a beeswarm plot and the compact summary of a box plot. In a histogram, observations are grouped into bins and the height of a bar above each bin is the number of observations in the bin. @fig-trees-carbon-histogram is a histogram showing the distribution of `Carbon_Storage_lb`. The width of each bin is 2,000 lbs, and the bins correspond to the intervals (0, 2000], (2,000, 4,000], $\ldots$, (16,000, 18,000]. The intervals are open on the left and closed on the right; so, for example, a tree storing 2,000 lbs. would be counted in the first bin.[^intro-to-data-5] The number of observations in each bin is shown at the top of the bars.
+A \index{histogram} **histogram** provides a balance between the detail of a beeswarm plot and the compact summary of a box plot. In a histogram, observations are grouped into bins and the height of a bar above each bin is the number of observations in the bin. @fig-trees-carbon-histogram is a histogram showing the distribution of `Carbon_Sequestration_lb`. The width of each bin is 20 lbs per year, and the bins correspond to the intervals (0, 20], (20, 40], $\ldots$, (160, 180]. The intervals are open on the left and closed on the right; so, for example, a tree sequestering 20 lbs per year would be counted in the first bin.[^intro-to-data-5] The number of observations in each bin is shown at the top of the bars.
 
 [^intro-to-data-5]: The default interval for the histogram in R is open on the left, closed on the right. This can be adjusted if desired.
 
@@ -813,48 +933,56 @@ terms_chp_1 <- c(terms_chp_1, c("box plots",
 ```{r trees-carbon-histogram}
 #| label: fig-trees-carbon-histogram
 #| fig-cap: |
-#|   A histogram of `Carbon_Storage_lb` in the Portland trees data.  The histogram shows the
-#|   few carbon storage values discussed earlier.
+#|   A histogram of `Carbon_Sequestration_lb` in the Portland trees data.  The histogram shows the
+#|   few large carbon sequestration values discussed earlier.
 #| fig-alt: | 
-#|   A histogram of `Carbon_Storage_lb` in the Portland trees data.  The histogram shows the
-#|   few large carbon storage values  discussed earlier.
-#|   
+#|   A histogram of `Carbon_Sequestration_lb` in the Portland trees data, with bins 20 lbs
+#|   wide. The counts fall steadily from 212 trees in the first bin, and only a few trees
+#|   sequester more than 100 lbs per year.
 #| fig-asp: 0.6
 
-ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
-  geom_histogram(breaks = seq(0, 18000, 2000), 
-                 closed = "right") +
-  stat_bin(breaks = seq(0, 18000, 2000), 
-           aes(label = ..count..), 
-           geom = "text", vjust = -0.5) +
-  labs(x = "Carbon storage (lbs)", y = "Count") +
-  scale_x_continuous(
-    breaks = seq(0, 18000, 2000)
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb)) +
+  geom_histogram(
+    breaks = seq(0, 180, 20),
+    closed = "right"
   ) +
-  scale_y_continuous(breaks = seq(0, 300, 50),
-                     expand = expansion(mult = c(0, 0.1)))
+  stat_bin(
+    breaks = seq(0, 180, 20),
+    closed = "right",
+    aes(label = after_stat(count)),
+    geom = "text", vjust = -0.5
+  ) +
+  labs(x = "Carbon sequestration (lbs per year)", y = "Count") +
+  scale_x_continuous(breaks = seq(0, 180, 20)) +
+  scale_y_continuous(
+    breaks = seq(0, 250, 50),
+    expand = expansion(mult = c(0, 0.1))
+  )
 ```
 
-Histograms provide a view of the \index{data density} **data density**. Taller bars indicate more frequent observations, while shorter bars represent relatively rare observations. @fig-trees-carbon-histogram shows that most of trees store between 0 and 4,000 lbs of carbon, as was seen in @fig-trees-carbon-beeswarm, and fewer trees store more than 8,000 lbs.
+Histograms provide a view of the \index{data density} **data density**. Taller bars indicate more frequent observations, while shorter bars represent relatively rare observations. @fig-trees-carbon-histogram shows that most trees sequester between 0 and 40 lbs of carbon per year (`r n_le_40` of the `r portland_size` trees), as was seen in @fig-trees-carbon-beeswarm-boxplot, and that relatively few trees (`r n_over_80`) sequester more than 80 lbs per year.
 
 Histograms show the shape of a distribution. The tails of a \index{symmetric distribution} **symmetric distribution** are approximately equal, with data trailing off from the center roughly equally in both directions. Asymmetry arises when one tail of the distribution is longer than the other. A distribution is said to be \index{right-skewed} **right-skewed** when data trail off to the right, and \index{left-skewed} **left-skewed** when data trail off to the left. @fig-trees-carbon-histogram shows a right skewed distribution.
 
-To show data density directly, histograms are sometimes re-scaled so that the total area above bins (the sum of the width $\times$ height of the bars) adds to 1, and the label of the vertical axis corresponds to the height of the re-scaled bars. For instance, the area under the left-most bin is slightly larger than (2000)(0.0003) = 0.60, so the proportion of the data in the interval (0, 2000) is at least 0.60. More than 60% of the carbon storage values are $\leq$2000 lbs.
+To show data density directly, histograms are sometimes re-scaled so that the total area above bins (the sum of the width $\times$ height of the bars) adds to 1, and the label of the vertical axis corresponds to the height of the re-scaled bars. In @fig-trees-carbon-histogram-density, the height of the left-most bar is `r format(round(dens_first_bin, 4), nsmall = 4)`, so its area is (20)(`r format(round(dens_first_bin, 4), nsmall = 4)`) = `r round(20 * dens_first_bin, 3)`. The proportion of the data in the interval (0, 20] is `r round(20 * dens_first_bin, 3)`: `r 100 * round(20 * dens_first_bin, 3)`% of the trees sequester at most 20 lbs of carbon per year (`r n_le_20` of `r portland_size`).
 
 ```{r trees-carbon-histogram-density}
 #| label: fig-trees-carbon-histogram-density
 #| fig-cap: |
-#|   A histogram of `Carbon_Storage_lb` in the Portland trees data.  The histogram shows the data density directly.
+#|   A histogram of `Carbon_Sequestration_lb` in the Portland trees data.  The histogram shows the data density directly.
+#| fig-alt: |
+#|   The same histogram of carbon sequestration as the previous figure, with the vertical
+#|   axis showing density instead of counts. The left-most bar has height of about 0.021.
 #| fig-asp: 0.6
-bin_width <- 2000
-ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
-  geom_histogram(aes(y = ..density..), binwidth = bin_width, 
-                 closed = "right", boundary = 0) +
-  labs(x = "Carbon storage (lbs)", y = "Density") +
-  scale_x_continuous(
-    breaks = seq(0, 18000, 2000)
-  )
-  
+bin_width <- 20
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb)) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    binwidth = bin_width,
+    closed = "right", boundary = 0
+  ) +
+  labs(x = "Carbon sequestration (lbs per year)", y = "Density") +
+  scale_x_continuous(breaks = seq(0, 180, 20))
 ```
 
 @fig-trees-carbon-density shows a **density plot** \index{plot!density}\index{density plot} -- a smoothed version of a histogram with densities instead of counts. Like the re-scaled histograms, density plots are constructed so that the total area under the curve is 1. 
@@ -863,20 +991,52 @@ The details on how to draw density plots are beyond the scope of this text, but 
 ```{r trees-carbon-density}
 #| label: fig-trees-carbon-density
 #| fig-cap: |
-#|   A density plot of `Carbon_Storage_lb` in the Portland trees data.  
+#|   A density plot of `Carbon_Sequestration_lb` in the Portland trees data.  
 #| fig-alt: | 
-#|   A density plot of `Carbon_Storage_lb` in the Portland trees data.  
-#|      The plot shows the extreme right skewing of the data 
-#|   
+#|   A density plot of `Carbon_Sequestration_lb` in the Portland trees data.  
+#|   The plot shows the strong right skew of the data.
 #| fig-asp: 0.6
-ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Sequestration_lb)) +
   geom_density(fill = IMSCOL[1, 1], alpha = 0.5) +
-  labs(x = "Carbon storage (lbs)", y = "Density") +
-  scale_x_continuous(
-    breaks = seq(0, 18000, 2000)
-  ) 
+  labs(x = "Carbon sequestration (lbs per year)", y = "Density") +
+  scale_x_continuous(breaks = seq(0, 180, 20))
 ```
 
+
+::: {.guidedpractice data-latex=""}
+@fig-trees-storage-histogram is a histogram of carbon storage with bins 2,000 lbs wide. What proportion of the trees store at most 2,000 lbs of carbon? Is the distribution symmetric, right-skewed, or left-skewed?[^intro-to-data-storage-4]
+:::
+
+[^intro-to-data-storage-4]: The first bin, (0, 2,000], contains `r st_n_le_2000` of the `r portland_size` trees, a proportion of `r st_n_le_2000`/`r portland_size` = `r round(st_n_le_2000 / portland_size, 3)`. The bars become much shorter to the right and there is a long right tail, so the distribution is right-skewed.
+
+```{r trees-storage-histogram}
+#| label: fig-trees-storage-histogram
+#| fig-cap: |
+#|   A histogram of `Carbon_Storage_lb` in the Portland trees data.
+#| fig-alt: |
+#|   A histogram of `Carbon_Storage_lb` in the Portland trees data, with bins 2,000 lbs
+#|   wide. Most trees are in the first bin, and the counts drop quickly to the right,
+#|   with a few trees storing more than 12,000 lbs.
+#| fig-asp: 0.6
+
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
+  geom_histogram(
+    breaks = seq(0, 18000, 2000),
+    closed = "right"
+  ) +
+  stat_bin(
+    breaks = seq(0, 18000, 2000),
+    closed = "right",
+    aes(label = after_stat(count)),
+    geom = "text", vjust = -0.5
+  ) +
+  labs(x = "Carbon storage (lbs)", y = "Count") +
+  scale_x_continuous(breaks = seq(0, 18000, 2000)) +
+  scale_y_continuous(
+    breaks = seq(0, 350, 50),
+    expand = expansion(mult = c(0, 0.1))
+  )
+```
 
 The \index{mode} **mode** of a distribution is the location of its prominent peak. @fig-single-bi-multi-modal-plots shows examples with histograms that have one, two, or three major peaks. Such distributions are called \index{unimodal} **unimodal**, \index{bimodal} **bimodal**, and \index{multimodal} **multimodal**, respectively. Any distribution with more than two prominent peaks is called multimodal. Prominent is a subjective term, but it is usually clear in a histogram where the major peaks are. The apparent number of peaks may also change if the number of bins is changed; a general tip is to choose a sufficiently high number of bins to see the overall shape, but not so high that the histogram is excessively jagged.
 
