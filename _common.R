@@ -6,6 +6,7 @@ options(digits = 3)
 
 suppressMessages(library(MASS))
 suppressMessages(library(tidymodels))
+suppressMessages(library(ggbeeswarm))
 suppressMessages(library(gghighlight))
 suppressMessages(library(glue))
 #suppressMessages(library(ggmosaic))

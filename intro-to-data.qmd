@@ -5,17 +5,8 @@
 source("_common.R")
 ```
 
-:::{.underconstruction data-latex=""}
-
-Incomplete draft.
-
-:::
-
-
-
-
 ::: {.chapterintro data-latex=""}
-Formulating a question and collecting data often represent the start of a systematic approach to investigating a scientific question. The discipline of statistics focuses on addressing the following three issues: How can data best be collected? How can data be organized, summarized, and explored? What can be learned from the data about possible answers to the question?  
+The discipline of statistics addresses the three issues: How can data best be collected? How should it be organized, summarized, and explored? What can be learned from the data?  
 
 This chapter provides an introduction to methods for summarizing and exploring data; the next chapter will discuss principles of collecting data. 
 :::
@@ -63,7 +54,6 @@ pdxTrees_parks_sample <- pdx  |>
   dplyr::slice_sample(n = 500) 
 
 save(pdxTrees_parks_sample, file = "./data/pdxTrees_parks_sample.Rdata")
-  
                 
 ```
 
@@ -74,16 +64,16 @@ portland_size <- nrow(pdxTrees_parks_sample)
 
 \index{data!pdxTrees|(}
 
-Trees help mitigate the effect of greenhouse gasses on climate change by removing carbon dioxide from the air during a process called carbon sequestration. During photosynthesis, trees (and other plants) combine the carbon dioxide with water to convert it to sugars that support the growth of the tree and oxygen that is released back into the atmosphere.^[The sugars created during photosynthesis are primarily sucrose, glucose and fructose.] The carbon extracted during photosynthesis is stored in the biomass of the tree and is called the carbon storage.  The carbon sequestration rate and the amount of carbon stored are among the many measures of the importance and health of urban trees and forests.
+Trees help mitigate the effect of greenhouse gasses on climate change by removing carbon dioxide from the air during a process called carbon sequestration. During photosynthesis, trees (and other plants) combine the carbon dioxide with water to convert it to sugars that support the growth of the tree and oxygen that is released back into the atmosphere.^[The sugars created during photosynthesis are primarily sucrose, glucose and fructose.] The carbon extracted during photosynthesis is stored in the biomass of the tree and is called the carbon storage. The carbon sequestration rate and the amount of carbon stored are among the many measures of the importance and health of urban trees and forests.
 
 How might carbon sequestration depend on simple features of a tree such as its height and vegetation type?
 
-Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involved/treeinventory) can be used to explore this. The project has compiled a comprehensive inventory of all trees in Portland, Oregon; the data are important for managing Portland's urban forest, a particularly valuable resource.  According to [Portland’s city government](https://www.portland.gov/council/documents/ordinance/passed/191975), trees provide an estimated $40 million annually in environmental benefits to Portland, including air pollution removal, reducing storm water runoff, and carbon sequestration. 
+Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involved/treeinventory) can be used to explore this question. The project has compiled a comprehensive inventory of all trees in Portland, Oregon; the data are important for managing Portland's urban forest, a particularly valuable resource. According to [Portland’s city government](https://www.portland.gov/council/documents/ordinance/passed/191975), trees provide an estimated $40 million annually in environmental benefits to the city, including air pollution removal, reduction storm water runoff, and carbon sequestration. 
 
-The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as the rate at which carbon is sequestered and the amount stored. ^[Carbon sequestration and storage cannot be measured directly; it is predicted with equations that use features such as  wood sampled from the tree and the health of its canopy. For simplicity this chapter treats the sequestration and storage as measurable quantities. ]
+The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as the rate at which carbon is sequestered and the amount stored. ^[Carbon sequestration and storage cannot be measured directly; it is predicted with equations that use features such as wood sampled from the tree and the health of its canopy. For simplicity this chapter treats the sequestration and storage as measurable quantities. ]
 
 
-@fig-trees-carbon-height-type shows how the relationship between carbon sequestration and tree height differs by functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without much additional familiarity with these data, a viewer can already glean some key ideas from the visualization.  Most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots). Sequestration tends to increase with tree height but the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
+@fig-trees-carbon-height-type shows how the relationship between carbon sequestration and tree height differs by functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without being familiar with these data, a viewer can already glean some key ideas from the visualization. Most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots). Sequestration tends to increase with tree height but the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
 
 ```{r, message = F}
 #| label: fig-trees-carbon-height-type
@@ -104,7 +94,7 @@ pdxTrees_parks_sample |>
 
 ### Observations, variables and data matrices {#sec-data-observations}
 
-The Tree Inventory Project was completed separately for street trees and park trees in Portland, Oregon. Street trees are loosely defined as those generally in the public right-of-way, usually between the sidewalk and the street; park trees are those in neighborhood parks. The street trees were inventoried from 2010 and 2016, then the park trees were inventoried from 2017 to 2019.^[In 2024, Urban Forestry staff completed a re-inventory of street trees.] 
+The Tree Inventory Project was completed separately for street trees and park trees in Portland. Street trees are loosely defined as those generally in the public right-of-way, usually between the sidewalk and the street; park trees are those in neighborhood parks. The street trees were inventoried from 2010 and 2016, then the park trees were inventoried from 2017 to 2019.^[In 2024, Urban Forestry staff completed a re-inventory of street trees.] 
 
 This section introduces and explores some of the 34 variables collected. The full data from the tree inventory completed from 2010 - 2019 is available via the [`pdxTrees` R package](https://github.com/mcconvil/pdxTrees). The data used in this chapter are from a random sample of `r portland_size` trees from the inventory of park trees; these are in a dataset called `pdxTrees_parks_sample`. @tbl-portland-tree-descriptions shows the variable names and definitions for the variables included in `pdxTrees_parks_sample`.
 
@@ -112,7 +102,7 @@ This section introduces and explores some of the 34 variables collected. The ful
 |:------------------------------|:----------------------------------------|
 | `Common_Name` | Common name of the tree |
 | `Functional_Type` | A categorical variable with values "Broadleaf Deciduous", "Broadleaf Evergreen", "Coniferous Deciduous", "Coniferous Evergreen" |
-| `Condition` | A categorical variable with values "Good", "Fair",  "Poor", "Dead"  |
+| `Condition` | A categorical variable with values "Good", "Fair", "Poor", "Dead" |
 | `Tree_Height` | Height from the ground to the live top of the tree, measured in feet. For dead trees, total height was measured. |
 | `Structural_Value` | An estimate of the monetary value of replacing the tree and the benefits that it provides, based on methods from the Council of Tree and Landscape Appraisers |
 | `Carbon_Storage_lb` | An estimate of the amount of carbon (in lbs.) that is bound up in both the above-ground and below-ground parts of the tree. It is total amount of carbon that is currently stored in the biomass of a tree. |
@@ -127,15 +117,15 @@ ds  <- pdxTrees_parks_sample
 carb_sum  <- round(sum(ds$Carbon_Storage_lb),0)
 ```
 
-An understanding of the definitions of variables in a dataset and how the data were collected is essential when working with data. 
+When working with a dataset it is essential to understand the definitions of the variables and how they were collected.
 
-Checking measurement units is a good starting point. A reliable data source should always clearly provide units and information about how variables are defined. Portland Parks & Recreation not only reported measurements units but also provides access to a [manual](https://www.portland.gov/sites/default/files/2020/training-book-2019-web-version.pdf) with the data protocol explaining how measurements were collected. For example, the manual notes that tree height should be recorded in feet and the final recorded measurement is an average of two measurements taken by two different team members.
+Checking measurement units is a good starting point. A reliable data source should provide units of measurements and the definitions of the variables. Portland Parks & Recreation not only reported measurements units but also provides access to a [manual](https://www.portland.gov/sites/default/files/2020/training-book-2019-web-version.pdf) with the data protocol explaining how measurements were collected. For example, the manual notes that tree height should be recorded in feet and the final recorded measurement is an average of two measurements taken by two different team members.
 
 Some variables, such as `Carbon_Storage_lb`, cannot be measured directly and instead are estimated from observable features such as `Tree_Height` and `Condition`. The Portland team used tools available in [iTree](https://www.itreetools.org/) to estimate values for such variables. 
 
-@tbl-pdxTreesDF shows data from 6 randomly selected trees from the `r portland_size` in this sample. Each row represents a **case** and each column represents a recorded characteristic, called a \index{variable} **variable**. A case may also be called an \index{observational unit} **observational unit**, which refers to the individual entity being measured. Since these variables are being observed for each tree, the cases in these data are trees.
+@tbl-pdxTreesDF shows data from 6 randomly selected trees from the `r portland_size` in this sample. Each row represents a **case** and each column represents a recorded characteristic, called a \index{variable} **variable**. A case may also be called an \index{observational unit} **observational unit**. Since these variables are being observed for each tree, the cases in these data are trees.
 
-Because the observations are organized into rows and columns, the dataset is sometimes called a \index{data table} **data table** or a \term{data matrix} **data matrix**. Data matrices are a convenient way to record and store data. If data are collected for another observational unit, a new row can easily be added. Similarly, new column can be added for a new variable.
+Because the observations are organized into rows and columns, the dataset is sometimes called a \index{data table} **data table** or a \index{data matrix} **data matrix**. Data matrices are a convenient way to record and store data. If data are collected for another observational unit, a new row can easily be added. Similarly, new column can be added for a new variable.
 
 ```{r pdxTrees-example-data}
 #| label:  tbl-pdxTreesDF
@@ -152,7 +142,7 @@ pdxTrees_parks_sample |>
 
 ```
 
-The Portland trees data were gathered to understand the \index{population} **population** of trees in Portland's urban forest. The Tree Inventory Project represents an example of a census, which is a complete count of all units in a population. In many settings, it is not feasible to collect information on all observational units and instead, only a subset of units (i.e., a \index{sample} **sample**) will be observed. The principles of collecting representative samples will be discussed in @sec-collecting-data.
+The Portland trees data were gathered to understand the \index{population} **population** of trees in Portland's urban forest. The Tree Inventory Project represents an example of a census, which is a complete count of all units in a population. In many settings, it is not feasible to collect information on all observational units and, instead, only a subset of units (i.e., a \index{sample} **sample**) will be observed. The principles of collecting representative samples will be discussed in @sec-collecting-data.
 
 ```{r}
 terms_chp_1 <- c(terms_chp_1, c("data matrix",
@@ -165,13 +155,13 @@ terms_chp_1 <- c(terms_chp_1, c("data matrix",
 
 ### Types of variables {#sec-data-variable-types}
 
-A variable like `Tree_Height` is a \index{numerical variable} **numerical variable** since it takes on numeric values for which it makes sense to perform arithmetic operations. For example, the values of `Tree_Height` can be averaged. Numerical variables are also called \index{quantitative variable}**quantitative variables**.
+A variable like `Tree_Height` is a \index{numerical variable} **numerical variable** since it takes on numeric values for which it makes sense to perform arithmetic operations. For example, the values of `Tree_Height` can be averaged. Numerical variables are also called \index{quantitative variable} **quantitative variables**.
 
-Not all variables that have numeric values have this property. Consider a dataset with information about students with a variable that records mobile phone numbers or a variable containing student identification numbers. While quantities such as a phone number or identification number consist of numeric values, taking the average of these values does not produce a quantity that has meaning in the context of the data. Variables that uniquely identify cases in a dataset can be referred to as \index{identification variables} **identification (ID) variables**.^[Note that identification variables do not have to take on numeric values and could instead be unique labels such as names.] 
+Not all variables that have numeric values have this property. A study collecting information about students might collect mobile phone or identification numbers. While quantities such as a phone number or identification number consist of numeric values, the average of these values is nor meaningful. Variables that uniquely identify cases in a dataset can be referred to as \index{identification variables} **identification (ID) variables**.^[Note that identification variables do not have to take on numeric values and could instead be unique labels such as names.] 
 
 Numerical variables can be either continuous or discrete. Variables like `Tree_Height` or `Carbon_Sequestration_lb` are \index{numerical variable!continuous} **continuous numerical variables** because they can take on any value within a specified range. A variable that, for example, counts the number of trunks on a tree, is a \index{numerical variable!discrete} **discrete numerical variable**, a variable that can take on a limited set of values; in this case, the number of trunks can only be an positive integer value since a tree cannot have, say, 2.5 trunks.
 
-Variables like `Functional_Type` and `Condition` are \index{categorical variables} **categorical variables** (also called \index{qualitative variables} **qualitative variables**) because they take on values that are names or labels. When the labels of a categorical variable have no natural ordering, it is a \index{nominal categorical variable}  **nominal categorical variable**; otherwise, it is an \index{ordered categorical variable} **ordered categorical variable**. `Condition` is an ordered categorical variable since there is a natural progression in condition from worst to best: `Dead`, `Poor`, `Fair`, `Good`. In contrast, `Functional_Type` simply represents different types of trees. 
+Variables like `Functional_Type` and `Condition` are \index{categorical variables} **categorical variables** (also called \index{qualitative variables} **qualitative variables**) because they take on values that are names or labels. When the labels of a categorical variable have no natural ordering, it is a \index{nominal categorical variable} **nominal categorical variable**; otherwise, it is an \index{ordered categorical variable} **ordered categorical variable**. `Condition` is an ordered categorical variable since there is a natural progression in condition from worst to best: `Dead`, `Poor`, `Fair`, `Good`. `Functional_Type` simply represents different types of trees and is a nominal categorical variable.
 
 
 ```{r}
@@ -187,7 +177,7 @@ terms_chp_1 <- c(terms_chp_1, c("numerical variable",
                  )
 ```
 
-When data are collected, there may be some amount of data cleaning required before the data can be  analyzed. An opinion survey might record open-ended responses to a survey which will initially appear as unstructured text data. Someone interested in analyzing whether the responses represent positive impressions might first need to apply specialized techniques to count the number of words in a response associated with positive emotions to construct a numerical variable. Other sorts of unstructured data include images, such as those from an imaging procedure like magnetic resonance imaging (MRI). Methods for handling unstructured data are not discussed in this text.
+When data are collected, there may be some amount of data cleaning required before the data can be analyzed. An opinion survey might record open-ended responses to a survey which will initially appear as unstructured text data. Someone interested in analyzing whether the responses represent positive impressions might first to apply specialized techniques to count the number of words in a response associated with positive emotions to construct a numerical variable. Other sorts of unstructured data include images, such as those from an imaging procedure like magnetic resonance imaging (MRI). Methods for handling unstructured data are not discussed in this text.
 
 @fig-variable-types shows the main types of variables explored in this text. 
 ```{r}
@@ -249,9 +239,11 @@ Answers to guided practice problems are provided in the footnotes. Suppose that 
 
 ## Summarizing and visualizing data {#sec-summarizing-visualizing-data}
 
-While the specific methods for summarizing and visualizing data differ for a categorical variable as opposed to a numerical variable, the common goal is to understand the features of a variable's \index{distribution} **distribution**, i.e., its collection of values.
+While the specific methods for summarizing and visualizing data may differ for a categorical and numerical variables, the common goal is to understand the features of a variable's \index{distribution} **distribution**, i.e., its collection of values.
 
 ### Categorical data {#sec-summarizing-categorical-data}
+
+**Tabular summaries of categorical data**
 
 \index{data!crabs|(}
 
@@ -259,7 +251,7 @@ During spawning, a female horseshoe crab migrates to shore with a male attached 
 
 In 1996, H.J. Brockmann [@brockmann1996satellite] conducted a comprehensive study of mating horseshoe crabs on two beaches along the Delaware (USA) shore. Her data suggested that satellites did not cluster randomly around mating pairs and that this clustering was not influenced by environmental conditions nor the length of time the mating pair had been on the beach. She hypothesized that unattached males were attracted to females with certain features.
 
-The `crabs` data includes 5 recorded measurements for each female crab and is available on Professor Alan Agresti's University of Florida [web page](https://users.stat.ufl.edu/~aa/cda/data.html). @tbl-crabs-variable-descriptions contains the variable descriptions and @tbl-crabsDF shows data from  6 randomly selected crabs from the 173 female crabs observed. 
+The `crabs` data includes 5 recorded measurements for each female crab and is available on Professor Alan Agresti's University of Florida [web page](https://users.stat.ufl.edu/~aa/cda/data.html). @tbl-crabs-variable-descriptions contains the variable descriptions and @tbl-crabsDF shows data from 6 randomly selected crabs from the 173 female crabs observed. 
 
 | Variable Name | Variable description |
 |:------------------------------|:----------------------------------------|
@@ -291,7 +283,7 @@ crabs  |>
 
 ```
 
-Categorical data are summarized in tables that convey how many observations belong to each category. @tbl-crabs-colors-frequency shows how the 173 female crabs are distributed among the different carapace color groups. 
+Categorical data are summarized in tables that show how many observations belong to each category. @tbl-crabs-colors-frequency shows how the 173 female crabs are distributed among the different carapace color groups. 
 
 ```{r crabs-colors-freq-tbl}
 #| label: tbl-crabs-colors-frequency
@@ -369,6 +361,8 @@ crabs |>
 
 ```
 
+**Graphical summaries of categorical data**
+
 \index{bar plot} The **bar plots** in @fig-crabs-counts-proportions provide a visual display of the data in @tbl-crabs-colors-relative-frequency. The plot on the left shows the numbers of crabs with each color; the right-hand side plot shows the proportions. Since proportions are the counts divided the total sample size, the two figures have the same shape; a bar plot with proportions is a re-scaled version of the bar plot with counts.
 
 ```{r }
@@ -406,15 +400,11 @@ crabs |>
 
 ### Numerical data {#sec-summarizing-numerical-data}
 
-**Finding the center and spread of a distribution**
+**Summary statistics for center and spread**
 
 \index{data!pdxTrees|(}
 
-The distribution of a numerical variable can be characterized by its center and its spread. While knowing the center of a distribution provides some information about the value of a typical observation, the spread conveys a sense of whether observations tend to be similar to each other.
-
-The \index{mean} **mean**, sometimes called the \indexthis{average}{mean!average} average, is a measure of center denoted (generically) by $\overline{x}$. The average carbon storage in this sample of `r portland_size` trees is calculated by summing all the storage values and dividing by the total number of trees, as illustrated below.
-
-```{r illus-sample-mean, include=FALSE}
+```{r illus-summary-stats, include=FALSE}
 
 # for illustrating sample mean median
 # population mean mu and sd sigma calculated in code fetching data
@@ -430,54 +420,8 @@ l <- length(x)
 sorted <- sort(x)
 middle_low <- sorted[250]
 middle_high <- sorted[251]
+q_90 <-  quantile(pdxTrees_parks_sample$Carbon_Storage_lb, probs = 0.90)
 
-```
-
-\begin{align*}
-\overline{x} =& \frac{`r x1` + `r x2` + `r x3` \cdots + `r xl`}{`r l`} = `r m`\,\textrm{lbs}.
-\end{align*}
-
-The quantity $\overline{x}$ is referred to as a \index{sample mean} **sample mean**, the mean of values in a sample. The \index{population mean} **population mean**, the mean of values in the population from which the sample was selected, is denoted by the Greek letter $\mu$. In the tree data, $\mu$ represents the average amount of carbon stored in all 25,534  trees in the Portland parks. [^intro-to-data-2]
-
-```{r }
-#| include: false
-terms_chp_1 <- c(terms_chp_1, c("mean",
-                                "sample mean",
-                                "population mean")
-)
-```
-
-[^intro-to-data-2]: Population means are almost never known because data on complete populations are rare. However, the tree inventory is a complete census all trees in Portland parks and so the mean $\mu$ of `Carbon_Storage_lb` can be calculated; it is  `r mu` lbs.
-
-::: {.important data-latex=""}
-**Mean.**
-
-The sample mean of a variable is the sum of the observed values divided by the number of observations in the sample:
-
-\vspace{-5mm}
-
-$$ \bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} $$
-:::
-
-
-The \index{median} **median** is another measure of center; it is the middle value of a distribution after the values have been ordered from smallest to largest. The median divides the distribution into two equal parts where half of the values are less than the median and half are greater. When there are an odd number of observations, there is one middle value with the same number of observations below and above it. When the number of observations is even, the median is the average of the two middle observations.
-
-```{r }
-#| include: false
-terms_chp_1 <- c(terms_chp_1, c("median"))
-                        
-```
-
-In the Portland tree sample, there are  `r portland_size`  trees. After the carbon storage values have been sorted in ascending order, the median  `r M`  is the average of the observations in rows  250  and  251 , `r middle_low`  and  `r middle_high`  respectively.
-
-::: {.important data-latex=""}
-**Median**
-
-If the data are ordered from smallest to largest, the **median** is the middle observation. If there are an even number of observations, the median is the average of the two middle observations.
-:::
-
-```{r calcs-for-deviation-example, include = FALSE}
-#  code for simple calcs
 #  for illustrating var and sd
 d1 <- x1 - m
 d2 <- x2 - m
@@ -496,25 +440,32 @@ sd_den = length(x) - 1
 q <- round(sd(x), 2)
 q2 <- round(var(x), 2)
 
+
+
 ```
 
-The \index{standard deviation} **standard deviation** and \index{interquartile range} **interquartile range** are two common measures of spread.
+
+Recall that the distribution of a numerical variable is its collection of its values. The \index{mean} **mean** of the distribution is its numerical average; for a generic variable $x$ it is denoted by $\overline{x}$. If you were asked to guess one value from a distribution you would probably guess the mean. For that reason the mean is one measure of the center of a distribution.  It is not the only measure; another measure (the median) is introduced later.
+
+The average carbon storage in this sample of `r portland_size` trees is calculated by summing all the storage values and dividing by the total number of trees, as illustrated below.
+
+
+\begin{align*}
+\overline{x} =& \frac{`r x1` + `r x2` + `r x3` \cdots + `r xl`}{`r l`} = `r m`\,\textrm{lbs}.
+\end{align*}
+
+
 
 ```{r }
 #| include: false
-terms_chp_1 <- c(terms_chp_1, c("standard deviation",
-                                "interquartile range (IQR)",
-                                "variance",
-                                "sample variance",
-                                "population variance",
-                                "standard deviation",
-                                "sample standard deviation",
-                                "population standard deviation")
+terms_chp_1 <- c(terms_chp_1, c("mean",
+                                "sample mean",
+                                "population mean")
 )
 ```
+The \index{standard deviation} **standard deviation** of $x$ is (loosely speaking) the average distance of the values of $x$ from the mean.  
 
-
-The standard deviation describes the typical distance between an observation and the mean. The distance of an observation from the mean is its \index{deviation} **deviation**. The deviations for the 1^st^, 2^nd^, 3^rd^, and 500^th^ observations of carbon storage are: \begin{align*}
+The distance of an observation from the mean is its \index{deviation} **deviation**. The deviations for the 1^st^, 2^nd^, 3^rd^, and 500^th^ observations of carbon storage are:\begin{align*}
 x_1-\overline{x} &= `r x1` - `r m` = `r x1 - m` \hspace{5mm}\text{ } \\
 x_2-\overline{x} &= `r x2` - `r m` = `r x2 - m` \\
 x_3-\overline{x} &= `r x3` - `r m` = `r x3 - m` \\
@@ -524,93 +475,75 @@ x_{500}-\overline{x} &= `r xl` - `r m` = `r xl - m`
 
 The units for these four values are lbs.
 
-The \index{sample variance} **sample variance** is the average of the squares of these deviations, denoted by $s^2$. For carbon storage,
+The \index{variance} **variance** is the average of the squares of these deviations, denoted by $s^2$. For carbon storage,
 
 \begin{align*}
 s^2 &= \frac{`r d1`^2 + (`r d2`)^2 + (`r d3`)^2 + \cdots + (`r dl`)^2}{`r sd_den`} \\
 &= `r comma(q2)`.
 \end{align*}
 
-The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case lb^2^.
+The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case lb^2^.  
 
-The \index{sample standard deviation} **sample standard deviation** $s$ is the square root of the variance: 
+The deviations are squared so that observations either below or above the mean contribute positively.
+
+The \index{standard deviation} **standard deviation** $s$ is the square root of the variance and so has the same units of measurement of the variable.
 $$
 s=\sqrt{`r q2`} = `r q` \,\textrm{lbs}.
 $$
 
-
-The \index{population standard deviation} **population standard deviation** is denoted by the Greek letter $\sigma$. In this case $\sigma$ is the standard deviation of the distribution of carbon storage values for all 25,534 trees in the Portland parks. [^intro-to-data-3]
-
-[^intro-to-data-3]: Calculated as `r sigma` lbs  from the complete inventory.
-
 ::: {.important data-latex=""}
-**Sample standard deviation.**
+**Mean, variance and standard deviation.**
 
-The sample standard deviation is the square root of the sum of the squared distances of each value from the mean divided by the number of observations minus one:
+The mean of a variable $x$ is its average:
+
+\vspace{-5mm}
+
+$$ \bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}. $$
+The variance is the average of squared deviations from the mean, but with $n - 1$ in the denominator:
+
+$$
+s^2 = \frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n-1}.
+$$
+
+
+The standard deviation is the square root of the variance: 
 
 \vspace{-5mm}
 
 $$
-s = \sqrt{\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n-1}}
+s = \sqrt{\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n-1}}.
 $$
 :::
 
-The \index{interquartile range} **interquartile range**, or \index{IQR} **IQR**, is the distance between the third quartile ($Q_3$) and the first quartile ($Q_1$), expressed as $\text{IQR} = Q_3 - Q_1$. The first quartile ($Q_1$), also known as the 25^th^ percentile, is the value below which 25%  of the data fall.[^intro-to-data-4]
- Similarly, the third quartile ($Q_3$), or the 75^th^ percentile, is the value below which  75%  of the data fall. 
 
-The median can be referred to as $Q_2$, since it is the second quartile (the 50^th^ percentile). Together, $Q_1$, $Q_2$, and $Q_3$ divide the data into four equal chunks, each containing approximately 25%  of the observations.
+The standard deviation is a measure of spread of a distribution.  Distributions with widely dispersed values will have larger standard deviations than those with values that tend to cluster near the mean.  
 
-```{r, calc-90-quantile, include=FALSE}
-q_9 <-  quantile(pdxTrees_parks_sample$Carbon_Storage_lb, probs = 0.90)
+Together, the mean and standard deviation are \index{summary statistics} **summary statistics** for the center and spread of a distribution.  While they have intuitive appeal, they have some weaknesses.  They provide no information about how the distribution looks (its shape, defined later), and even a few  large or small observations can have a substantial effect on the mean and standard deviation.  
 
-```
+::: {.guidedpractice data-latex=""}
 
-[^intro-to-data-4]: An $\alpha$^th^ **percentile** \index{percentile} is a number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Storage_lb` (`r q_9`) is larger than  90%  of the carbon values and smaller than 10%.
-
-::: {.important data-latex=""}
-**Interquartile range (IQR).**
-
-The interquartile range (IQR) is $Q_3 - Q_1,$ where $Q_1$ and $Q_3$ are the 25^th^ and 75^th^ percentiles of a distribution. 
+How do the mean and standard deviation of the small dataset (2, 4, 6, 8, 10) change when the value 10 is replaced by 40? [^intro-to-data-401]
 :::
 
+[^intro-to-data-401]:  The mean changes from 6 to 12; the standard deviation from 3.2 to 15.8.
 
+\index{robust summary statistics} **Robust summary statistics** are measures of a distribution that are not sensitive to a few values. The mean and standard deviation are not robust because they can be influenced by a few large or small observations.  
 
-The \index{five number summary} **five number summary** is a compact numerical summary providing the largest and smallest observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Storage_lb` and also includes the mean.
+More robust measures of center and spread are based on dividing a distribution into 4 equal sized chunks, each with 25% of the data.  The \index{median} **median** is the middle value after the values have been ordered from smallest to largest and divides the distribution into two equal parts -- 50% of the values are below the median, and 50% are above it.  When there is an odd number of observations, there is a unique middle value with the same number of observations below and above it. When the number of observations is even, the median is the average of the two middle observations. 
+
+The upper and lower halves of the data are then split by their respective medians.   Twenty-five percent of the values are below the median of the lower half; it is the 25^th^ percentile or first quartile of the distribution, labeled $Q_1$.  The middle value of the upper half is the 75^th^ percentile since 50% are below the median another 25% are between median and the upper split.  It is labeled $Q_3$. [^intro-to-data-4]
+
+[^intro-to-data-4]: An $\alpha$^th^ **percentile** \index{percentile} is the number with $\alpha$% of the observations below it and $(100-\alpha)$% of the observations above it. For example, the 90^th^ percentile of `Carbon_Storage_lb` (`r q_90`) is larger than 90% of the carbon values and smaller than 10%.
+
+The median is a robust measure of location, since large or small values usually have little effect on the middle value.  In the simple dataset (2, 4, 6, 8, 10) used earlier replacing 10 by 40 does not change the median, nor does replacing 2 by -20, for instance.  
+
 
 ```{r }
 #| include: false
-terms_chp_1 <- c(terms_chp_1, c("percentile", 
-                                "five number summary")
-                 )
-```
-
-
-```{r trees-carbon-five-num-summ}
-#| label: tbl-trees-five-num-summ-carbon
-#| tbl-cap: |
-#|   The five number summary and the mean for carbon storage values in Portland tree data.
-#| tbl-pos: H
-summ_stat_portland_trees<- pdxTrees_parks_sample |> 
-  summarize(
-    Minimum = min(Carbon_Storage_lb),
-    `First Quartile (Q1)` = quantile(Carbon_Storage_lb, probs = 0.25),
-    Median = median(Carbon_Storage_lb),
-    Mean = mean(Carbon_Storage_lb),
-    `Third Quartile (Q3)` = quantile(Carbon_Storage_lb, probs = 0.75),
-    Maximum = max(Carbon_Storage_lb)
-  ) 
-
-summ_stat_portland_trees |> 
-  mutate(across(where(is.numeric), ~ num(., digits = 1))) |> 
-  kbl(linesep = "", 
-      booktabs = TRUE, 
-      align = "rrrrrr",
-      digits = 2)  |>
-  kable_styling(
-    bootstrap_options = c("striped", "condensed"),
-    latex_options = c("striped")
-  )
-
+terms_chp_1 <- c(terms_chp_1,
+               c("median",
+                 "robust summary statistics"))
+                        
 ```
 
 ```{r describing-trees-five-num-summary, include=FALSE}
@@ -625,129 +558,243 @@ q1_r <- round(quantile(cs_lb, probs = 0.25), 0)
 q3_r <- round(quantile(cs_lb, probs = 0.75), 0)
 iqr_r <- q3_r - q1_r
 m_r <- round(mean(cs_lb),1)
-
-```
-
-
-These 500 trees store an impressive amount of carbon, ranging from  `r min_nr`  to approximately  `r max_r`lbs! The median  `r med`lbs splits the data in half: 50%  of these trees store at least `r med`lbs of carbon. The middle 50% of the trees store between `r q1_r` lbs and `r q3_r` lbs of carbon. 
-
-The (aptly named) **beeswarm plot** \index{beeswarm plot} in @fig-trees-carbon-beeswarm shows an interesting feature of the distribution. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as storage amounts increase and the number of observations decreases. There are many trees storing relatively smaller amounts of carbon (less than 2,000lbs), but a few with very large amounts such as 8,000lbs and even greater than 14,000lbs. Averages are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the variance of `Carbon_Storage_lb`, as well as why the mean is larger than the median.
-
-```{r beeswarm-carbon}
-#| label: fig-trees-carbon-beeswarm
-#| fig-cap: Beeswarm plot showing the distribution of carbon storage values in the Portland tree data
-#| fig-alt: |
-#|   Beeswarm plot showing the distribution of carbon storage values 
-#|     in the Portland tree data.
-#|     The large values at the right edge of the plot cause the mean to be larger 
-#|     than the median.
-#| fig-asp: 0.4
-
-library(ggbeeswarm)
-pdxTrees_parks_sample |> 
-  mutate(y = "  ") |> 
-  ggplot(mapping=aes(x =  Carbon_Storage_lb, y = y)) + 
-  geom_point(shape = 21,
-             cex = .05)  +
-  geom_quasirandom(method = "pseudorandom",
-                   dodge.width = 0.05) +
-  scale_x_continuous(
-    breaks = seq(0, 16000, 2000))  +
-  labs(x = "Carbon storage (lbs)", y = "") +
-  theme(axis.ticks.y = element_blank())
-
-```
-
-```{r robust-example, include = FALSE}
-
-x <- c(2, 4, 6, 8, 10)
-mean(x) 
-x_sd <- sd(x)
-y <- c(2,4,6,8,40)
-y_m <- mean(y)
-y_sd <- sd(y)
-
-```
-
-The median is a \index{robust statistic} **robust statistic** because, unlike the mean, it is minimally affected by a few extreme observations at one end of a distribution. For the same reason, the IQR is a robust measure of spread of a distribution, while the standard deviation is not.  Consider a small dataset: `2, 4, 6, 8, 10`. The mean and median are both `6`. If `10` is replaced by `40`, the median remains the same but the mean increases to `12`. Similarly, the standard deviation would change from `3.2` to `15.8`, but the IQR would remain the same `8 - 4 = 4`. 
-
-Visual displays like a beeswarm plot are helpful complements to numerical summary statistics. 
-
-```{r }
-#| include: false
-terms_chp_1 <- c(terms_chp_1, c("beeswarm plot", 
-                                "robust statistic")
-                 )
-```
-
-**Box plots and histograms**
-
-Unlike beeswarm plots, box plots and histograms do not show the values of each individual observation. \index{box plot} **Box plots** highlight the values of the first, second, and third quartiles. @fig-trees-carbon-beeswarm-boxplot shows the beeswarm plot in @fig-trees-carbon-beeswarm and a box plot below it.
-
-```{r values-for-boxplot, include = F}
-# uses values calculated earlier
-# 
 lower_w <- q1_r - 1.5 * iqr_r
 upper_w <- q3_r + 1.5 * iqr_r
 
-#find whisker bounds
-carbon_box <- boxplot(pdxTrees_parks_sample$Carbon_Storage_lb)
-lower_w_actual <- carbon_box$stats[1, 1]
-upper_w_actual <- carbon_box$stats[5, 1]
+
+```
+In the Portland tree sample, there are `r portland_size` trees. After the carbon storage values have been sorted in ascending order, the median `r med` is the average of the observations in rows 250 and 251 , `r middle_low` and `r middle_high` respectively. The first and third quartiles of the distribution of carbon storage are $Q_1 = `r q1_r`$ and $Q_3 = `r q3_r`$.  The units of all these measurements are lbs.
+
+The \index{five number summary} **five number summary** provides a compact display summary statistics of a distribution.  It shows the largest and smallest observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Storage_lb`.  These 500 trees store an impressive amount of carbon, ranging from `r min_nr` to approximately `r max_r`lbs! The median `r med`lbs splits the data in half: 50% of these trees store at least `r med`lbs of carbon. The middle 50% of the trees store between `r q1_r` lbs and `r q3_r` lbs of carbon. 
+
+```{r }
+#| include: false
+terms_chp_1 <- c(terms_chp_1, c("percentile", 
+                                "five number summary")
+                 )
 ```
 
-In a box plot, the interquartile range is represented by a rectangle extending from the first to the third quartile, and the rectangle is split by the median (second quartile). The lines extending from first and third quartiles, commonly referred to as whiskers, reach toward $Q_1 - 1.5\times \textrm{IQR}$ and $Q_3 + 1.5\times \textrm{IQR}$. The whiskers always end at observed data points, so the calculated values define the maximum reach of the whiskers.
 
-For `Carbon_Storage_lb`:
+```{r}
+#| label: tbl-trees-five-num-summ-carbon
+#| tbl-cap: |
+#|   The five number summary and the mean for carbon storage values in Portland tree data.  All measurements are in lbs (pounds).
+#| tbl-pos: H
+summ_stat_portland_trees<- pdxTrees_parks_sample |> 
+  summarize(
+    Minimum = min(Carbon_Storage_lb),
+    `First Quartile (Q1)` = quantile(Carbon_Storage_lb, probs = 0.25),
+    Median = median(Carbon_Storage_lb),
+##    Mean = mean(Carbon_Storage_lb),
+    `Third Quartile (Q3)` = quantile(Carbon_Storage_lb, probs = 0.75),
+    Maximum = max(Carbon_Storage_lb)
+  ) 
 
--   $Q_1 - 1.5 \times \textrm{IQR} = `r q1_r` - 1.5\times `r iqr_r` = `r lower_w`$ lbs. The lower whisker extends only to `r lower_w_actual` lbs since there are no negative values of `Carbon_Storage_lb`.
+summ_stat_portland_trees |> 
+  mutate(across(where(is.numeric), ~ num(., digits = 1))) |> 
+  kbl(linesep = "", 
+      booktabs = TRUE, 
+      align = "rrrrr",
+      digits = 2)  |>
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    latex_options = c("striped")
+  )
 
--   The upper whisker potentially extends to $Q_3 + 1.5 \times \textrm{IQR} = `r q3_r` + 1.5\times `r iqr_r` = `r upper_w`$ lbs, but stops at `r upper_w_actual` lbs, the largest value less than $`r upper_w`\,\textrm{lbs}$.
+```
 
-An \index{outlier} **outlier** is a value that is extreme relative to the rest of the data; these are shown as dots on the box plot. There are many large outliers of `Carbon_Storage_lb`, as revealed earlier by the beeswarm plot @fig-trees-carbon-beeswarm.
 
-The beeswarm and box plots in @fig-trees-carbon-beeswarm-boxplot provide different views of a distribution. The detail in the beeswarm plots shows how the observations of carbon storage values become less frequent as values of `Carbon_Storage_lb` increase. The box plot hides those details in favor of clearly summarizing the center and spread of the data. 
+The \index{interquartile range} **interquartile range** is the distance between the first and third quartile ($Q_3 - Q_1$). The IQR is the measures the spread of the middle 50% of the observations.
 
-```{r carbon-beeswarm-boxplot}
+
+::: {.important data-latex=""}
+**Median and interquartile range **
+
+The **median** is the middle observation when data are ordered from smallest to largest. If there are an even number of observations, the median is the average of the two middle observations. It marks the 50^th^ percentile or second quartile of a distribution, or $Q_2$.
+
+The **interquartile range** (IQR) is $Q_3 - Q_1,$ where $Q_1$ and $Q_3$ are the 25^th^ and 75^th^ percentiles of a distribution. 
+
+:::
+
+
+
+```{r }
+#| include: false
+terms_chp_1 <- c(terms_chp_1, c("standard deviation",
+                                "interquartile range (IQR)",
+                                "variance",
+                                "standard deviation"
+                                )
+)
+```
+
+
+<!--
+add iqr examples here using 9 and 10 random values of carbon seq  Also explain more detail contrasting these two measures of spread.  Perhaps 'why are there two measures of spread'
+-->
+
+
+In addition to giving the range of the middle 50% of a distribution, the IQR is used to construct a yardstick for labeling unexpectedly large or small observations, called outliers.  The lower and upper \index{inner fences} **inner fences** of a distribution are $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$.  The lower and upper \index{outer fences} **outer fences** extend further than the inner fences and are $Q_1 - 3.0 \times \text{IQR}$ and $Q_3 + 3.0 \times \text{IQR}$.  Observations outside the inner fences are called \index{outliers} **outliers**.  Those beyond the outer fences are called \index{extreme outliers} **extreme outliers**.
+
+
+::: {.workedexample data-latex=""}
+
+Does the carbon storage distribution have outliers or extreme outliers?
+
+------------------------------------------------------------------------
+
+The inner fences in the carbon storage data are 
+$$Q_1 - 1.5 \times \textrm{IQR} = `r q1_r` - 1.5\times `r iqr_r` = `r lower_w` \text{ and},$$
+$$Q_3 + 1.5 \times \textrm{IQR} = `r q3_r` + 1.5\times `r iqr_r` = `r upper_w`$$.  
+Since the lower inner fence is negative and carbon storage cannot be less than zero there are no small outliers.  The maximum  value is `r summ_stat_portland_trees$Maximum` (@tbl-trees-five-num-summ-carbon), so there is at least one outlier.  
+
+Are there extreme outliers?  The upper outer fence is 
+$$`r q3_r` + 3.0\times `r iqr_r` = `r q3_r + 3.0 * iqr_r`,$$
+so there is at least one extreme outlier as well.
+
+:::
+
+Summary statistics based on the mean and standard deviation or on the median and IQR provide concise summaries of a distribution, but convey little information about its appearance.  Graphical summaries are used for that.
+
+**Graphical summaries of numerical data**
+
+A \index{box plot} **box plot** is a visual display of the information in the five-number summary. @fig-trees-carbon-boxplot is a boxplot of the carbon storage distribution.
+
+```{r carbon-boxplot}
+#| label: fig-trees-carbon-boxplot
+#| fig-cap: Boxplot of `Carbon_Storage_lb` from the Portland trees data.
+#| fig-alt: |
+#| fig-asp: 0.3
+#| layout-ncol: 1
+
+q1 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.25)
+q3 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.75)
+iqr <- q3 - q1
+
+# mild: beyond the inner fences; extreme: beyond the outer fences
+outliers_df <- pdxTrees_parks_sample |>
+  mutate(
+    outlier_type = case_when(
+      Carbon_Storage_lb < q1 - 3 * iqr | Carbon_Storage_lb > q3 + 3 * iqr ~ "extreme",
+      Carbon_Storage_lb < q1 - 1.5 * iqr | Carbon_Storage_lb > q3 + 1.5 * iqr ~ "mild"
+    )
+  ) |>
+  filter(!is.na(outlier_type))
+
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_point(
+    data = outliers_df,
+    aes(x = Carbon_Storage_lb, y = 0, shape = outlier_type),
+    size = 2.5
+  ) +
+  scale_shape_manual(values = c(mild = 16, extreme = 8), guide = "none") +
+  theme(
+    axis.title.y = element_blank(),
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank()
+  ) +
+  labs(x = "Carbon Storage (lbs)") +
+  scale_x_continuous(breaks = seq(0, 18000, 2000))
+```
+In a box plot, the interquartile range is represented by a rectangle extending from the first to the third quartile, and the rectangle is split by the median (second quartile). The whiskers extending from first and third quartiles reach toward the fences ($Q_1 - 1.5\times \textrm{IQR}$ and $Q_3 + 1.5\times \textrm{IQR}$) but do not generally stop at  the fences.  They stop at the last observed data point inside the upper and lower fences, so always end at observed data points. Outliers are shown as dots and extreme outliers as stars (*).
+
+::: {.workedexample data-latex=""}
+
+Describe the information in the box plot that is not visible in the five number summary or the calculated outliers.
+
+------------------------------------------------------------------------
+
+
+* The data has 17 mild outliers and 10 extreme ones, all above 11,000 lbs, which matches the earlier calculation showing  at least one extreme outlier.
+
+* In this sample of 500 trees, two are storing approximately 16,000 lbs of carbon or 8 tons!
+
+* There are 8 trees storing 6 or more tons of carbon.
+
+* The distribution is "lop sided".  There are many more values above the center than below  it.  In statistical terms, the distribution is \index{skewed distribution} **skewed**.
+
+:::
+
+Loosely speaking, the tails of a distribution consist values distant from the center.  A box plot nicely provides details about the tails, but hides the detail of the center in a box.
+
+*** 1/1/27: begin here ***
+
+
+
+@fig-trees-carbon-beeswarm-boxplot shows an aptly named **beeswarm plot** \index{beeswarm plot} in the upper panel with the earlier box plot in the lower panel.  Just as in the box plot, horizontal axis shows values of carbon storage. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as carbon storage increases and the number of observations decreases.  
+
+
+It highlights an interesting feature of the distribution of stored carbon.  There are many trees storing relatively smaller amounts of carbon (less than 2,000lbs), but a few with very large amounts such as 8,000lbs and some even greater than 14,000lbs. Averages are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the variance of `Carbon_Storage_lb`, as well as why the mean is larger than the median.
+
+```{r}
 #| label: fig-trees-carbon-beeswarm-boxplot
 #| fig-cap: Distribution of `Carbon_Storage_lb` from the Portland trees data.
 #| fig-subcap:
 #|   - Beeswarm plot
 #|   - Box plot
 #| fig-alt: |
-#|   Two plots showing the same variable, carbon storage in lbs. The upper image is a 
-#|   beeswarm plot, the lower is a box plot. 
+#|   Two plots showing the same variable, carbon storage in lbs. The upper image is a
+#|   beeswarm plot, the lower is a box plot in which mild outliers are dots and
+#|   extreme outliers are asterisks.
 #| fig-asp: 0.3
 #| layout-ncol: 1
 
-library(ggbeeswarm)
-plot_df  <- pdxTrees_parks_sample |> 
-  mutate(y = "  ") 
+# same horizontal scale in both panels so they line up
+carbon_x_scale <- scale_x_continuous(
+  limits = c(0, 16500),
+  breaks = seq(0, 16000, 2000)
+)
+no_y_axis <- theme(
+  axis.title.y = element_blank(),
+  axis.text.y = element_blank(),
+  axis.ticks.y = element_blank()
+)
 
-ggplot(plot_df,
-  mapping=aes(x =  Carbon_Storage_lb, y = y)) + 
-  geom_point(shape = 20, cex = .05) +
-  geom_quasirandom(method = "pseudorandom", dodge.width = 0.05) +
-  scale_x_continuous(
-    breaks = seq(0, 18000, 2000))  +
-  labs(x = NULL, y = NULL) +
-  theme(axis.ticks.y = element_blank()) 
-  
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb, y = 0)) +
+  geom_quasirandom(method = "pseudorandom", orientation = "y") +
+  carbon_x_scale +
+  labs(x = NULL) +
+  no_y_axis
 
-ggplot(plot_df, 
-  aes(x = Carbon_Storage_lb)) +
-  geom_boxplot(outlier.size = 2.5) +
-  theme(
-    axis.title.y = element_blank(),
-    axis.text.y = element_blank(),
-    axis.ticks.y = element_blank()
+q1 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.25)
+q3 <- quantile(pdxTrees_parks_sample$Carbon_Storage_lb, 0.75)
+iqr <- q3 - q1
+
+# mild: beyond the inner fences; extreme: beyond the outer fences
+outliers_df <- pdxTrees_parks_sample |>
+  mutate(
+    outlier_type = case_when(
+      Carbon_Storage_lb < q1 - 3 * iqr | Carbon_Storage_lb > q3 + 3 * iqr ~ "extreme",
+      Carbon_Storage_lb < q1 - 1.5 * iqr | Carbon_Storage_lb > q3 + 1.5 * iqr ~ "mild"
+    )
+  ) |>
+  filter(!is.na(outlier_type))
+
+ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_point(
+    data = outliers_df,
+    aes(x = Carbon_Storage_lb, y = 0, shape = outlier_type),
+    size = 2.5
   ) +
-  labs(x = "Carbon  Storage (lbs)") +
-  scale_x_continuous(
-    breaks = seq(0, 18000, 2000)
-  ) 
-
+  scale_shape_manual(values = c(mild = 16, extreme = 8), guide = "none") +
+  carbon_x_scale +
+  labs(x = "Carbon Storage (lbs)") +
+  no_y_axis
 ```
+
+
+
+```{r}
+#| include: false
+terms_chp_1 <- c(terms_chp_1, c("beeswarm plot", 
+                                "robust statistic",
+                                "inner fences",
+                                "outer fences")
+                 )
+```
+
 
 
 A \index{histogram} **histogram** provides a balance between the detail of a beeswarm plot and the compact summary of a box plot. In a histogram, observations are grouped into bins and the height of a bar above each bin is the number of observations in the bin. @fig-trees-carbon-histogram is a histogram showing the distribution of `Carbon_Storage_lb`. The width of each bin is 2,000 lbs, and the bins correspond to the intervals (0, 2000], (2,000, 4,000], $\ldots$, (16,000, 18,000]. The intervals are open on the left and closed on the right; so, for example, a tree storing 2,000 lbs. would be counted in the first bin.[^intro-to-data-5] The number of observations in each bin is shown at the top of the bars.
@@ -788,11 +835,11 @@ ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
                      expand = expansion(mult = c(0, 0.1)))
 ```
 
-Histograms provide a view of the \index{data density} **data density**. Taller bars indicate more frequent observations, while shorter bars represent relatively rare observations. @fig-trees-carbon-histogram shows that most of trees store between 0 and 4,000 lbs of carbon, as was seen in @fig-trees-carbon-beeswarm, and fewer trees store more than  8,000 lbs.
+Histograms provide a view of the \index{data density} **data density**. Taller bars indicate more frequent observations, while shorter bars represent relatively rare observations. @fig-trees-carbon-histogram shows that most of trees store between 0 and 4,000 lbs of carbon, as was seen in @fig-trees-carbon-beeswarm, and fewer trees store more than 8,000 lbs.
 
 Histograms show the shape of a distribution. The tails of a \index{symmetric distribution} **symmetric distribution** are approximately equal, with data trailing off from the center roughly equally in both directions. Asymmetry arises when one tail of the distribution is longer than the other. A distribution is said to be \index{right-skewed} **right-skewed** when data trail off to the right, and \index{left-skewed} **left-skewed** when data trail off to the left. @fig-trees-carbon-histogram shows a right skewed distribution.
 
-To show data density directly, histograms are sometimes re-scaled so that the total area above bins (the sum of the width $\times$ height of the bars) adds to 1, and the label of the vertical axis corresponds to the height of the re-scaled bars.  For instance, the area under the left-most bin is slightly larger than (2000)(0.0003) = 0.60, so the proportion of the data in the interval (0, 2000) is at least 0.60.  More than 60% of the carbon storage values are $\leq$2000 lbs.
+To show data density directly, histograms are sometimes re-scaled so that the total area above bins (the sum of the width $\times$ height of the bars) adds to 1, and the label of the vertical axis corresponds to the height of the re-scaled bars. For instance, the area under the left-most bin is slightly larger than (2000)(0.0003) = 0.60, so the proportion of the data in the interval (0, 2000) is at least 0.60. More than 60% of the carbon storage values are $\leq$2000 lbs.
 
 ```{r trees-carbon-histogram-density}
 #| label: fig-trees-carbon-histogram-density
@@ -810,8 +857,8 @@ ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
   
 ```
 
-@fig-trees-carbon-density shows a **density plot** \index{plot!density}\index{density plot} --  a smoothed version of a histogram with densities instead of counts.  Like the re-scaled histograms, density plots are constructed so that the total area under the curve is 1. 
-The details on how to draw density plots  are beyond the scope of this text, but the shape, scale, and spread of the observations are displayed similarly in a histogram as in a density plot.
+@fig-trees-carbon-density shows a **density plot** \index{plot!density}\index{density plot} -- a smoothed version of a histogram with densities instead of counts. Like the re-scaled histograms, density plots are constructed so that the total area under the curve is 1. 
+The details on how to draw density plots are beyond the scope of this text, but the shape, scale, and spread of the observations are displayed similarly in a histogram as in a density plot.
 
 ```{r trees-carbon-density}
 #| label: fig-trees-carbon-density
@@ -892,7 +939,7 @@ p_uni + p_bi + p_multi
 @fig-crabs-satell-histogram shows a histogram for the discrete numerical variable `satell` (number of male satellites) of the 173 female crabs in the `crabs` data. Based on the histogram, describe the distribution and identify whether the median and IQR will be preferable summary statistics for conveying center and spread.[^intro-to-data-6]
 :::
 
-[^intro-to-data-6]: The distribution of `satell` has a mode at 0; about 40\% (62) of the 173 females did not have any male satellites. The distribution is severely skewed right, indicating that while a large number of satellites is possible (as many as 15), attracting more than  7 is possible but rare. The shape of the histogram suggests that the median and IQR will be better measures of center and spread than the mean and standard deviation.
+[^intro-to-data-6]: The distribution of `satell` has a mode at 0; about 40\% (62) of the 173 females did not have any male satellites. The distribution is severely skewed right, indicating that while a large number of satellites is possible (as many as 15), attracting more than 7 is possible but rare. The shape of the histogram suggests that the median and IQR will be better measures of center and spread than the mean and standard deviation.
 
 ```{r crabs-satell-histogram}
 #| label: fig-crabs-satell-histogram
@@ -915,7 +962,7 @@ ggplot(crabs, aes(x = satell)) +
 
 \index{data!crabs|(}
 
-The sample standard deviation has a direct interpretation as a measure of spread when a distribution is symmetric. The \index{empirical rule} **empirical rule** states that for symmetric, unimodal distributions, approximately  68%  of the observations are within one standard deviation of the mean, 95%  within two standard deviations, and  99.7% within three standard deviations. The rule is based on the properties of bell-shaped distributions discussed later in @sec-empirical-rule.
+The sample standard deviation has a direct interpretation as a measure of spread when a distribution is symmetric. The \index{empirical rule} **empirical rule** states that for symmetric, unimodal distributions, approximately 68% of the observations are within one standard deviation of the mean, 95% within two standard deviations, and 99.7% within three standard deviations. The rule is based on the properties of bell-shaped distributions discussed later in @sec-empirical-rule.
 
 ```{r }
 #| include: false
@@ -938,9 +985,9 @@ int_3_lb <- round(m_c - 3 * sd_c, 1)
 int_3_ub <- round(m_c + 3 * sd_c, 2)
 ```
 
-@fig-crabs-width-histogram is a histogram of distribution of female crab widths. The distribution is approximately symmetric, with a slight right skewing; the mean `r m_c`cm is only slightly larger than the median `r med_c`cm.  The standard deviation is `r sd_c`cm.
+@fig-crabs-width-histogram is a histogram of distribution of female crab widths. The distribution is approximately symmetric, with a slight right skewing; the mean `r m_c`cm is only slightly larger than the median `r med_c`cm. The standard deviation is `r sd_c`cm.
 
-Applying the empirical rule, approximately 68%  of the female crabs should be between  `r  int_1_lb`  and `r int_1_ub`cm  wide;  95%  should be between `r  int_2_lb` and `r int_2_ub`cm wide.
+Applying the empirical rule, approximately 68% of the female crabs should be between `r int_1_lb` and `r int_1_ub`cm wide; 95% should be between `r int_2_lb` and `r int_2_ub`cm wide.
 
 ```{r crab-width}
 #| label: fig-crabs-width-histogram
@@ -967,9 +1014,9 @@ ggplot(crabs, aes(x = width)) +
 
 Earlier, @fig-trees-carbon-height-type visualized how the relationship between amount of carbon removed from the atmosphere and tree height differs by functional type. In this example, tree height and functional type are examples of **explanatory variables**, which have potentially useful information about the distribution of the \index{response variable} **response variable**, amount of carbon stored. Do taller trees tend to store more carbon? Does the relationship, or \index{association} **association**, between carbon storage and tree height differ for deciduous trees versus evergreen trees?
 
-Exploring relationships in data is a major goal of statistics, and, indeed, of research in general.  It is important to distinguish between simple associations, where the distribution of a response variable changes as the explanatory variable increases or decreases, and \index{causal relationship} **causal relationships**, where changes in the explanatory variable cause direct changes in the response.  Increasing the heat under a teapot on a stove causes the water to boil, a direct causal relationship.  In settings where afternoon tea is popular, the late afternoon hours might be associated with boiling water to make tea, but the clock does not cause the boiling.  Increased sales of snow boots is associated with more broken bones in elders, but the causal relationship is walking on icy sidewalks.  Sales of snow boots increase in the winter.
+Exploring relationships in data is a major goal of statistics, and, indeed, of research in general. It is important to distinguish between simple associations, where the distribution of a response variable changes as the explanatory variable increases or decreases, and \index{causal relationship} **causal relationships**, where changes in the explanatory variable cause direct changes in the response. Increasing the heat under a teapot on a stove causes the water to boil, a direct causal relationship. In settings where afternoon tea is popular, the late afternoon hours might be associated with boiling water to make tea, but the clock does not cause the boiling. Increased sales of snow boots is associated with more broken bones in elders, but the causal relationship is walking on icy sidewalks. Sales of snow boots increase in the winter.
 
-Much of this text explores methods for studying relationships, including numerical and graphical methods. This section illustrates numerical and graphical methods for simple associations between two variables, beginning with two categorical variables.  Study designs which examine causal relationships are discussed in @sec-collecting-data. 
+Much of this text explores methods for studying relationships, including numerical and graphical methods. This section illustrates numerical and graphical methods for simple associations between two variables, beginning with two categorical variables. Study designs which examine causal relationships are discussed in @sec-collecting-data. 
 
 ```{r }
 #| include: false
@@ -997,9 +1044,9 @@ n_vars <- ncol(wvs_edu_health)
 n_cases <- nrow(wvs_edu_health_cc)
 ```
 
-The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) explores values, beliefs, and cultural norms across 100  countries representing  90%  of the world's population. A national team in each country is responsible for collecting a representative sample of all individuals between the ages 18 and 85 years, inclusive, with a minimum sample size of 1,200 respondents. Interviews are conducted in person, online, or by phone, depending on the resources available in each country. The WVS began in 1981 and is conducted in waves; [Wave 7](https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp), the most recently conducted wave, was completed in 2022.
+The [World Values Survey](https://www.worldvaluessurvey.org/WVSContents.jsp) (WVS) explores values, beliefs, and cultural norms across 100 countries representing 90% of the world's population. A national team in each country is responsible for collecting a representative sample of all individuals between the ages 18 and 85 years, inclusive, with a minimum sample size of 1,200 respondents. Interviews are conducted in person, online, or by phone, depending on the resources available in each country. The WVS began in 1981 and is conducted in waves; [Wave 7](https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp), the most recently conducted wave, was completed in 2022.
 
-This section explores responses to education and health assessment questions from Wave 7 respondents in 9 selected countries, using a dataset with  `r n_vars`  variables and  `r n_cases`  cases. @tbl-wvs-var-descriptions shows the countries in the data used here and the coding for responses to the education and health status questions. @tbl-wvs-9-countries shows the number of respondents from each country.
+This section explores responses to education and health assessment questions from Wave 7 respondents in 9 selected countries, using a dataset with `r n_vars` variables and `r n_cases` cases. @tbl-wvs-var-descriptions shows the countries in the data used here and the coding for responses to the education and health status questions. @tbl-wvs-9-countries shows the number of respondents from each country.
 
 | Variable | Description |
 |:-----------------------------------------|:-----------------------------|
@@ -1027,7 +1074,7 @@ wvs_edu_health_cc |>
   )
 ```
 
-For simplicity, this brief analysis skips two important steps typically performed when preparing a survey for analysis. Because some people sampled do not respond to a survey, the respondents are usually not a completely representative sample from a country's population. The WVS data includes weights for each respondent that can be used to create a further sub-sample that matches the population demographics of each country. That has not been done with these data. In addition, respondents who participate in a survey always have the option not to provide a response. Instead of exploring the reasons for non-response to questions, this analysis is restricted to participants who chose to respond. A small number (`r n_dropped`) of the  `r n_original`  respondents in the original sample chose not to respond to at least one of the questions used here.
+For simplicity, this brief analysis skips two important steps typically performed when preparing a survey for analysis. Because some people sampled do not respond to a survey, the respondents are usually not a completely representative sample from a country's population. The WVS data includes weights for each respondent that can be used to create a further sub-sample that matches the population demographics of each country. That has not been done with these data. In addition, respondents who participate in a survey always have the option not to provide a response. Instead of exploring the reasons for non-response to questions, this analysis is restricted to participants who chose to respond. A small number (`r n_dropped`) of the `r n_original` respondents in the original sample chose not to respond to at least one of the questions used here.
 
 ```{r wvs-table-elements, echo = FALSE}
 df <- wvs_edu_health_cc
@@ -1038,11 +1085,11 @@ t_rprop <- round(proportions(t, 1), 3)
 t_cprop <- round(proportions(t, 2), 3)
 ```
 
-@tbl-wvs-edu-health is a **contingency table** \index{contingency table} showing the number of responses to the questions about highest education level attained and perceived health status. A contingency table summarizes data for two categorical variables.[^intro-to-data-7] The rows of @tbl-wvs-edu-health correspond to education levels and the columns to health status. The cells of the table contain the counts for each row and column combination. For instance,  `r t_tot["Middle", "Fair"]`  respondents reported a `Middle` level of education (at most a secondary school or specific job training) and `Fair` health status.
+@tbl-wvs-edu-health is a **contingency table** \index{contingency table} showing the number of responses to the questions about highest education level attained and perceived health status. A contingency table summarizes data for two categorical variables.[^intro-to-data-7] The rows of @tbl-wvs-edu-health correspond to education levels and the columns to health status. The cells of the table contain the counts for each row and column combination. For instance, `r t_tot["Middle", "Fair"]` respondents reported a `Middle` level of education (at most a secondary school or specific job training) and `Fair` health status.
 
 [^intro-to-data-7]: A contingency table is also called a \index{two-way table} **two-way table**, and the data in the table are often called \index{cross-classified data} **cross-classified data**.
 
-Contingency tables are characterized by the number of rows and columns corresponding to the levels of the two variables. @tbl-wvs-edu-health shows 3 $\times$ 5 table (3 rows corresponding to education level, 5 rows corresponding to health status) that also include the \index{row totals} **row totals** and \index{column totals} **column totals** for convenience. Collectively, the row and column totals are referred to as the \index{marginal totals} **marginal totals**. The entry in the lower right corner is called the \index{grand total} **grand total**. Examining the totals shows that, for example, among the  `r n_cases`  respondents,  `r t_tot["Middle","Sum"]`  reported `Middle` education.
+Contingency tables are characterized by the number of rows and columns corresponding to the levels of the two variables. @tbl-wvs-edu-health shows 3 $\times$ 5 table (3 rows corresponding to education level, 5 rows corresponding to health status) that also include the \index{row totals} **row totals** and \index{column totals} **column totals** for convenience. Collectively, the row and column totals are referred to as the \index{marginal totals} **marginal totals**. The entry in the lower right corner is called the \index{grand total} **grand total**. Examining the totals shows that, for example, among the `r n_cases` respondents, `r t_tot["Middle","Sum"]` reported `Middle` education.
 
 ```{r }
 #| include: false
@@ -1085,7 +1132,7 @@ wvs_edu_health_cc |>
   row_spec(4, bold = TRUE)
 ```
 
-What else does the table tell us about the  `r t_tot["Sum", "Sum"]`  participants responding to the survey? A large majority of the participants (`r t_tot["Sum", "Good"]`  +  `r t_tot["Sum", "Very Good"]`  =  `r t_tot["Sum", "Good"] + t_tot["Sum", "Very Good"]`) responded that their health was `Good` to `Very Good`. A small number of respondents (`r t_tot["Sum", "Very Poor"]`) reported `Very Poor` health status. This is a generally healthy population.
+What else does the table tell us about the `r t_tot["Sum", "Sum"]` participants responding to the survey? A large majority of the participants (`r t_tot["Sum", "Good"]` + `r t_tot["Sum", "Very Good"]` = `r t_tot["Sum", "Good"] + t_tot["Sum", "Very Good"]`) responded that their health was `Good` to `Very Good`. A small number of respondents (`r t_tot["Sum", "Very Poor"]`) reported `Very Poor` health status. This is a generally healthy population.
 
 Does knowing someone’s education level provide meaningful information when predicting their health status? In other words, is `Educational_status` a useful explanatory variable for the response variable `Health_status`? 
 
@@ -1100,7 +1147,7 @@ terms_chp_1 <- c(terms_chp_1, c("row proportions",
 ```
 
 
-For example, of the  `r t_tot["Middle", "Sum"]`  respondents with a `Middle` level of education,  `r t_tot["Middle", "Good"]`  had `Good` health status, corresponding to a proportion of  `r t_tot["Middle", "Good"] / t_tot["Middle", "Sum"]`. Forty-six percent of the respondents among those with a secondary school education consider their health status good. The row proportions sum to 1 since everyone within each `Educational_level` is in one (and only one) of the `Health_status` categories.
+For example, of the `r t_tot["Middle", "Sum"]` respondents with a `Middle` level of education, `r t_tot["Middle", "Good"]` had `Good` health status, corresponding to a proportion of `r t_tot["Middle", "Good"] / t_tot["Middle", "Sum"]`. Forty-six percent of the respondents among those with a secondary school education consider their health status good. The row proportions sum to 1 since everyone within each `Educational_level` is in one (and only one) of the `Health_status` categories.
 
 ```{r wvs-edu-health-row-proportion}
 #| label: tbl-wvs-edu-health-row-prop
@@ -1129,18 +1176,18 @@ wvs_edu_health_cc |>
 Among the respondents with a bachelor's degree or higher, what proportion reported `Poor` health status? What proportion reported `Poor` or lower health status?[^intro-to-data-8]
 :::
 
-[^intro-to-data-8]: The relevant proportion reporting `Poor` health in @tbl-wvs-edu-health-row-prop in the row `High` and the column `Poor`, is  `r t_rprop["High", "Poor"]` . The proportion reporting `Poor` or lower health status is  `r t_rprop["High", "Poor"]` + `r t_rprop["High", "Very Poor"]` = `r t_rprop["High", "Poor"] + t_rprop["High", "Very Poor"]` .
+[^intro-to-data-8]: The relevant proportion reporting `Poor` health in @tbl-wvs-edu-health-row-prop in the row `High` and the column `Poor`, is `r t_rprop["High", "Poor"]` . The proportion reporting `Poor` or lower health status is `r t_rprop["High", "Poor"]` + `r t_rprop["High", "Very Poor"]` = `r t_rprop["High", "Poor"] + t_rprop["High", "Very Poor"]` .
 
-The row proportions in @tbl-wvs-edu-health-row-prop show small differences across the rows but are reasonably consistent. For example, across the three education levels, the least frequent health status was `Very Poor`, while the most frequent was `Good`. At each level of education, the proportion reporting `Poor` health status is less than  10% ; the proportion reporting `Fair` health status falls within the range  20 - 30% . `Educational_level` does not appear to be a useful explanatory variable for `Health_status` since its distribution does not change much across the levels of `Health_status`.
+The row proportions in @tbl-wvs-edu-health-row-prop show small differences across the rows but are reasonably consistent. For example, across the three education levels, the least frequent health status was `Very Poor`, while the most frequent was `Good`. At each level of education, the proportion reporting `Poor` health status is less than 10% ; the proportion reporting `Fair` health status falls within the range 20 - 30% . `Educational_level` does not appear to be a useful explanatory variable for `Health_status` since its distribution does not change much across the levels of `Health_status`.
 
 
 Bar plots can be modified to show relationships in contingency tables. @fig-wvs-edu-health-barplot shows three bar plots with `Educational_level` as an explanatory variable for the response `Health_status`.
 
--   @fig-wvs-edu-health-barplot(a) is a \index{frequency bar plot} **frequency bar plot** showing the number of observations for the health status responses within each value of `Education_level`. The plot is also called a \index{stacked bar plot} **stacked bar plot** or \index{segmented bar plot} **segmented bar plot** and represents the data in @tbl-wvs-edu-health. It shows the total number of observations for each level of education, but does not make it easy to compare the proportions or the precise number of responses for each `Health_status` category.
+- @fig-wvs-edu-health-barplot(a) is a \index{frequency bar plot} **frequency bar plot** showing the number of observations for the health status responses within each value of `Education_level`. The plot is also called a \index{stacked bar plot} **stacked bar plot** or \index{segmented bar plot} **segmented bar plot** and represents the data in @tbl-wvs-edu-health. It shows the total number of observations for each level of education, but does not make it easy to compare the proportions or the precise number of responses for each `Health_status` category.
 
--   @fig-wvs-edu-health-barplot(b) is a \index{relative frequency bar plot} **relative frequency bar plot**, illustrating the row proportions from @tbl-wvs-edu-health-row-prop. It displays the proportions of responses within each educational level, making it useful for comparing distributions. However, it obscures the number of responses in each category.
+- @fig-wvs-edu-health-barplot(b) is a \index{relative frequency bar plot} **relative frequency bar plot**, illustrating the row proportions from @tbl-wvs-edu-health-row-prop. It displays the proportions of responses within each educational level, making it useful for comparing distributions. However, it obscures the number of responses in each category.
 
--   @fig-wvs-edu-health-barplot(c) is a \index{dodged bar plot} **dodged bar plot**, with separate bars for each health status category displayed for each Educational_level. This plot also reflects the data in @tbl-wvs-edu-health, but makes it easier to identify of the number of responses for each `Health_status` category within each educational level. However, it also does not show the proportions that indicate the distribution of health status within educational level.
+- @fig-wvs-edu-health-barplot(c) is a \index{dodged bar plot} **dodged bar plot**, with separate bars for each health status category displayed for each Educational_level. This plot also reflects the data in @tbl-wvs-edu-health, but makes it easier to identify of the number of responses for each `Health_status` category within each educational level. However, it also does not show the proportions that indicate the distribution of health status within educational level.
 
 All three plots in @fig-wvs-edu-health-barplot are consistent with the observation that in the WVS data the distribution of `Health_status` is fairly similar across different groups of `Educational_level`.
 
@@ -1194,7 +1241,7 @@ ggplot(wvs_edu_health_cc, aes(x = Education_level, fill = Health_status)) +
   theme(legend.position = "bottom")
 
 ```
-**Mosaic plots** \index{mosaic plots} combine aspects of relative frequency and dodged bar plots by showing the size of the levels of the explanatory variable and relative frequency of the response.  @fig-wvs-edu-health-mosaic is a  mosaic plot of the association between educational level (the columns in the plot) and health status (the stacked bars).  More of the respondents reported a `Middle` educational level, so it is the widest column.  The column for `High` educational level is the narrowest.  Within each column, the stacked bars show relative frequencies of `Health_status`.  As with the other three types of bar plots, the explanatory variable is normally used for the columns.
+**Mosaic plots** \index{mosaic plots} combine aspects of relative frequency and dodged bar plots by showing the size of the levels of the explanatory variable and relative frequency of the response. @fig-wvs-edu-health-mosaic is a mosaic plot of the association between educational level (the columns in the plot) and health status (the stacked bars). More of the respondents reported a `Middle` educational level, so it is the widest column. The column for `High` educational level is the narrowest. Within each column, the stacked bars show relative frequencies of `Health_status`. As with the other three types of bar plots, the explanatory variable is normally used for the columns.
 
 ```{r fig-wvs-edu-health-mosaic}
 #| label: fig-wvs-edu-health-mosaic
@@ -1220,7 +1267,7 @@ ggplot(wvs_edu_health_cc) +
 
 What if the question of interest reversed the roles of the explanatory and response variables: given that someone's reported health status is very good, are they more likely to have a high education level?
 
-In @tbl-wvs-edu-health-col-prop counts have been replaced by column proportions. The columns show the conditional distributions of educational level for each reported health status. In this table, `Health_status` serves as the explanatory variable for the response `Educational_level`. Among the respondents reporting `Very Good` for `Health_status`,  31.1%  had a bachelor's degree or higher. In contrast, among the respondents reporting `Very Poor`, only 15.1% had a bachelor's degree or higher. If someone reports `Very Good`, they are approximately twice as likely to have a high education than someone who reports `Very Poor`. 
+In @tbl-wvs-edu-health-col-prop counts have been replaced by column proportions. The columns show the conditional distributions of educational level for each reported health status. In this table, `Health_status` serves as the explanatory variable for the response `Educational_level`. Among the respondents reporting `Very Good` for `Health_status`, 31.1% had a bachelor's degree or higher. In contrast, among the respondents reporting `Very Poor`, only 15.1% had a bachelor's degree or higher. If someone reports `Very Good`, they are approximately twice as likely to have a high education than someone who reports `Very Poor`. 
 
 ```{r wvs-edu-health-col-proportion}
 #| label: tbl-wvs-edu-health-col-prop
@@ -1246,16 +1293,16 @@ wvs_edu_health_cc |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-What does the number  `r t_cprop["Lower", "Poor"]`  represent in the table?[^intro-to-data-9]
+What does the number `r t_cprop["Lower", "Poor"]` represent in the table?[^intro-to-data-9]
 :::
 
-[^intro-to-data-9]: Among the participants with 'Poor' health status  `r t_cprop["Lower", "Poor"] * 100` % have less than a secondary school education.
+[^intro-to-data-9]: Among the participants with 'Poor' health status `r t_cprop["Lower", "Poor"] * 100` % have less than a secondary school education.
 
 ::: {.guidedpractice data-latex=""}
 Among the participants reporting `Fair` health status, what proportion have a secondary or higher education? [^intro-to-data-10]
 :::
 
-[^intro-to-data-10]:  `r t_cprop["Middle", "Fair"]`  +  `r t_cprop["High", "Fair"]`  =  `r t_cprop["Middle", "Fair"] + t_cprop["High", "Fair"]` , or almost  70% .
+[^intro-to-data-10]: `r t_cprop["Middle", "Fair"]` + `r t_cprop["High", "Fair"]` = `r t_cprop["Middle", "Fair"] + t_cprop["High", "Fair"]` , or almost 70% .
 
 \index{data!World Values Survey|)}
 
@@ -1274,7 +1321,7 @@ mean_carbon_dt <- round(mean(df$Carbon_Storage_lb[a]), 1)
 med_carbon_dt <- round(median(df$Carbon_Storage_lb[a]), 1)
 ```
 
-How does the amount of stored carbon (`Carbon_Storage_lb`) and the rate at which carbon is sequestered (`Carbon_Sequestration_lb`) vary by tree condition?  In statistical terms, what is the relationship between the explanatory variable tree condition and the response variable carbon storage?
+How does the amount of stored carbon (`Carbon_Storage_lb`) and the rate at which carbon is sequestered (`Carbon_Sequestration_lb`) vary by tree condition? In statistical terms, what is the relationship between the explanatory variable tree condition and the response variable carbon storage?
 
 `Condition` is an ordered categorical variable with levels "Dead", "Poor", "Fair", and "Good". As defined in the [training manual](https://www.portland.gov/sites/default/files/2020/training-book-2019-web-version.pdf) for the tree inventory project:
 
@@ -1286,7 +1333,7 @@ How does the amount of stored carbon (`Carbon_Storage_lb`) and the rate at which
 
 - "Good": Tree is an excellent representative for its species. Roots are sound, trunk is solid with no bark damage, and crown is full with no significant structural problems. No wounds, decay, conks, cavities, root heaving or other symptoms.
 
-@tbl-trees-condition-frequency shows that the large majority (more than 86%) of the trees are in "Fair" condition.  While there are a few dead trees in the complete inventory, there were none in this random sample of 500.
+@tbl-trees-condition-frequency shows that the large majority (more than 86%) of the trees are in "Fair" condition. While there are a few dead trees in the complete inventory, there were none in this random sample of 500.
 
 ```{r trees-condition-freq-tbl}
 #| label: tbl-trees-condition-frequency
@@ -1305,9 +1352,9 @@ pdxTrees_parks_sample |>
 
 ```
 
-The \index{side-by-side box plots} **side-by-side box plots**  in @fig-trees-condition-carbon-store-boxplot show how carbon storage varies with tree condition. Unsurprisingly, trees in better condition ("Fair" or "Good") store more carbon than trees in poor condition. In the box plots, the median amount of carbon storage is higher for the Fair and Good groups than for the Poor group. Yet while many trees in poor condition are storing relatively low amounts of carbons, some are still storing more than 2,000 lbs of carbon. 
+The \index{side-by-side box plots} **side-by-side box plots** in @fig-trees-condition-carbon-store-boxplot show how carbon storage varies with tree condition. Unsurprisingly, trees in better condition ("Fair" or "Good") store more carbon than trees in poor condition. In the box plots, the median amount of carbon storage is higher for the Fair and Good groups than for the Poor group. Yet while many trees in poor condition are storing relatively low amounts of carbons, some are still storing more than 2,000 lbs of carbon. 
 
-@fig-trees-condition-carbon-store-violin offers a different view with  \index{side-by-side violin plots} **side-by-side violin plots** .  Each \index{violin plot} **violin plot** is a hybrid of a box plot and density plot. The simplicity of a box plot makes it easy to identify quartiles and outliers, but hides detail on the data density of the response. Violin plots add this information by making the "violin" wider at values of the response where there are more observations. The violin plots provide more information about the shape of the distributions, showing how the trees storing the most carbon tend to be in the "Fair" and "Good" groups.  The violin plots shown here contain some of the information in a box plot; the red dots denote the median carbon storage at each level of tree condition, and the vertical bars extend from the first to the third quantile.  
+@fig-trees-condition-carbon-store-violin offers a different view with \index{side-by-side violin plots} **side-by-side violin plots** . Each \index{violin plot} **violin plot** is a hybrid of a box plot and density plot. The simplicity of a box plot makes it easy to identify quartiles and outliers, but hides detail on the data density of the response. Violin plots add this information by making the "violin" wider at values of the response where there are more observations. The violin plots provide more information about the shape of the distributions, showing how the trees storing the most carbon tend to be in the "Fair" and "Good" groups. The violin plots shown here contain some of the information in a box plot; the red dots denote the median carbon storage at each level of tree condition, and the vertical bars extend from the first to the third quantile.  
 
 
 
@@ -1369,7 +1416,7 @@ The details revealed in graphs often give rise to interesting questions to pursu
 
 What can be learned from the `crabs` data about the attraction of male satellites to females?
 
-@fig-crabs-color-spine-stacked-satell-boxplot uses stacked box plots to show how the number of male satellites varies with the color of the female (plot a) and the conditions of her spine (plot b).  In this sample of 173 crabs, male satellites favor lighter colored females. As female carapace colors change from dark to light the median number of satellites increases. The median number of satellites is larger than 4 for light medium females, while at least 50% of dark females have no satellites (since the median is 0). The outliers in the box plot corresponding to `dark` show that 3 of the dark females have attracted 8 or more satellites.  
+@fig-crabs-color-spine-stacked-satell-boxplot uses stacked box plots to show how the number of male satellites varies with the color of the female (plot a) and the conditions of her spine (plot b). In this sample of 173 crabs, male satellites favor lighter colored females. As female carapace colors change from dark to light the median number of satellites increases. The median number of satellites is larger than 4 for light medium females, while at least 50% of dark females have no satellites (since the median is 0). The outliers in the box plot corresponding to `dark` show that 3 of the dark females have attracted 8 or more satellites.  
 
 In contrast, the relationship between number of satellites and spine condition shows no clear pattern. Females with one worn or broken spine have fewer satellites that either of the other two categories.
 
@@ -1472,7 +1519,7 @@ ggplot(crabs, aes(x = width, y = weight))  +
 
 ```
 
-The relationship between `width` and `weight` is strong enough that it would be reasonable to expect that relationship between `width` and `sattel` would be similar to that between `weight` and `satell`. The two scatterplots in @fig-crabs-satell-width-weight-scatter confirm that is the case. @fig-crabs-satell-width-weight-scatter(a) shows a scatterplot of the response `satell` against the explanatory variable `width`; in @fig-crabs-satell-width-weight-scatter(b) `weight` has replaced `width`. Neither of these relationships is linear because of  the large number of crabs with no satellites depicted in the band of points along the horizontal axis.  
+The relationship between `width` and `weight` is strong enough that it would be reasonable to expect that relationship between `width` and `sattel` would be similar to that between `weight` and `satell`. The two scatterplots in @fig-crabs-satell-width-weight-scatter confirm that is the case. @fig-crabs-satell-width-weight-scatter(a) shows a scatterplot of the response `satell` against the explanatory variable `width`; in @fig-crabs-satell-width-weight-scatter(b) `weight` has replaced `width`. Neither of these relationships is linear because of the large number of crabs with no satellites depicted in the band of points along the horizontal axis.  
 ```{r}
 #| label: fig-crabs-satell-width-weight-scatter
 #| fig-cap: |
@@ -1504,7 +1551,7 @@ r_weight_satell <- round(cor(crabs$weight, crabs$satell), 2)
 
 **Correlation**
 
-**Correlation** \index{correlation} is a numerical summary statistic that measures the strength of a linear relationship between two variables. It is denoted by $r$, the \index{correlation coefficient} **correlation coefficient**,  which takes on values between -1 and 1. The closer $r$ is to 1 or -1, the stronger the linear relationship.
+**Correlation** \index{correlation} is a numerical summary statistic that measures the strength of a linear relationship between two variables. It is denoted by $r$, the \index{correlation coefficient} **correlation coefficient**, which takes on values between -1 and 1. The closer $r$ is to 1 or -1, the stronger the linear relationship.
 
 ```{r }
 #| include: false
@@ -1581,7 +1628,7 @@ grid.arrange(p1, p2, p3, p4, p5, p6, p7, p8, nrow = 2)
 
 The correlation between two variables $x$ and $y$ is given by:
 $$
-  r =  \frac{1}{n-1}\sum^{n}_{i=1}
+  r = \frac{1}{n-1}\sum^{n}_{i=1}
   \left(\frac{x_{i}-\overline{x}}
   {s_{x}}\right)\left(\frac{y_{i}-\overline{y}}{s_{y}}\right),
 $$ {#eq-correlation-equation}
@@ -1606,11 +1653,11 @@ missing <- all_countries - cc_pairs
 
 ```
 
-When the relationship between explanatory and response variables is linear, a correlation coefficient near 1 or -1 indicate that the linear relationship is a strong one.  But large correlation coefficients can occur in relationships that are not linear, so a correlation coefficient itself does not imply that a relationship is linear.
+When the relationship between explanatory and response variables is linear, a correlation coefficient near 1 or -1 indicate that the linear relationship is a strong one. But large correlation coefficients can occur in relationships that are not linear, so a correlation coefficient itself does not imply that a relationship is linear.
 
 \index{data!wdi\_2022|(}
 
-@fig-wdi-2022-income-infant-mortality is a scatterplot of infant mortality vs per-capita income for `r cc_pairs` countries using the dataset `wdi_2022` abstracted from the 2022 World Bank Indicators of economic development. ^[The full data set includes data on `r all_countries` countries, but data on both income and infant mortality was not available for `r missing` countries.]    Infant mortality is calculated as the number of  infant deaths before 1 year of age among 1,000 live births.  Per-capita income is measured in US dollars but is adjusted for the buying power of each currency in its own country, using an economic measure called purchasing power parity. The [`wdi_2022`](http://openintrostat.github.io/openintro/reference/wdi_2022.html)  data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package. 
+@fig-wdi-2022-income-infant-mortality is a scatterplot of infant mortality vs per-capita income for `r cc_pairs` countries using the dataset `wdi_2022` abstracted from the 2022 World Bank Indicators of economic development. ^[The full data set includes data on `r all_countries` countries, but data on both income and infant mortality was not available for `r missing` countries.] Infant mortality is calculated as the number of infant deaths before 1 year of age among 1,000 live births. Per-capita income is measured in US dollars but is adjusted for the buying power of each currency in its own country, using an economic measure called purchasing power parity. The [`wdi_2022`](http://openintrostat.github.io/openintro/reference/wdi_2022.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package. 
 
 The correlation between infant mortality and income is `r r_cc `, indicating a potentially strong, negative relationship. However, @fig-wdi-2022-income-infant-mortality reveals the importance of visualizing the relationship instead of relying solely on the correlation coefficient. While infant mortality does tend to decrease as income increases, the relationship would be better summarized with a curve rather than a straight line. An increase in income per capita of $25,000 is associated with a much more drastic change in infant mortality rate at lower rather than higher income per capita.
 
@@ -1901,11 +1948,11 @@ dds_reformat <- dds.discr |>
   )
 ```    
 
-In the United States, individuals with developmental disabilities typically receive services and support from state governments. These disabilities are generally lifetime chronic conditions such as autism and cerebral palsy.  In California, funds are allocated to developmentally-disabled residents through the California Department of Developmental Services (DDS) and individuals receiving funds are referred to as ‘consumers’. California law specifies that no individual may be denied funds or services based on their ethnicity, age or gender.
+In the United States, individuals with developmental disabilities typically receive services and support from state governments. These disabilities are generally lifetime chronic conditions such as autism and cerebral palsy. In California, funds are allocated to developmentally-disabled residents through the California Department of Developmental Services (DDS) and individuals receiving funds are referred to as ‘consumers’. California law specifies that no individual may be denied funds or services based on their ethnicity, age or gender.
 
 In the early 2000s, a team of researchers examined the annual expenditures on consumers by ethnicity and found that mean annual expenditures for Hispanic consumers were approximately one-third of that for White non-Hispanic consumers. This finding led to allegations of ethnic discrimination against the California DDS.
 
-The dataset, `dds.discr`, from the R package `openintro`, represents a sample of 1,000 DDS consumers (out of a total population of approximately 250,000). It includes information on age, gender, ethnicity, and the amount of financial support provided per consumer by the DDS.  ^[The dataset is based on real attributes of consumers but has been altered to maintain privacy.] The [`dds.dscr`](http://openintrostat.github.io/openintro/reference/dds.discr.html)  data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package. This dataset also appears in @taylor2014simpson, which provides a similar but more detailed analysis than that presented here.
+The dataset, `dds.discr`, from the R package `openintro`, represents a sample of 1,000 DDS consumers (out of a total population of approximately 250,000). It includes information on age, gender, ethnicity, and the amount of financial support provided per consumer by the DDS. ^[The dataset is based on real attributes of consumers but has been altered to maintain privacy.] The [`dds.dscr`](http://openintrostat.github.io/openintro/reference/dds.discr.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package. This dataset also appears in @taylor2014simpson, which provides a similar but more detailed analysis than that presented here.
 
 @tbl-dds-variables shows the definitions of the variables in the dataset.
 
@@ -1934,7 +1981,7 @@ ratio_eth <- round(100 * m_hisp/m_not_hisp, 1)
 
 Do the distributions of expenditures across ethnic groups suggest the possibility of ethnic bias, as claimed in the original assertion? The table @tbl-dds-exp-ethnicity-summ displays the mean and median expenditures (rounded to the nearest dollar) alongside the number of observations in each ethnic group. The mean expenditures certainly vary across groups.
 
-Among groups with more than 100 observations, the largest discrepancy is between Hispanic and White non-Hispanic, with mean expenditures of \$`r comma(m_hisp)` and \$`r comma(m_not_hisp)`, respectively. Hispanic expenditures were `r ratio_eth`% of those for White non-Hispanics, suggesting the possibility of bias in funding.  This case study focuses on those two ethnic groups.
+Among groups with more than 100 observations, the largest discrepancy is between Hispanic and White non-Hispanic, with mean expenditures of \$`r comma(m_hisp)` and \$`r comma(m_not_hisp)`, respectively. Hispanic expenditures were `r ratio_eth`% of those for White non-Hispanics, suggesting the possibility of bias in funding. This case study focuses on those two ethnic groups.
 
 
 ```{r dds-exp-by-ethnicity-summ}
@@ -1964,9 +2011,9 @@ dds_reformat |>
   )
   
 ```
-Does this association between expenditures and ethnicity imply ethnic discrimination, or might additional factors influence this apparent relationship? There is good reason to expect a strong relationship between age and funding levels. As consumers age, they are less likely to live with parents or guardians and more likely to require increased assistance for housing, food, and supportive care. The six levels in `age.cohort` were constructed with this progression in mind.  The data in @tbl-dds-exp-ethnicity-summ have been combined across the age categories, "lumping" the data into a single group for each ethnicity. When data are combined across levels of a categorical variable it is termed \index{aggregated data} **aggregated data**.  Data aggregated across age groups cannot show any relationship between age and expenditures.
+Does this association between expenditures and ethnicity imply ethnic discrimination, or might additional factors influence this apparent relationship? There is good reason to expect a strong relationship between age and funding levels. As consumers age, they are less likely to live with parents or guardians and more likely to require increased assistance for housing, food, and supportive care. The six levels in `age.cohort` were constructed with this progression in mind. The data in @tbl-dds-exp-ethnicity-summ have been combined across the age categories, "lumping" the data into a single group for each ethnicity. When data are combined across levels of a categorical variable it is termed \index{aggregated data} **aggregated data**. Data aggregated across age groups cannot show any relationship between age and expenditures.
 
-The side-by-side box plots in @fig-dds-exp-age-boxplot show the strong, positive relationship between age category and expenditures in Hispanic and White non-Hispanic consumers.  Median expenditures gradually increase until age 17, then increase noticeably in the 18 - 21 age group, followed by larger increases in the last two categories, when consumers are more likely to be living in settings requiring additional financial support from the DDS. @tbl-dds-exp-age-summ shows the mean and median expenditures in each of the age categories.
+The side-by-side box plots in @fig-dds-exp-age-boxplot show the strong, positive relationship between age category and expenditures in Hispanic and White non-Hispanic consumers. Median expenditures gradually increase until age 17, then increase noticeably in the 18 - 21 age group, followed by larger increases in the last two categories, when consumers are more likely to be living in settings requiring additional financial support from the DDS. @tbl-dds-exp-age-summ shows the mean and median expenditures in each of the age categories.
 
 
 
@@ -2017,7 +2064,7 @@ dds_reformat |>
 
 California routinely records the age and ethnic distributions in its state population and found that in 2007 --- the time these DDS data were analyzed --- Hispanics tended to be younger than White non-Hispanics. ^[The 2007 [California Current Population Survey Report](https://dof.ca.gov/wp-content/uploads/sites/352/Reports/Demographic_Reports/documents/CACPS07_final.pdf) reported that "The median age for all race/ethnic groups in California was 34, ranging from 41 for Whites to 27 for Hispanics".]
 
-The bar plots in @fig-dds-eth-age-barplot show a similar relationship between age and ethnicity in the `dds.discr` data.  The dodged bar plot shows that up until age 21, fewer consumers in each age group are White non-Hispanic.  That trend reverses in the two age groups older than 22.  The relative frequency bar plot provides another view of this phenomenon -- increasing proportions of White non-Hispanic consumers across age groups, from approximately 27% in the 0 - 5 age group to more than 75% in the 51+ age group.
+The bar plots in @fig-dds-eth-age-barplot show a similar relationship between age and ethnicity in the `dds.discr` data. The dodged bar plot shows that up until age 21, fewer consumers in each age group are White non-Hispanic. That trend reverses in the two age groups older than 22. The relative frequency bar plot provides another view of this phenomenon -- increasing proportions of White non-Hispanic consumers across age groups, from approximately 27% in the 0 - 5 age group to more than 75% in the 51+ age group.
 
 
 
@@ -2048,7 +2095,7 @@ ggplot(dds_plot, aes(x = age.cohort, fill = ethnicity)) +
 
 ```
 
-How might this age/ethnicity/expenditure relationship lead to @tbl-dds-exp-ethnicity-summ when age of the consumer is not accounted for?  A hypothetical example helps illustrate what might happen when data are aggregated over an important variable.
+How might this age/ethnicity/expenditure relationship lead to @tbl-dds-exp-ethnicity-summ when age of the consumer is not accounted for? A hypothetical example helps illustrate what might happen when data are aggregated over an important variable.
 
 ```{r calcs-for-simpson-example}
 bill_young_1 <- 100
@@ -2073,29 +2120,29 @@ tot_bill_b_2 <- bill_young_1 * young_b + bill_old_1 * old_b
 ```
 
 
-Suppose a health care organization is being audited for the billing at its two urgent care clinics, Clinic A and Clinic B. The auditor finds that the average charge per patient at Clinic A is \$122.50 but is  \$102.50 at Clinic B. The auditor tells the CEO that the staff at Clinic A seems to be overcharging, in violation of federal and state law.  
+Suppose a health care organization is being audited for the billing at its two urgent care clinics, Clinic A and Clinic B. The auditor finds that the average charge per patient at Clinic A is \$122.50 but is \$102.50 at Clinic B. The auditor tells the CEO that the staff at Clinic A seems to be overcharging, in violation of federal and state law.  
 
-The data analytics team at the organization notices that the auditor has not accounted for different patient age mix at the two clinics. Clinic A is located at its community hospital in the suburbs, while B is located in a pharmacy in the financial district.   The patients in the financial district location tend to work in the technology sector and be younger than those in the suburban location, and older patients tend to have more serious conditions.  For simplicity, assume that patients age 50 or older are billed \$125 for each visit; patients less than 50 are billed $100 per visit.
+The data analytics team at the organization notices that the auditor has not accounted for different patient age mix at the two clinics. Clinic A is located at its community hospital in the suburbs, while B is located in a pharmacy in the financial district. The patients in the financial district location tend to work in the technology sector and be younger than those in the suburban location, and older patients tend to have more serious conditions. For simplicity, assume that patients age 50 or older are billed \$125 for each visit; patients less than 50 are billed $100 per visit.
 
-The auditor's data are based on a sample of 400 total visits to the two clinics, 200 to each.  The data are also evenly divided between the age groups, with 200 patients in each of the two age groups. As expected, the distributions of patient ages differ in the two clinics.  In Clinic A 10% of the patients are less than 50 years old; 90% are 50 or older.  In Clinic B the reverse is true.  
+The auditor's data are based on a sample of 400 total visits to the two clinics, 200 to each. The data are also evenly divided between the age groups, with 200 patients in each of the two age groups. As expected, the distributions of patient ages differ in the two clinics. In Clinic A 10% of the patients are less than 50 years old; 90% are 50 or older. In Clinic B the reverse is true.  
 
 @tbl-simpson-billing-example summarizes the data and adds a two columns showing total and per patient billing for each clinic.
 
     
-| Clinic   | Patients $< 50$ | Patients $\ge 50$ | Total billing |  Per patient billing |
+| Clinic | Patients $< 50$ | Patients $\ge 50$ | Total billing | Per patient billing |
 | -------- | ----------------| ----------------- | ------------- | -------------------- | 
-|  A       | 20               | 180              |    \$24,500   |    \$122.50         |
-|  B       | 180              | 20               |    \$20,500   |    \$102.50          |
+| A | 20 | 180 | \$24,500 | \$122.50 |
+| B | 180 | 20 | \$20,500 | \$102.50 |
 
 : Patient billing by clinic and age, hypothetical example {#tbl-simpson-billing-example} 
 
-In clinic A, the total billing is (20)(100)  + (180)(125) = \$24,500, an average charge of $24,500/200 = \$122.50 per patient, while in B, the total billing is (180)(100) + (90)(125) = \$20,500, an average charge of \$105.50 dollars per patient.
+In clinic A, the total billing is (20)(100) + (180)(125) = \$24,500, an average charge of $24,500/200 = \$122.50 per patient, while in B, the total billing is (180)(100) + (90)(125) = \$20,500, an average charge of \$105.50 dollars per patient.
 
-The auditor's calculations were correct, but Clinic A is not overcharging. By aggregating data across the two age groups the auditor failed to account for the different age distributions in the clinics.  Within each age group, Clinic A charges the same as B, but its total billing is larger because it treats older patients.  Age is a \index{confounding variable} **confounding variable** , a variable that is associated with both response and explanatory variables and influences the explanatory/response relationship.  Confounding variables are also called confounders.  If a potential confounder was not measured, it is sometimes called a \index{lurking variable} **lurking variable**.
+The auditor's calculations were correct, but Clinic A is not overcharging. By aggregating data across the two age groups the auditor failed to account for the different age distributions in the clinics. Within each age group, Clinic A charges the same as B, but its total billing is larger because it treats older patients. Age is a \index{confounding variable} **confounding variable** , a variable that is associated with both response and explanatory variables and influences the explanatory/response relationship. Confounding variables are also called confounders. If a potential confounder was not measured, it is sometimes called a \index{lurking variable} **lurking variable**.
 
 This particular example of a confounder illustrates \index{Simpson's Paradox} **Simpson's Paradox**, a setting in which an association observed in each of several groups may disappear or reverse direction when the groups are combined. In statistical terms, an association between two variables $X$ and $Y$ may disappear or reverse direction once data are partitioned into sub-populations based on a third variable $Z$. 
 
-The clinic billing example also illustrates the important distinction between an observed association and a causal relationship.  Based on the association between clinic and average billing, the auditor mistakenly concluded that clinic staff were the cause of the differential billing.  Instead, the different age distributions at the two clinics were the cause.
+The clinic billing example also illustrates the important distinction between an observed association and a causal relationship. Based on the association between clinic and average billing, the auditor mistakenly concluded that clinic staff were the cause of the differential billing. Instead, the different age distributions at the two clinics were the cause.
 
 
 ```{r}
@@ -2140,7 +2187,7 @@ text(0.595, 0.565, "?",
 par(par_og) # restore original par
 ```
 
-A closer look at the calculations for the average billing helps explain Simpson's Paradox.  For Clinic A, the average is 
+A closer look at the calculations for the average billing helps explain Simpson's Paradox. For Clinic A, the average is 
 \begin{align*}
   245.00 &= 24,500/200 \\
          &= \frac{(20)(100) + (180)(125)}{200} \\
@@ -2154,7 +2201,7 @@ A similar calculation for Clinic B shows
          &= (0.90)(100) + (0.10)(125).
 \end{align*}
 
-Both calculations are \index{weighted averages} **weighted averages**, calculations in which values are averaged after multiplying by weights rather than simply added then divided by the number of values (i.e., multiplied by the reciprocal of the number of values).  Clinic A has a smaller weight than B for the \$100 charge and a larger weight for the \$125 charge.  When the data are not partitioned by age, per patient average charges are weighted averages across the categories of age.  Age is affecting the average even when not used explicitly in the analysis.
+Both calculations are \index{weighted averages} **weighted averages**, calculations in which values are averaged after multiplying by weights rather than simply added then divided by the number of values (i.e., multiplied by the reciprocal of the number of values). Clinic A has a smaller weight than B for the \$100 charge and a larger weight for the \$125 charge. When the data are not partitioned by age, per patient average charges are weighted averages across the categories of age. Age is affecting the average even when not used explicitly in the analysis.
 
 ```{r }
 #| include: false
@@ -2169,15 +2216,15 @@ terms_chp_1 <- c(terms_chp_1, c("weighted average",
 
 
 ::: {.workedexample data-latex=""}
-Simpson's Paradox can create even more surprising results.  Suppose that the staff at Clinic A is more efficient than that at B, so that billing per patient in each age category is less in A than in B.  Specifically, assume that Clinic A staff bill \$90 for a patient less than 50 years old, and \$115 per patient for older patients, instead of the \$100 and \$125 in B.  Show that even though its billing is less than that in Clinic B for each age group, its overall average charge per patient is larger.
+Simpson's Paradox can create even more surprising results. Suppose that the staff at Clinic A is more efficient than that at B, so that billing per patient in each age category is less in A than in B. Specifically, assume that Clinic A staff bill \$90 for a patient less than 50 years old, and \$115 per patient for older patients, instead of the \$100 and \$125 in B. Show that even though its billing is less than that in Clinic B for each age group, its overall average charge per patient is larger.
 
 ------------------------------------------------------------------------
 
-Since the billing in Clinic B has not changed, its average billing remains \$102.50.  The total billing in A will now be (20)(90) + (180)(115) = \$22,500, for an overall average of \$112.50.  Had this been the case in the hypothetical example, the auditor would have claimed that Clinic A was over-charging, even though it billed patients in both age categories less than B.
+Since the billing in Clinic B has not changed, its average billing remains \$102.50. The total billing in A will now be (20)(90) + (180)(115) = \$22,500, for an overall average of \$112.50. Had this been the case in the hypothetical example, the auditor would have claimed that Clinic A was over-charging, even though it billed patients in both age categories less than B.
 :::
 
 
-Simpson's Paradox is at work in the `dds.discr` data.  In @tbl-dds-exp-ethnicity-summ the overall mean expenditures are less for Hispanics versus White non-Hispanics (\$`r m_hisp` versus \$`r m_not_hisp`).  @tbl-dds-exp-simpson illustrates the effect of adjusting for age by calculating average expenditures within each age category.  The difference column (`Hispanic` - `White non-Hispanic` expenditures) shows that in every age category but one (18 - 21) average expenditure for Hispanics are in fact larger than that for White non-Hispanics.
+Simpson's Paradox is at work in the `dds.discr` data. In @tbl-dds-exp-ethnicity-summ the overall mean expenditures are less for Hispanics versus White non-Hispanics (\$`r m_hisp` versus \$`r m_not_hisp`). @tbl-dds-exp-simpson illustrates the effect of adjusting for age by calculating average expenditures within each age category. The difference column (`Hispanic` - `White non-Hispanic` expenditures) shows that in every age category but one (18 - 21) average expenditure for Hispanics are in fact larger than that for White non-Hispanics.
 
 
 ```{r dds-exp-simpson-tbl}
@@ -2217,7 +2264,7 @@ dds_simpson_tbl |>
 As in the hypothetical example, examining weighted averages explains the difference between overall and within age category averages.
 
 ::: {.workedexample data-latex=""}
-@tbl-dds-rel-freq-ethnicity shows the proportions of Hispanics and White non-Hispanics in each of the age categories.  Show that the overall average expenditures for Hispanics and White non-Hispanics are weighted averages, with weights taken from the proportions within age groups. Explain the result.
+@tbl-dds-rel-freq-ethnicity shows the proportions of Hispanics and White non-Hispanics in each of the age categories. Show that the overall average expenditures for Hispanics and White non-Hispanics are weighted averages, with weights taken from the proportions within age groups. Explain the result.
 ```{r dds-rel-freq-ethnicity}
 #| label: tbl-dds-rel-freq-ethnicity
 #| tbl-cap: |
@@ -2306,9 +2353,9 @@ par(par_og) # restore original par
 
 ### Summary
 
-This chapter introduced important concepts in summarizing data numerically and graphically, both for individual variables and for relationships between variables.  The appropriate methods for summarizing data depend on the data type.  Categorical variables are summarized in tables and bar plots.  With numerical variables, summary statistics such as the mean or median characterize the center of a distribution; standard deviations and interquartile ranges are used to characterize its spread.  Beeswarm plots, box plots, violin plots, histograms and density plots all provide visual displays of the distributions of numerical variables.  These fundamental ways of exploring distributions will be used in many ways throughout the remaining chapters.
+This chapter introduced important concepts in summarizing data numerically and graphically, both for individual variables and for relationships between variables. The appropriate methods for summarizing data depend on the data type. Categorical variables are summarized in tables and bar plots. With numerical variables, summary statistics such as the mean or median characterize the center of a distribution; standard deviations and interquartile ranges are used to characterize its spread. Beeswarm plots, box plots, violin plots, histograms and density plots all provide visual displays of the distributions of numerical variables. These fundamental ways of exploring distributions will be used in many ways throughout the remaining chapters.
 
-The relationship or association between two variables can be summarized in contingency tables (two categorical variables), side-by-side box or violin plots (one categorical and one continuous variable), or scatterplots (two continuous variables).  It is important to distinguish between simple associations and causal relationships.  Most relationships observed in data are simple associations; studies designed to establish causal relationships are examined in @sec-collecting-data.
+The relationship or association between two variables can be summarized in contingency tables (two categorical variables), side-by-side box or violin plots (one categorical and one continuous variable), or scatterplots (two continuous variables). It is important to distinguish between simple associations and causal relationships. Most relationships observed in data are simple associations; studies designed to establish causal relationships are examined in @sec-collecting-data.
 
 
 ### Terms
