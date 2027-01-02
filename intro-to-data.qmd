@@ -6,7 +6,7 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-The discipline of statistics addresses the three issues: How can data best be collected? How should it be organized, summarized, and explored? What can be learned from the data?  
+The discipline of statistics addresses three issues: How can data best be collected? How should it be organized, summarized, and explored? What can be learned from the data?  
 
 This chapter provides an introduction to methods for summarizing and exploring data; the next chapter will discuss principles of collecting data. 
 :::
@@ -72,8 +72,9 @@ Data from the [Tree Inventory Project](https://www.portland.gov/trees/get-involv
 
 The tree inventory represents a substantial data collection effort; Portland Parks \& Recreation (a Bureau of the City of Portland, Oregon) partnered with communities to measure nearly 280,000 trees since 2010. Information such as size, condition, species, and location were measured for each tree and these measurements were also used to estimate quantities such as the rate at which carbon is sequestered and the amount stored. ^[Carbon sequestration and storage cannot be measured directly; it is predicted with equations that use features such as wood sampled from the tree and the health of its canopy. For simplicity this chapter treats the sequestration and storage as measurable quantities. ]
 
+@fig-trees-carbon-height-type shows how the relationship between carbon sequestration and tree height differs by functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without being familiar with these data or statistical methods, a viewer can glean some key ideas from the visualization. Most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots). Sequestration tends to increase with tree height but the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. 
 
-@fig-trees-carbon-height-type shows how the relationship between carbon sequestration and tree height differs by functional type for a sample of 500 trees in Portland parks from the tree inventory. Visualization is a powerful tool for exploring data as well as a compelling way to present data stories. Even without being familiar with these data, a viewer can already glean some key ideas from the visualization. Most of the trees are either broadleaf deciduous (red dots) or coniferous evergreen (purple dots). Sequestration tends to increase with tree height but the relationship between amount of carbon stored and tree height appears different for coniferous evergreen trees compared to the broadleaf deciduous trees. These and other data from the project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.
+These and other data from the Portland project are described in more detail in @sec-data-observations and are used later in the chapter to explore important principles behind summarizing and visualizing data, examining relationships between variables, and interpreting visualizations.  Perhaps more importantly, it will be used to understand more about carbon storage in trees.
 
 ```{r, message = F}
 #| label: fig-trees-carbon-height-type
@@ -122,6 +123,8 @@ When working with a dataset it is essential to understand the definitions of the
 Checking measurement units is a good starting point. A reliable data source should provide units of measurements and the definitions of the variables. Portland Parks & Recreation not only reported measurements units but also provides access to a [manual](https://www.portland.gov/sites/default/files/2020/training-book-2019-web-version.pdf) with the data protocol explaining how measurements were collected. For example, the manual notes that tree height should be recorded in feet and the final recorded measurement is an average of two measurements taken by two different team members.
 
 Some variables, such as `Carbon_Storage_lb`, cannot be measured directly and instead are estimated from observable features such as `Tree_Height` and `Condition`. The Portland team used tools available in [iTree](https://www.itreetools.org/) to estimate values for such variables. 
+
+There is an important distinction between `Carbon_Storage_lb` and `Carbon_Sequestration_lb`.  The former is an estimate of the total amount of carbon stored in a tree (measured in lbs); the latter is an estimate of the annual rate of carbon stored each year.  They provide data about the two questions how much carbon is a tree holding and how fast is it added to that cache.
 
 @tbl-pdxTreesDF shows data from 6 randomly selected trees from the `r portland_size` in this sample. Each row represents a **case** and each column represents a recorded characteristic, called a \index{variable} **variable**. A case may also be called an \index{observational unit} **observational unit**. Since these variables are being observed for each tree, the cases in these data are trees.
 
@@ -445,7 +448,7 @@ q2 <- round(var(x), 1)
 ```
 
 
-Recall that the distribution of a numerical variable is its collection of its values. The \index{mean} **mean** of the distribution is its numerical average; for a generic variable $x$ it is denoted by $\overline{x}$. If you were asked to guess one value from a distribution you would probably guess the mean. For that reason the mean is one measure of the center of a distribution.  It is not the only measure; another measure (the median) is introduced later.
+Recall that the distribution of a numerical variable is its collection of its values. The \index{mean} **mean** of the distribution is its numerical average; for a generic variable $x$ it is denoted by $\overline{x}$. If you were asked to guess one value from a distribution you would probably guess the mean. For that reason the mean is one measure of the center or location of a distribution.  It is not the only measure; another, the median is introduced later.
 
 The average amount of carbon sequestered annually by the `r portland_size` trees in this sample is calculated by summing all the sequestration values and dividing by the total number of trees, as illustrated below.
 
@@ -482,9 +485,7 @@ s^2 &= \frac{`r d1`^2 + (`r d2`)^2 + (`r d3`)^2 + \cdots + (`r dl`)^2}{`r sd_den
 &= `r q2`.
 \end{align*}
 
-The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case (lbs per year)^2^.  
-
-The deviations are squared so that observations either below or above the mean contribute positively.
+The denominator of the variance is $n-1$ (499) rather than $n$ (500) for reasons that will be explained later. The units of the variance are the square of the units of the original measurements, in this case (lbs per year)^2^.  The deviations are squared so that observations either below or above the mean contribute positively.
 
 The \index{standard deviation} **standard deviation** $s$ is the square root of the variance and so has the same units of measurement of the variable.
 $$
@@ -516,7 +517,7 @@ $$
 :::
 
 
-The standard deviation is a measure of spread of a distribution.  Distributions with widely dispersed values will have larger standard deviations than those with values that tend to cluster near the mean.  
+The standard deviation is a measure of spread of a distribution.  Distributions with widely dispersed values will have larger standard deviations than those with values that cluster near the mean.  
 
 Together, the mean and standard deviation are \index{summary statistics} **summary statistics** for the center and spread of a distribution.  While they have intuitive appeal, they have some weaknesses.  They provide no information about how the distribution looks (its shape, defined later), and even a few  large or small observations can have a substantial effect on the mean and standard deviation.  
 
@@ -525,7 +526,7 @@ Together, the mean and standard deviation are \index{summary statistics} **summa
 How do the mean and standard deviation of the small dataset (2, 4, 6, 8, 10) change when the value 10 is replaced by 40? [^intro-to-data-401]
 :::
 
-[^intro-to-data-401]:  The mean changes from 6 to 12; the standard deviation from 3.2 to 15.8.
+[^intro-to-data-401]:  The mean changes from 6 to 12; the standard deviation from 3.2 to 15.8. (Calculations not shown.)
 
 \index{robust summary statistics} **Robust summary statistics** are measures of a distribution that are not sensitive to a few values. The mean and standard deviation are not robust because they can be influenced by a few large or small observations.  
 
@@ -576,7 +577,9 @@ dens_first_bin <- n_le_20 / (portland_size * 20)
 ```
 In the Portland tree sample, there are `r portland_size` trees. After the carbon sequestration values have been sorted in ascending order, the median `r format(med, nsmall = 2)` is the average of the observations in rows 250 and 251, `r middle_low` and `r format(middle_high, nsmall = 1)` respectively. The first and third quartiles of the distribution of carbon sequestration are $Q_1 = `r q1_r`$ and $Q_3 = `r format(q3_r, nsmall = 1)`$. The units of all these measurements are lbs per year.
 
-The \index{five number summary} **five number summary** provides a compact display summary statistics of a distribution.  It shows the largest and smallest observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Sequestration_lb`. Each year, these 500 trees remove between `r min_nr` and approximately `r max_r` lbs of carbon from the atmosphere. The median `r format(med, nsmall = 2)` lbs splits the data in half: 50% of these trees sequester at least `r format(med, nsmall = 2)` lbs of carbon per year. The middle 50% of the trees sequester between `r q1_r` and `r format(q3_r, nsmall = 1)` lbs of carbon per year.
+The \index{five number summary} **five number summary** provides a compact display of summary statistics of a distribution.  It shows the minimum (smallest) and maximum (largest) observations, the first and third quartiles, and the median. @tbl-trees-five-num-summ-carbon shows the five number summary for `Carbon_Sequestration_lb`. Each year, these 500 trees remove between `r min_nr` and approximately `r max_r` lbs of carbon from the atmosphere. The median `r format(med, nsmall = 2)` lbs splits the data in half: 50% of these trees sequester at least `r format(med, nsmall = 2)` lbs of carbon per year. The middle 50% of the trees sequester between `r q1_r` and `r format(q3_r, nsmall = 1)` lbs of carbon per year.
+
+The range of a distribution is the difference between the maximum and minimum observations and is one measure of spread by indicating how much space on the number line the distribution occupies.  It is a single number, not the pair of values minimum and maximum.  The range of the carbon sequestration distribution is `r max_r - min_r`.
 
 ```{r }
 #| include: false
@@ -621,6 +624,7 @@ st_q1 <- round(quantile(st_lb, probs = 0.25), 0)
 st_med <- round(median(st_lb), 0)
 st_q3 <- round(quantile(st_lb, probs = 0.75), 0)
 st_max <- round(max(st_lb), 0)
+st_min <- round(min(st_lb), 0)
 st_mean <- round(mean(st_lb), 0)
 st_iqr <- st_q3 - st_q1
 st_lower_inner <- st_q1 - 1.5 * st_iqr
@@ -635,10 +639,10 @@ st_n_le_2000 <- sum(st_lb <= 2000)
 ```
 
 ::: {.guidedpractice data-latex=""}
-The variable `Carbon_Storage_lb` is the total amount of carbon stored in a tree, accumulated over its lifetime, rather than the amount sequestered in a single year. @tbl-trees-five-num-summ-storage shows its five number summary. How do the median and interquartile range of carbon storage compare to those of carbon sequestration in @tbl-trees-five-num-summ-carbon? Why are the storage values so much larger?[^intro-to-data-storage-1]
+The variable `Carbon_Storage_lb` is the total amount of carbon stored in a tree, accumulated over its lifetime, rather than the amount sequestered in a single year. @tbl-trees-five-num-summ-storage shows its five number summary. What is the range of the distribution.  How do the median and interquartile range of carbon storage compare to those of carbon sequestration in @tbl-trees-five-num-summ-carbon? Why are the storage values so much larger?[^intro-to-data-storage-1]
 :::
 
-[^intro-to-data-storage-1]: The median carbon storage is `r comma(st_med)` lbs and the IQR is `r comma(st_q3)` $-$ `r comma(st_q1)` = `r comma(st_iqr)` lbs, compared with a median of `r format(med, nsmall = 2)` lbs per year and an IQR of `r iqr_r` lbs per year for carbon sequestration. Storage is the carbon a tree has accumulated over its whole life, so it is many times larger than the amount the tree adds in one year.
+[^intro-to-data-storage-1]: The range of the distribution is `r st_max - st_min`.  The median carbon storage is `r comma(st_med)` lbs and the IQR is `r comma(st_q3)` $-$ `r comma(st_q1)` = `r comma(st_iqr)` lbs, compared with a median of `r format(med, nsmall = 2)` lbs per year and an IQR of `r iqr_r` lbs per year for carbon sequestration. Storage is the carbon a tree has accumulated over its whole life, so it is many times larger than the amount the tree adds in one year.
 
 ```{r}
 #| label: tbl-trees-five-num-summ-storage
@@ -666,13 +670,15 @@ pdxTrees_parks_sample |>
   )
 ```
 
-The \index{interquartile range} **interquartile range** is the distance between the first and third quartile ($Q_3 - Q_1$). The IQR is the measures the spread of the middle 50% of the observations.
+The \index{interquartile range (IQR)} **interquartile range (IQR)** is the distance between the first and third quartile ($Q_3 - Q_1$). The IQR is the measures the spread of the middle 50% of the observations.
 
 
 ::: {.important data-latex=""}
-**Median and interquartile range **
+**Median, range and interquartile range **
 
 The **median** is the middle observation when data are ordered from smallest to largest. If there are an even number of observations, the median is the average of the two middle observations. It marks the 50^th^ percentile or second quartile of a distribution, or $Q_2$.
+
+The **range** of a distribution is the difference between the maximum and minimum observations.
 
 The **interquartile range** (IQR) is $Q_3 - Q_1,$ where $Q_1$ and $Q_3$ are the 25^th^ and 75^th^ percentiles of a distribution. 
 
@@ -691,12 +697,8 @@ terms_chp_1 <- c(terms_chp_1, c("standard deviation",
 ```
 
 
-<!--
-add iqr examples here using 9 and 10 random values of carbon seq  Also explain more detail contrasting these two measures of spread.  Perhaps 'why are there two measures of spread'
--->
 
-
-In addition to giving the range of the middle 50% of a distribution, the IQR is used to construct a yardstick for labeling unexpectedly large or small observations, called outliers.  The lower and upper \index{inner fences} **inner fences** of a distribution are $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$.  The lower and upper \index{outer fences} **outer fences** extend further than the inner fences and are $Q_1 - 3.0 \times \text{IQR}$ and $Q_3 + 3.0 \times \text{IQR}$.  Observations outside the inner fences are called \index{outliers} **outliers**.  Those beyond the outer fences are called \index{extreme outliers} **extreme outliers**.
+In addition to giving the range of the middle 50% of a distribution, the IQR is used to construct a yardstick for labeling \index{outliers} **outliers**, unexpectedly large or small observations.  The lower and upper \index{inner fences} **inner fences** of a distribution are $Q_1 - 1.5 \times \text{IQR}$ and $Q_3 + 1.5 \times \text{IQR}$.  The lower and upper \index{outer fences} **outer fences** extend further than the inner fences and are $Q_1 - 3.0 \times \text{IQR}$ and $Q_3 + 3.0 \times \text{IQR}$.  Observations outside the inner fences are called \index{outliers} **outliers**.  Those beyond the outer fences are called \index{extreme outliers} **extreme outliers**.
 
 
 ::: {.workedexample data-latex=""}
@@ -789,16 +791,14 @@ Describe the information in the box plot that is not visible in the five number 
 
 :::
 
-Loosely speaking, the tails of a distribution consist values distant from the center.  A box plot nicely provides details about the tails, but hides the detail of the center in a box.
+Loosely speaking, the tails of a distribution consist values distant from the center.  A box plot provides details about the tails, but hides the detail of the center in a box.
 
-*** 1/1/27: begin here ***
-
-
-
-@fig-trees-carbon-beeswarm-boxplot shows an aptly named **beeswarm plot** \index{beeswarm plot} in the upper panel with the earlier box plot in the lower panel.  Just as in the box plot, the horizontal axis shows values of carbon sequestration. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as carbon sequestration increases and the number of observations decreases.  
+The upper panel in @fig-trees-carbon-beeswarm-boxplot shows an aptly named **beeswarm plot** \index{beeswarm plot} for carbon sequestration, with the box plot in the lower panel.  Just as in the box plot, the horizontal axis shows values of carbon sequestration. In regions of the horizontal axis where the plot is wide, there are large numbers of observations. The plot narrows as carbon sequestration increases and the number of observations decreases.  
 
 
-It highlights an interesting feature of the distribution of sequestered carbon.  There are many trees sequestering relatively small amounts of carbon (`r n_le_20` of the `r portland_size` trees sequester 20 lbs or less per year), but a few sequester very large amounts, such as the `r n_over_100` trees above 100 lbs per year and one near `r max_r` lbs. Averages are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the variance of `Carbon_Sequestration_lb`, as well as why the mean (`r m_r` lbs per year) is larger than the median (`r format(med, nsmall = 2)` lbs per year).
+The beeswarm plot highlights an interesting feature of the distribution of sequestered carbon.  There are many trees sequestering relatively small amounts of carbon (`r n_le_20` of the `r portland_size` trees sequester 20 lbs or less per year), but a few sequester very large amounts, such as the `r n_over_100` trees above 100 lbs per year and one near `r max_r` lbs. Forestry programs with limited resources may benefit  from identifying and caring for the types of trees which sequester large amount of carbon each year
+
+Unlike the median and IQR, averages and standard deviations are sensitive to extreme values at one end of a distribution. The large values in the right tail of the beeswarm plot explain the large value for the standard deviation of `Carbon_Sequestration_lb`, as well as why the mean (`r m_r` lbs per year) is larger than the median (`r format(med, nsmall = 2)` lbs per year).
 
 ```{r}
 #| label: fig-trees-carbon-beeswarm-boxplot
@@ -1038,7 +1038,7 @@ ggplot(pdxTrees_parks_sample, aes(x = Carbon_Storage_lb)) +
   )
 ```
 
-The \index{mode} **mode** of a distribution is the location of its prominent peak. @fig-single-bi-multi-modal-plots shows examples with histograms that have one, two, or three major peaks. Such distributions are called \index{unimodal} **unimodal**, \index{bimodal} **bimodal**, and \index{multimodal} **multimodal**, respectively. Any distribution with more than two prominent peaks is called multimodal. Prominent is a subjective term, but it is usually clear in a histogram where the major peaks are. The apparent number of peaks may also change if the number of bins is changed; a general tip is to choose a sufficiently high number of bins to see the overall shape, but not so high that the histogram is excessively jagged.
+The \index{mode} **mode** of a distribution is the location of its prominent peak. @fig-single-bi-multi-modal-plots shows examples with histograms that have one, two, or three major peaks. Such distributions are called \index{unimodal} **unimodal**, \index{bimodal} **bimodal**, and \index{multimodal} **multimodal**, respectively. Any distribution with more than two prominent peaks is called multimodal. Prominent is a subjective term, but it is usually clear in a histogram where the major peaks are. The apparent number of peaks may also change if the number and size of the bins are changed; a general tip is to choose a sufficiently high number of bins to see the overall shape, but not so high that the histogram is excessively jagged.
 
 ```{r }
 #| include: false
@@ -1122,7 +1122,8 @@ ggplot(crabs, aes(x = satell)) +
 
 \index{data!crabs|(}
 
-The sample standard deviation has a direct interpretation as a measure of spread when a distribution is symmetric. The \index{empirical rule} **empirical rule** states that for symmetric, unimodal distributions, approximately 68% of the observations are within one standard deviation of the mean, 95% within two standard deviations, and 99.7% within three standard deviations. The rule is based on the properties of bell-shaped distributions discussed later in @sec-empirical-rule.
+Despite their weaknesses, mean and standard deviation are particularly useful for symmetric distributions, where
+the= standard deviation has a direct interpretation as a measure of spread. The \index{empirical rule} **empirical rule** states that for symmetric, unimodal distributions, approximately 68% of the observations are within one standard deviation of the mean, 95% within two standard deviations, and 99.7% within three standard deviations. The rule is based on the properties of bell-shaped distributions discussed later in @sec-empirical-rule.
 
 ```{r }
 #| include: false
